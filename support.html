@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>支援中心｜LM — Local Mail</title>
-  <meta name="description" content="LM (Local Mail) 支援中心：首次安裝與權限設定、本機模型選擇、觀察模式與復原、離線翻譯與疑難排解指南。">
+  <meta name="description" content="LM (Local Mail) 支援中心：第一次設定、常見問題與聯絡方式。">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <script>
     (function(){
@@ -31,14 +31,12 @@
 
       <nav class="nav-links" id="nav-links" aria-label="主導覽">
         <a href="index.html">總覽</a>
-        <a href="index.html#pipeline">運作方式</a>
-        <a href="index.html#models">本機模型</a>
         <a href="privacy.html">隱私權政策</a>
         <a href="support.html" aria-current="page">支援中心</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深淺色外觀" title="切換深淺色（快捷鍵 D）">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深淺色外觀" title="切換深淺色">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
@@ -54,21 +52,21 @@
   </header>
 
   <main>
-    <!-- Hero + Instant Search -->
+    <!-- Hero + Search -->
     <section class="page-hero">
       <div class="container">
         <span class="status-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          Support Center · 使用指南與疑難排解
+          支援中心
         </span>
-        <h1>支援中心</h1>
-        <p>首次設定權限、挑選適合 Mac 記憶體的本機模型、調整觀察模式或清除快取，這裡有你需要的所有操作步驟與常見問題解答。</p>
+        <h1>需要什麼幫忙？</h1>
+        <p>從首次設定權限、調整分類到復原動作，直接搜尋或在下方找到解答。</p>
 
         <div class="search-bar-wrap">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
           </svg>
-          <input class="search-input" type="search" id="faq-search" placeholder="搜尋問題，例如：完全取用磁碟、觀察模式、卸載模型、復原、翻譯…" aria-label="搜尋常見問題">
+          <input class="search-input" type="search" id="faq-search" placeholder="搜尋問題，例如：權限、觀察模式、復原、翻譯、圖片…" aria-label="搜尋常見問題">
           <button class="search-clear" type="button" id="faq-search-clear" aria-label="清除搜尋文字">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M18 6 6 18M6 6l12 12"/>
@@ -77,12 +75,10 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="問題分類篩選">
-          <button class="chip is-active" type="button" data-filter="all">全部問題</button>
+          <button class="chip is-active" type="button" data-filter="all">全部</button>
           <button class="chip" type="button" data-filter="setup">安裝與權限</button>
-          <button class="chip" type="button" data-filter="model">本機模型與效能</button>
-          <button class="chip" type="button" data-filter="triage">分類與觀察模式</button>
+          <button class="chip" type="button" data-filter="usage">日常使用</button>
           <button class="chip" type="button" data-filter="privacy">翻譯與隱私</button>
-          <button class="chip" type="button" data-filter="reset">資料與重設</button>
         </div>
       </div>
     </section>
@@ -91,66 +87,60 @@
     <section class="section-tight" style="border-bottom:0.5px solid var(--hair)">
       <div class="container">
         <div class="section-head" style="margin-bottom:24px">
-          <p class="eyebrow">快速上手</p>
-          <h2 style="font-size:22px">第一次設定只需要四步</h2>
+          <h2 style="font-size:22px">第一次使用，四步就好</h2>
         </div>
 
         <div class="grid-4">
           <article class="card" style="padding:20px">
-            <div class="step-num">STEP 01</div>
-            <h3>開啟兩個系統權限</h3>
-            <p>依引導頁開啟「完全取用磁碟」與「自動化 › 郵件」。開啟完全取用磁碟後請重新啟動 LM 讓權限生效。</p>
+            <div class="step-num">01</div>
+            <h3>開啟兩個權限</h3>
+            <p>跟著引導開啟「完全取用磁碟」與「控制郵件」。開啟後請重新打開 LM。</p>
           </article>
 
           <article class="card" style="padding:20px">
-            <div class="step-num">STEP 02</div>
-            <h3>下載推薦本機模型</h3>
-            <p>LM 會依 Mac 記憶體推薦 2B / 4B / 9B 模型；未下載前也可先使用 L0–L1 規則完成多數郵件分類。</p>
+            <div class="step-num">02</div>
+            <h3>下載推薦模型</h3>
+            <p>LM 會依你的電腦規格自動推薦最合適的模型，下載一次就能離線使用。</p>
           </article>
 
           <article class="card" style="padding:20px">
-            <div class="step-num">STEP 03</div>
-            <h3>勾選 MailKit 擴充</h3>
-            <p>打開 macOS「郵件」App › 設定 › 擴充功能，勾選 LM，讓新進信件一抵達就能即時整理。</p>
+            <div class="step-num">03</div>
+            <h3>開啟郵件擴充</h3>
+            <p>打開 Mac「郵件」› 設定 › 擴充功能，勾選 LM，新信一到就會自動整理。</p>
           </article>
 
           <article class="card" style="padding:20px">
-            <div class="step-num">STEP 04</div>
-            <h3>從觀察模式開始</h3>
-            <p>第一週保持「觀察模式」開啟，LM 只會標旗標不移信；確認準確度後再決定是否開啟自動歸檔。</p>
+            <div class="step-num">04</div>
+            <h3>先用觀察模式</h3>
+            <p>一開始只標旗標不移信，覺得準了再視需要開啟自動分類整理。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Accordion -->
+    <!-- FAQ -->
     <section class="section-tight" id="faq">
       <div class="container">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px">
-          <div>
-            <p class="eyebrow" style="margin-bottom:4px">FAQ</p>
-            <h2 style="margin:0;font-size:22px;letter-spacing:-0.02em">常見問題</h2>
-          </div>
-          <span class="tnum" id="faq-count" style="font-size:12.5px;color:var(--text-3)">顯示 13 則問題</span>
+          <h2 style="margin:0;font-size:22px;letter-spacing:-0.02em">常見問題</h2>
+          <span class="tnum" id="faq-count" style="font-size:12.5px;color:var(--text-3)">顯示 8 則問題</span>
         </div>
 
         <div class="faq-list" id="faq-list">
-          <!-- Setup -->
           <details class="faq-item" data-cat="setup" open>
             <summary>
               <span class="faq-q-wrap">
                 <span class="faq-cat">安裝與權限</span>
-                <span>為什麼 LM 需要「完全取用磁碟」與「自動化」兩個權限？</span>
+                <span>為什麼需要「完全取用磁碟」和「控制郵件」權限？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>LM 不會要求你的信箱帳號密碼，也不自行連上 IMAP 伺服器，而是直接與 macOS 內建的「郵件」App 協作：</p>
+              <p>LM 不會向你要信箱密碼，而是直接幫你整理 Mac「郵件」裡已收下來的信：</p>
               <ul>
-                <li><strong>完全取用磁碟：</strong>用來讀取本機 <code>~/Library/Mail/V*/</code> 裡已同步下來的 <code>.emlx</code> 信件，才能整理過去幾個月的舊信與解析內文。</li>
-                <li><strong>自動化（控制郵件）：</strong>用來讀出你在「郵件」設定的帳號與地址，並將分類結果寫回為旗標、顏色或移至指定信箱。</li>
+                <li><strong>完全取用磁碟：</strong>用來讀取「郵件」裡的信件，不會存取你電腦裡的其他檔案。</li>
+                <li><strong>控制郵件：</strong>用來讀取信箱帳號，並幫信件加上旗標、顏色或分類歸檔。</li>
               </ul>
-              <p>詳細資料邊界請參閱 <a href="privacy.html#permissions" style="text-decoration:underline">隱私權政策</a>。</p>
             </div>
           </details>
 
@@ -158,17 +148,13 @@
             <summary>
               <span class="faq-q-wrap">
                 <span class="faq-cat">安裝與權限</span>
-                <span>已經開啟「完全取用磁碟」，但 LM 還是顯示讀不到郵件資料？</span>
+                <span>已經開啟「完全取用磁碟」，還是顯示讀不到郵件怎麼辦？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>macOS 只有在應用程式<strong>重新啟動</strong>後才會套用新的「完全取用磁碟」授權。</p>
-              <ol>
-                <li>請先按 <code>⌘Q</code> 完全結束 LM（確認選單列圖示已關閉）。</li>
-                <li>若先前有從不同路徑移動過 App（例如從「下載項目」拖進「應用程式」），請在<code>系統設定 › 隱私權與安全性 › 完全取用磁碟</code>先將舊項目移除（−），再把 <code>/Applications/LM.app</code> 重新加入並開啟。</li>
-                <li>重新開啟 LM 並點選「重新檢查」。</li>
-              </ol>
+              <p>開啟權限後，請先按 <code>⌘Q</code> 完全結束 LM，再重新打開並點選「重新檢查」即可生效。</p>
+              <p>如果你曾把 LM 移動到「應用程式」資料夾，請先在系統設定把清單裡舊的 LM 移除再重新加入一次。</p>
             </div>
           </details>
 
@@ -176,137 +162,55 @@
             <summary>
               <span class="faq-q-wrap">
                 <span class="faq-cat">安裝與權限</span>
-                <span>如何啟用新信即時整理的 MailKit 擴充功能？</span>
+                <span>新信進來怎麼沒有自動整理？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>打開 macOS 內建「郵件」App，從頂部選單進入 <code>郵件 › 設定… › 擴充功能</code>，在左側清單勾選 <strong>LM</strong> 即可。</p>
-              <p>若清單中沒有出現 LM，請確認 LM 已放到 <code>/Applications</code> 並至少啟動過一次，然後重新開啟「郵件」App。</p>
+              <p>請打開 Mac「郵件」App，點選左上角 <code>郵件 › 設定 › 擴充功能</code>，確認已勾選 <strong>LM</strong>。</p>
             </div>
           </details>
 
-          <details class="faq-item" data-cat="setup">
+          <details class="faq-item" data-cat="usage">
             <summary>
               <span class="faq-q-wrap">
-                <span class="faq-cat">安裝與權限</span>
-                <span>為什麼 LM 以 DMG 發佈，沒有在 Mac App Store 上架？</span>
+                <span class="faq-cat">日常使用</span>
+                <span>什麼是「觀察模式」？會不小心刪掉我的信嗎？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>Mac App Store 的強制沙盒（App Sandbox）禁止應用程式讀取 <code>~/Library/Mail</code> 本機信件目錄，也限制透過 AppleScript 將信件移動到自訂信箱。為了在不經雲端伺服器、也不索取信箱密碼的前提下整理「郵件」，LM 採用獨立簽章與公證的 DMG 發佈。</p>
+              <p><strong>LM 永遠不會刪信</strong>，也不會自動寄信。</p>
+              <p>開啟「觀察模式」時，LM 只會幫信件加上旗標，不會移動或封存任何信。就算之後關閉觀察模式，「需要回覆」的信也一定會留在收件匣。</p>
             </div>
           </details>
 
-          <!-- Model & Performance -->
-          <details class="faq-item" data-cat="model">
+          <details class="faq-item" data-cat="usage">
             <summary>
               <span class="faq-q-wrap">
-                <span class="faq-cat">本機模型與效能</span>
-                <span>我的 Mac 應該選擇哪一個本機模型？</span>
+                <span class="faq-cat">日常使用</span>
+                <span>如果分類不理想，怎麼復原或修改規則？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>LM 會依你的統一記憶體自動推薦最適合的模型，你也可以隨時在 <code>設定 › 本機模型（MLX）</code> 切換：</p>
               <ul>
-                <li><strong>8 GB 記憶體：</strong>推薦 <code>Qwen3.5 2B</code>（1.75 GB），備選 <code>Gemma 4 E2B</code>（3.58 GB）。</li>
-                <li><strong>16 GB 記憶體：</strong>推薦 <code>Qwen3.5 4B</code>（3.06 GB），速度快且準確率平衡；備選 <code>Gemma 4 E4B</code>（5.18 GB）。</li>
-                <li><strong>24 GB 以上記憶體：</strong>推薦 <code>Qwen3.5 9B</code>（5.98 GB），長信摘要與語意判斷品質最佳。</li>
+                <li><strong>復原：</strong>點開信件後按底部「復原」，或到「設定」按「全部復原」就能一次退回。</li>
+                <li><strong>修改分類：</strong>打開「類別規則」，直接用白話修改該分類的說明文字或新增分類，下次整理就會套用。</li>
               </ul>
             </div>
           </details>
 
-          <details class="faq-item" data-cat="model">
+          <details class="faq-item" data-cat="usage">
             <summary>
               <span class="faq-q-wrap">
-                <span class="faq-cat">本機模型與效能</span>
-                <span>還沒下載模型，或記憶體有限時也能使用 LM 嗎？</span>
+                <span class="faq-cat">日常使用</span>
+                <span>在背景整理會不會讓 Mac 變慢或耗電？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>可以。LM 採用 L0–L4 分級處理：就算尚未下載任何 LLM，內建的標頭規則與寄件人快取依然能瞬間分類多數廣告促銷、服務通知、登入安全警示、註冊驗證碼、訂單物流與電子報。待你下載模型後，LM 會自動補上剩餘真人信的分類、摘要與翻譯。</p>
-            </div>
-          </details>
-
-          <details class="faq-item" data-cat="model">
-            <summary>
-              <span class="faq-q-wrap">
-                <span class="faq-cat">本機模型與效能</span>
-                <span>在背景跑本機 LLM 會不會讓 Mac 發燙、耗電或一直佔用記憶體？</span>
-              </span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p>LM 內建四道電源與記憶體保護機制，可在 <code>設定 › 省電、散熱與一般</code> 即時檢視與調整：</p>
-              <ul>
-                <li><strong>閒置自動卸載：</strong>預設無推論需求滿 5 分鐘（可設 3 / 5 / 10 分鐘）即自動卸載模型權重，把統一記憶體完全還給系統。</li>
-                <li><strong>低電量與過熱保護：</strong>偵測到低電量模式、電池低於 20% 或機身溫度偏高時，立即卸載模型並退回零耗電的規則模式。</li>
-                <li><strong>插電才補舊信：</strong>預設開啟「舊信只在插電時用模型處理」，外出用電池時不跑歷史批次。</li>
-                <li><strong>低優先權背景佇列：</strong>新信優先、背景低優先權排程，不搶奪你目前工作的前景效能。</li>
-              </ul>
-            </div>
-          </details>
-
-          <!-- Triage & Observation -->
-          <details class="faq-item" data-cat="triage">
-            <summary>
-              <span class="faq-q-wrap">
-                <span class="faq-cat">分類與觀察模式</span>
-                <span>什麼是「觀察模式」？LM 會不小心刪掉我的重要信件嗎？</span>
-              </span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p><strong>LM 永遠不會刪信，程式碼中不存在刪除郵件或自動寄信的功能。</strong></p>
-              <p>「觀察模式」預設為開啟狀態：在此模式下，LM 只會在「郵件」中為信件加上旗標，絕不移動或封存任何信件。即使日後你關閉觀察模式、啟用自動歸檔，凡是被判定為「需要回覆」的信也一律加上橘色旗標並留在收件匣，絕不會被移走。</p>
-            </div>
-          </details>
-
-          <details class="faq-item" data-cat="triage">
-            <summary>
-              <span class="faq-q-wrap">
-                <span class="faq-cat">分類與觀察模式</span>
-                <span>要怎麼新增或調整類別？需要寫關鍵字規則嗎？</span>
-              </span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p>不需要寫關鍵字或正則表達式。切到主視窗的 <code>類別規則</code> 頁面，你可以直接用一句自然語言描述每個類別包含（或不包含）哪些信，並設定該類別的寫回動作（只加旗標、封存、移到信箱或不動作）。修改後在下次整理立即生效，也可以隨時點右上角「重設預設類別」。</p>
-            </div>
-          </details>
-
-          <details class="faq-item" data-cat="triage">
-            <summary>
-              <span class="faq-q-wrap">
-                <span class="faq-cat">分類與觀察模式</span>
-                <span>如果分類寫回錯了，怎麼把「郵件」恢復原狀？</span>
-              </span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p>每一次寫回操作都會寫入本機復原紀錄：</p>
-              <ul>
-                <li><strong>單筆復原：</strong>在「今日整理」點開該封信，按底部操作列的「復原」即可取消旗標或移回原信箱。</li>
-                <li><strong>全部復原：</strong>前往 <code>設定 › 權限、復原與維護</code>，點選「全部復原」可一次退回所有尚未復原的寫回動作。</li>
-              </ul>
-            </div>
-          </details>
-
-          <!-- Translation & Privacy -->
-          <details class="faq-item" data-cat="privacy">
-            <summary>
-              <span class="faq-q-wrap">
-                <span class="faq-cat">翻譯與隱私</span>
-                <span>外文信怎麼翻譯？需要額外下載系統翻譯語言包嗎？</span>
-              </span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p>不需要。在 <code>設定 › 本機模型翻譯</code> 開啟「背景自動翻譯外文主旨」後，LM 會直接用已下載的本機模型結合郵件上下文翻成自然流暢的繁體中文（台灣用語）；閱讀信件時也能一鍵切換「原文 / 譯文」。</p>
-              <p>記得在 <code>設定 › 看得懂的語言</code> 勾選你不需要翻譯的語言（例如中文、English），LM 就會跳過這些語言不浪費資源。若同時希望系統離線翻譯可用，也可在 <code>系統設定 › 一般 › 語言與地區 › 翻譯語言</code> 下載離線包。</p>
+              <p>不會。LM 在閒置幾分鐘後會自動釋放記憶體；當你的 Mac 沒插電、開啟低電量模式或溫度偏高時，也會自動暫停較耗電的整理工作，優先保留效能與電量。</p>
             </div>
           </details>
 
@@ -314,43 +218,36 @@
             <summary>
               <span class="faq-q-wrap">
                 <span class="faq-cat">翻譯與隱私</span>
-                <span>為什麼部分 HTML 信件裡的圖片沒有顯示？</span>
+                <span>不想翻譯英文信，要怎麼設定？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <p>許多行銷信與電子報會透過外部圖片網址回傳「你何時、在哪裡開了這封信」的追蹤像素。為了保護隱私，LM 預設封鎖遠端圖片連線。</p>
-              <p>你可以到 <code>設定 › 圖片與隱私</code> 在「永久關閉」、「每次詢問」（預設）與「永久開啟」三者間自由選擇。信件內嵌的本機圖片與附件則永遠離線正常顯示。</p>
+              <p>到 LM 的「設定 › 看得懂的語言」勾選 <strong>English</strong>（或其他你熟悉的語言），LM 就不會再幫這些語言的信自動翻譯主旨。</p>
             </div>
           </details>
 
-          <!-- Data & Reset -->
-          <details class="faq-item" data-cat="reset">
+          <details class="faq-item" data-cat="privacy">
             <summary>
               <span class="faq-q-wrap">
-                <span class="faq-cat">資料與重設</span>
-                <span>如何清除分類快取、移除舊模型，或重新執行 6 步引導頁？</span>
+                <span class="faq-cat">翻譯與隱私</span>
+                <span>為什麼有些信件裡的圖片沒有顯示？</span>
               </span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="faq-body">
-              <ul>
-                <li><strong>重新走一次引導頁：</strong>開啟 <code>設定</code>，點右上角「重新執行引導頁」即可。</li>
-                <li><strong>清除分類快取：</strong>在 <code>設定 › 權限、復原與維護</code> 點選「清除快取並重新整理」（不影響郵件 App 裡的原始信件）。</li>
-                <li><strong>移除本機模型釋放空間：</strong>模型檔位於 <code>~/Library/Application Support/LM/Models</code>，可在 Finder 直接刪除不再使用的模型資料夾。</li>
-                <li><strong>完全重設偏好設定：</strong>結束 LM 後，於終端機執行 <code>defaults delete com.tobywu.lm</code>。</li>
-              </ul>
+              <p>為了避免廣告信透過外部圖片追蹤你的閱讀紀錄，LM 預設不自動載入外部圖片。需要看圖時，可在單封信點「載入遠端圖片」，或到「設定 › 圖片與隱私」調整顯示方式。</p>
             </div>
           </details>
 
           <div class="faq-empty" id="faq-empty">
-            找不到符合條件的問題。你可以清除搜尋關鍵字，或直接 <a href="#contact-support" style="text-decoration:underline;color:var(--text)">聯絡我們回報問題</a>。
+            找不到相關問題，試試換個關鍵字，或直接 <a href="#contact-support" style="text-decoration:underline;color:var(--text)">寄信給我們</a>。
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Issue Reporting -->
+    <!-- Contact -->
     <section class="section" id="contact-support">
       <div class="container">
         <div class="grid-2">
@@ -360,9 +257,9 @@
                 <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
               </svg>
             </div>
-            <h3>找不到答案？直接寄信給開發者</h3>
-            <p style="margin-bottom:18px">遇到安裝問題、分類建議或功能許願，歡迎直接來信。請附上你的 macOS 版本、Mac 機型／記憶體大小與選用的本機模型，方便我們更快定位問題。</p>
-            <a class="btn btn-primary" href="mailto:mail@wutoby.com?subject=LM%20支援與問題回報">寄信到 mail@wutoby.com</a>
+            <h3>還有其他問題？</h3>
+            <p style="margin-bottom:18px">歡迎直接寄信告訴我們你遇到的狀況或建議，我們會盡快回覆。</p>
+            <a class="btn btn-primary" href="mailto:mail@wutoby.com?subject=LM%20使用問題">寄信到 mail@wutoby.com</a>
           </article>
 
           <article class="card">
@@ -371,9 +268,9 @@
                 <path d="M12 22s8-4 8-10V5.5L12 2.5 4 5.5V12c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
               </svg>
             </div>
-            <h3>回報問題時的隱私提醒</h3>
-            <p style="margin-bottom:14px">為保護你的個人資訊，回報分類異常或錯誤時<strong>請勿附上真實信件內文、個人信箱地址或截圖中的敏感資訊</strong>。只要描述問題現象（例如「某類系統通知被標成需要回覆」）即可。</p>
-            <a class="btn" href="privacy.html">查看完整隱私權政策</a>
+            <h3>小提醒</h3>
+            <p style="margin-bottom:16px">回報問題時不需要附上真實信件內容或個人隱私資訊，簡單描述遇到的畫面或情況就可以。</p>
+            <a class="btn" href="privacy.html">閱讀隱私權政策</a>
           </article>
         </div>
       </div>
@@ -391,10 +288,6 @@
             </svg>
             <span class="brand-name" style="font-size:14.5px">LM — Local Mail</span>
           </a>
-          <span class="status-pill" style="padding:3px 10px;font-size:11.5px">
-            <span class="live-dot" aria-hidden="true"></span>
-            本機處理 · 零追蹤
-          </span>
         </div>
 
         <div class="footer-links">
@@ -406,8 +299,8 @@
       </div>
 
       <div class="footer-note">
-        <span>© 2026 LM (Local Mail). 為 macOS「郵件」打造的本機整理助手。</span>
-        <span>本網站無第三方追蹤碼與廣告 Cookie · 按 D 切換深淺色</span>
+        <span>© 2026 LM (Local Mail)</span>
+        <span>本網站不使用追蹤工具或廣告 Cookie</span>
       </div>
     </div>
   </footer>

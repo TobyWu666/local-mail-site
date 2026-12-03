@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隱私權政策｜LM — Local Mail</title>
-  <meta name="description" content="LM (Local Mail) 隱私權政策：所有信件解析、分類、摘要與翻譯皆在你的 Mac 本機執行，絕不上傳信件內容，零遙測、零追蹤。">
+  <meta name="description" content="LM (Local Mail) 隱私權政策：你的信件留在你的 Mac 上，絕不上傳、絕不追蹤。">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <script>
     (function(){
@@ -31,14 +31,12 @@
 
       <nav class="nav-links" id="nav-links" aria-label="主導覽">
         <a href="index.html">總覽</a>
-        <a href="index.html#pipeline">運作方式</a>
-        <a href="index.html#models">本機模型</a>
         <a href="privacy.html" aria-current="page">隱私權政策</a>
         <a href="support.html">支援中心</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深淺色外觀" title="切換深淺色（快捷鍵 D）">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深淺色外觀" title="切換深淺色">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
@@ -58,31 +56,31 @@
       <div class="container">
         <span class="status-pill">
           <span class="live-dot" aria-hidden="true"></span>
-          Privacy First · 本機優先
+          本機優先 · 零上傳
         </span>
         <h1>隱私權政策</h1>
-        <p>LM 的核心設計前提只有一句話：你的信件屬於你的 Mac。以下如實說明 LM 會存取哪些系統權限、資料存在哪裡，以及在哪些極少數情況下會建立網路連線。</p>
+        <p>一句話總結：你的信件只留在你的 Mac 上，LM 不收集、不上傳，也不追蹤你的任何資料。</p>
         <div class="page-meta tnum">
           <span>最後更新：2026 年 12 月 3 日</span>
-          <span>適用應用程式：LM — Local Mail（com.tobywu.lm）</span>
+          <span>適用對象：LM — Local Mail</span>
         </div>
 
-        <div class="grid-4" style="margin-top:28px">
+        <div class="grid-4" style="margin-top:26px">
           <div class="card" style="padding:18px">
-            <div class="eyebrow" style="color:var(--ok);margin-bottom:6px">01 · 信件零上傳</div>
-            <p style="font-size:13.5px">信件標頭、內文、摘要與翻譯全程於 Mac 本機運算，不傳送至任何外部伺服器。</p>
+            <div class="eyebrow" style="color:var(--ok);margin-bottom:6px">信件零上傳</div>
+            <p style="font-size:13.5px">讀信、分類、摘要和翻譯全在你的電腦完成，不經任何雲端伺服器。</p>
           </div>
           <div class="card" style="padding:18px">
-            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">02 · 不存信件全文</div>
-            <p style="font-size:13.5px">本機僅快取分類結果、一句話摘要與路徑，不另外複製保存你的信件原文。</p>
+            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">不另存全文</div>
+            <p style="font-size:13.5px">只保留分類結果與一句話摘要，不會複製保存你的信件原文。</p>
           </div>
           <div class="card" style="padding:18px">
-            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">03 · 零追蹤分析</div>
-            <p style="font-size:13.5px">無帳號登入、無分析 SDK、無崩潰回報遙測，也不收集使用習慣統計。</p>
+            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">零追蹤統計</div>
+            <p style="font-size:13.5px">不需要帳號登入，沒有廣告，也不會回傳使用習慣或錯誤紀錄。</p>
           </div>
           <div class="card" style="padding:18px">
-            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">04 · 隨時撤銷清除</div>
-            <p style="font-size:13.5px">所有寫回動作皆可一鍵復原，所有本機資料與權限皆可由你隨時完全移除。</p>
+            <div class="eyebrow" style="color:var(--text-3);margin-bottom:6px">隨時可清除</div>
+            <p style="font-size:13.5px">所有動作都能一鍵復原，權限和資料隨時可以自行關閉或刪除。</p>
           </div>
         </div>
       </div>
@@ -92,134 +90,56 @@
       <aside class="toc" aria-label="本頁目錄">
         <p class="toc-title">目錄</p>
         <ul id="toc-list">
-          <li><a href="#principle">1. 本機運作與零收集</a></li>
-          <li><a href="#permissions">2. 系統權限與存取範圍</a></li>
-          <li><a href="#storage">3. 本機儲存位置與內容</a></li>
-          <li><a href="#network">4. 網路連線透明揭露</a></li>
-          <li><a href="#third-party">5. 第三方服務與分享</a></li>
-          <li><a href="#control">6. 資料刪除與權限撤銷</a></li>
-          <li><a href="#website">7. 本網站的隱私說明</a></li>
-          <li><a href="#contact">8. 政策修訂與聯絡方式</a></li>
+          <li><a href="#collect">1. 我們收集什麼資料？</a></li>
+          <li><a href="#permissions">2. 為什麼需要系統權限？</a></li>
+          <li><a href="#network">3. 什麼時候會連網？</a></li>
+          <li><a href="#control">4. 如何復原或刪除資料？</a></li>
+          <li><a href="#contact">5. 聯絡我們</a></li>
         </ul>
       </aside>
 
       <article class="prose">
-        <section id="principle">
-          <h2>1. 本機運作與零收集</h2>
-          <p>LM（Local Mail，以下簡稱「本應用程式」）是一款獨立運作於 macOS 裝置端的原生工具。我們<strong>沒有架設任何雲端後端伺服器</strong>，不會要求你註冊帳號，也不會以任何形式收集、傳輸或保存你的個人資料、電子郵件帳號密碼或信件內容。</p>
-          <p>本應用程式的所有信件分類（包含標頭規則、寄件人快取與本機語言模型推論）、摘要生成與語言判斷，均完全在你的 Mac 上執行。</p>
+        <section id="collect">
+          <h2>1. 我們收集什麼資料？</h2>
+          <p><strong>我們不收集任何資料。</strong>LM 沒有雲端伺服器，也不需要建立帳號。你的信件內容、寄件人、收件地址、摘要與分類設定都只存在你的 Mac 本機，我們看不到，也不會分享給任何第三方。</p>
+          <p>LM 只會在你的電腦裡記下分類結果、一句話摘要與復原紀錄，不會另外複製保存整封信的原文。</p>
         </section>
 
         <section id="permissions">
-          <h2>2. 系統權限與存取範圍</h2>
-          <p>因為 LM 接在 macOS 內建的「郵件」（Mail）App 後面運作，且不自行連接 IMAP 伺服器或要求你的信箱密碼，你需要透過 macOS 系統權限授權以下項目：</p>
-
-          <h3>完全取用磁碟（Full Disk Access）</h3>
+          <h2>2. 為什麼需要系統權限？</h2>
+          <p>LM 直接搭配你 Mac 上原本的「郵件」App 使用，不會跟你要信箱密碼，因此需要兩個 macOS 系統權限：</p>
           <ul>
-            <li><strong>用途：</strong>僅用於讀取 macOS「郵件」在本機磁碟的儲存目錄（<code>~/Library/Mail/V*/</code> 內的 <code>.emlx</code> 信件檔案），以便於背景整理歷史信件、解析標頭與清理內文供本機模型分類。</li>
-            <li><strong>限制：</strong>LM 僅讀取 Mail 儲存目錄，不會掃描、索引或存取你 Mac 上的照片、文件、瀏覽紀錄或其他個人檔案。</li>
+            <li><strong>完全取用磁碟：</strong>只用來讀取「郵件」存在你電腦裡的信件，不會存取照片、文件或其他個人檔案。</li>
+            <li><strong>控制「郵件」：</strong>用來讀取你的信箱清單，並把分類結果同步成旗標、顏色或移到對應信箱。</li>
           </ul>
-
-          <h3>自動化：控制「郵件」（Automation）</h3>
-          <ul>
-            <li><strong>用途：</strong>透過系統 AppleScript 介面讀取 Mail 內的帳號清單與收件地址（用來辨識你自己的寄件副本，避免誤標為「需要回覆」），以及依你的類別規則寫回旗標、顏色、封存或移動信件至指定信箱。</li>
-            <li><strong>安全紅線：</strong>本應用程式<strong>沒有實作任何刪除信件或自動寄信功能</strong>，且預設開啟「觀察模式」（僅上旗標，不移動或封存）。</li>
-          </ul>
-
-          <h3>郵件擴充功能（MailKit Extension）</h3>
-          <ul>
-            <li><strong>用途：</strong><code>com.tobywu.lm.mailext</code> 執行於 macOS App Sandbox 內，僅於新信抵達時即時接收通知並進行標頭層級的快速判斷。</li>
-          </ul>
-        </section>
-
-        <section id="storage">
-          <h2>3. 本機儲存位置與內容</h2>
-          <p>LM 產生的所有檔案皆存放在你的 Mac 本機目錄中，並受你的 macOS 登入帳號權限保護：</p>
-
-          <div class="ink-table-card" style="margin:16px 0">
-            <div class="table-scroll">
-              <table class="ink-table">
-                <thead>
-                  <tr>
-                    <th>本機路徑</th>
-                    <th>儲存內容</th>
-                    <th>是否含信件全文</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>~/Library/Application Support/LM/Models</code></td>
-                    <td>你選擇下載的 MLX 開源模型權重檔（例如 Qwen3.5 / Gemma 4）</td>
-                    <td>否</td>
-                  </tr>
-                  <tr>
-                    <td><code>~/Library/Application Support/LM/</code></td>
-                    <td>信件分類快取、一句話摘要、寄件人快取與寫回動作復原紀錄</td>
-                    <td><strong>否</strong>（僅存摘要與本機檔案路徑）</td>
-                  </tr>
-                  <tr>
-                    <td><code>UserDefaults (com.tobywu.lm)</code></td>
-                    <td>偏好設定：整理範圍、閱讀語言、類別描述、觀察模式與電源策略</td>
-                    <td>否</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
           <div class="callout callout-ok">
-            <p><strong>不複製信件全文：</strong>當你在 LM 介面點開一封信閱讀原文或進行即時翻譯時，LM 會即時從 macOS 郵件原本的本機 <code>.emlx</code> 檔案讀取，不會把完整信件內文額外存成資料庫。</p>
+            <p><strong>安全承諾：</strong>LM 永遠不會刪除你的信件，也不會自動幫你寄信。</p>
           </div>
         </section>
 
         <section id="network">
-          <h2>4. 網路連線透明揭露</h2>
-          <p>在日常背景整理、分類、摘要與規則判斷期間，LM <strong>不會發出任何對外網路請求</strong>。本應用程式只會在以下明確且可由你控制的少數情境建立網路連線：</p>
-
+          <h2>3. 什麼時候會連網？</h2>
+          <p>平常整理、分類與翻譯信件時，LM <strong>完全離線運作</strong>，不會向外傳送任何資料。只有以下兩種由你決定的情況才會連線：</p>
           <ul>
-            <li><strong>下載本機開源模型：</strong>僅在引導頁或設定中由你主動點選「下載」時，向 Hugging Face（<code>huggingface.co</code>）下載公開的開源 MLX 模型檔案。此過程僅下載公開權重檔，不會傳送任何信件內容或個人識別資料。</li>
-            <li><strong>郵件遠端圖片（由你決定）：</strong>許多商業或電子報 HTML 信件包含指向外部伺服器的遠端圖片（有時用於追蹤開信紀錄）。LM 在「設定 › 圖片與隱私」提供三種模式：
-              <ul>
-                <li><code>永久關閉</code>：完全封鎖所有外部圖片連線，維持 100% 離線。</li>
-                <li><code>每次詢問</code>：預設封鎖，僅在你於單封信主動點選「載入遠端圖片」時，向該圖片網址請求載入。</li>
-                <li><code>永久開啟</code>：閱讀 HTML 信件時自動顯示遠端圖片（會向寄件方的圖片伺服器連線）。</li>
-              </ul>
-              包在信件內的本機內嵌圖片與附件永遠離線顯示，絕不連網。
-            </li>
-            <li><strong>選用的系統翻譯與模型元件：</strong>若你使用系統離線翻譯語言包，語言包的下載與更新由 macOS 系統設定與 Apple 管理。若選用 Apple Foundation Models，本應用程式僅限呼叫裝置端 <code>SystemLanguageModel</code>，不會使用 Private Cloud Compute。</li>
+            <li><strong>下載本機模型：</strong>首次設定或更換模型時，會下載公開的模型檔案到你的電腦。下載過程不會傳送任何信件或個人資訊。</li>
+            <li><strong>信件裡的外部圖片：</strong>許多商業信件會利用外部圖片追蹤你是否已讀。LM 預設不自動載入外部圖片，你可以在單封信手動選擇載入，或在設定裡調整偏好。信件內附的圖片永遠離線顯示。</li>
           </ul>
-        </section>
-
-        <section id="third-party">
-          <h2>5. 第三方服務與資料分享</h2>
-          <p>本應用程式<strong>不整合任何第三方分析工具、廣告 SDK、社交插件或自動崩潰回報服務</strong>。因為我們不收集你的任何資料，也絕無可能出售、出租、交換或向第三方揭露你的資料。</p>
+          <p>本官方網站同樣不置入任何分析追蹤碼或廣告 Cookie，只會在你的瀏覽器記住淺色或深色外觀偏好。</p>
         </section>
 
         <section id="control">
-          <h2>6. 資料刪除與權限撤銷</h2>
-          <p>你隨時擁有對本機資料與系統權限的完整掌控權：</p>
-
+          <h2>4. 如何復原或刪除資料？</h2>
           <ul>
-            <li><strong>一鍵復原寫回動作：</strong>開啟 LM › <code>設定</code> › <code>權限、復原與維護</code> › 點選「全部復原」，可將 LM 寫回「郵件」的旗標與移動紀錄全數退回。</li>
-            <li><strong>清除分類快取：</strong>於同一設定頁點選「清除快取並重新整理」，即可清空本機分類與摘要紀錄。</li>
-            <li><strong>撤銷系統權限：</strong>前往 macOS <code>系統設定 › 隱私權與安全性</code>，分別於「完全取用磁碟」與「自動化」中關閉 LM；並於「郵件 › 設定 › 擴充功能」取消勾選 LM。</li>
-            <li><strong>完全移除本機資料與偏好設定：</strong>移除 App 後，若要一併清除所有下載的模型與偏好設定，可在終端機執行：</li>
+            <li><strong>復原整理動作：</strong>打開 LM ›「設定」› 點選「全部復原」，即可把旗標與移動紀錄退回原本的狀態。</li>
+            <li><strong>清除本機快取：</strong>在「設定」點選「清除快取並重新整理」，就能清空已記錄的分類與摘要。</li>
+            <li><strong>關閉權限：</strong>隨時可到 Mac「系統設定 › 隱私權與安全性」關閉 LM 的權限，或在「郵件 › 設定 › 擴充功能」取消勾選 LM。</li>
           </ul>
-
-          <pre class="code-block">rm -rf ~/Library/Application\ Support/LM
-defaults delete com.tobywu.lm</pre>
-        </section>
-
-        <section id="website">
-          <h2>7. 本網站的隱私說明</h2>
-          <p>本官方網站為靜態網頁，同樣秉持零追蹤原則：<strong>不使用 Google Analytics 或任何第三方統計腳本，不設定追蹤 Cookie，不載入外部字型 CDN</strong>。</p>
-          <p>本網站唯一寫入瀏覽器的本機資料，是透過 <code>localStorage</code> 儲存 <code>lm-site-theme</code> 鍵值，僅用來記住你偏好淺色或深色外觀，不會傳送至任何伺服器。</p>
         </section>
 
         <section id="contact">
-          <h2>8. 政策修訂與聯絡方式</h2>
-          <p>若未來因新功能（例如可選的欄位抽取或版本更新）需要調整本隱私權政策，我們會同步更新本頁頂端的「最後更新」日期，並清楚標示異動內容。但「信件內容不離開本機」為本應用程式的根本設計原則，不會改變。</p>
-          <p>對隱私權或資料處理方式有任何疑問、安全回報或建議，歡迎寄信至 <a href="mailto:mail@wutoby.com">mail@wutoby.com</a>，或前往 <a href="support.html">支援中心</a> 查詢常見問題。</p>
+          <h2>5. 聯絡我們</h2>
+          <p>如果這份政策未來有調整，我們會更新本頁頂端的日期，但「信件內容不離開你的 Mac」這個原則不會改變。</p>
+          <p>對隱私權有任何問題，歡迎寄信到 <a href="mailto:mail@wutoby.com">mail@wutoby.com</a>。</p>
         </section>
       </article>
     </div>
@@ -236,10 +156,6 @@ defaults delete com.tobywu.lm</pre>
             </svg>
             <span class="brand-name" style="font-size:14.5px">LM — Local Mail</span>
           </a>
-          <span class="status-pill" style="padding:3px 10px;font-size:11.5px">
-            <span class="live-dot" aria-hidden="true"></span>
-            本機處理 · 零追蹤
-          </span>
         </div>
 
         <div class="footer-links">
@@ -251,8 +167,8 @@ defaults delete com.tobywu.lm</pre>
       </div>
 
       <div class="footer-note">
-        <span>© 2026 LM (Local Mail). 為 macOS「郵件」打造的本機整理助手。</span>
-        <span>本網站無第三方追蹤碼與廣告 Cookie · 按 D 切換深淺色</span>
+        <span>© 2026 LM (Local Mail)</span>
+        <span>本網站不使用追蹤工具或廣告 Cookie</span>
       </div>
     </div>
   </footer>
