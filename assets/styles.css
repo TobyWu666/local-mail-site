@@ -274,10 +274,106 @@ p {
 }
 
 .brand-mark {
-  width: 21px;
-  height: 19px;
-  display: block;
+  width: 22px;
+  height: 21px;
+  display: inline-grid;
+  place-items: center;
   color: var(--ink);
+  flex: none;
+}
+
+.brand-mark svg,
+.ink-spinner svg {
+  display: block;
+  overflow: visible;
+}
+
+.ink-spinner {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: currentColor;
+}
+
+.vault-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vault-seal-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.055);
+  border: 0.5px solid var(--vault-hair-strong);
+  color: var(--vault-text);
+  flex: none;
+}
+
+.vault-seal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vault-seal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vault-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vault-seal-sub {
+  font-size: 13px;
+  color: var(--vault-text-3);
+}
+
+.tx-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  padding: 18px 0 8px;
+  animation: docSwap 0.18s var(--ease-out) both;
+}
+
+.mac-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: none;
+  background: var(--sheet-2);
+  box-shadow: var(--control-shadow);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 0.14s ease, opacity 0.14s ease, transform 0.12s ease;
+}
+
+button.mac-pill-btn:hover {
+  background: var(--fill);
+}
+
+button.mac-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.demo-triaging-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-2);
 }
 
 .brand-name {
@@ -1082,20 +1178,7 @@ p {
   border-bottom: 0.5px solid var(--hair);
 }
 
-.mac-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 11px;
-  border-radius: 7px;
-  border: none;
-  background: var(--sheet-2);
-  box-shadow: var(--control-shadow);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink);
-}
+/* (mac-pill-btn styles defined above with InkSpinner) */
 
 .app-doc {
   flex: 1;

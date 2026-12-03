@@ -13,6 +13,243 @@
   });
 
   /* ========================================================================
+     0. LM 原生「化成圓」InkSpinner 引擎（完全對齊 App/LM/InkSpinner.swift）
+     ======================================================================== */
+  const InkSpinner = (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const PERIOD = 2100;
+    const N = 72;
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (x) => Math.max(0, Math.min(1, x));
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const span = (t, a, b) => clamp((t - a) / (b - a));
+
+    // L 與 M 兩筆的中心線（344×324，與 App 端座標一致）
+    const L = [[28, 28], [28, 244]];
+    for (let i = 1; i <= 12; i++) {
+      const a = Math.PI - (i / 12) * (Math.PI / 2);
+      L.push([80 + 52 * Math.cos(a), 244 + 52 * Math.sin(a)]);
+    }
+    L.push([316, 296]);
+    const M = [[316, 204], [316, 28], [218, 126], [120, 28]];
+
+    const pathLen = (p) =>
+      p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+
+    const pointAt = (p, d) => {
+      for (let i = 1; i < p.length; i++) {
+        const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+        if (d <= l || i === p.length - 1) {
+          const f = l > 0 ? Math.min(1, d / l) : 0;
+          return [lerp(p[i - 1][0], p[i][0], f), lerp(p[i - 1][1], p[i][1], f)];
+        }
+        d -= l;
+      }
+      return p[0];
+    };
+
+    const resample = (p) => {
+      const total = pathLen(p);
+      return Array.from({ length: N + 1 }, (_, i) => pointAt(p, (total * i) / N));
+    };
+
+    const makeArc = (aDeg, bDeg) =>
+      Array.from({ length: N + 1 }, (_, i) => {
+        const r = (lerp(aDeg, bDeg, i / N) * Math.PI) / 180;
+        return [172 + 128 * Math.cos(r), 162 + 128 * Math.sin(r)];
+      });
+
+    const sL = resample(L);
+    const sM = resample(M);
+    const aL = makeArc(209, 61);
+    const aM = makeArc(29, -119);
+
+    function toPathD(pts) {
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        d += `L${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+      }
+      return d;
+    }
+
+    const staticLD = toPathD(L);
+    const staticMD = toPathD(M);
+
+    const instances = new Set();
+    let rafId = 0;
+
+    function paint(inst, phase, opacity = 1) {
+      const [pL, pM] = inst.paths;
+      if (phase === 0) {
+        pL.setAttribute('d', staticLD);
+        pM.setAttribute('d', staticMD);
+        pL.setAttribute('stroke-width', '56');
+        pM.setAttribute('stroke-width', '56');
+        pL.setAttribute('opacity', String(opacity));
+        pM.setAttribute('opacity', String(opacity));
+        return;
+      }
+      const m = ease(span(phase, 0.1, 0.36)) - ease(span(phase, 0.66, 0.92));
+      const r = -ease(span(phase, 0.1, 0.92)) * Math.PI * 2;
+      const c = Math.cos(r);
+      const s = Math.sin(r);
+      const sw = lerp(56, 46, m).toFixed(2);
+
+      const mix = (from, to) =>
+        from.map((pt, i) => {
+          const x = lerp(pt[0], to[i][0], m) - 172;
+          const y = lerp(pt[1], to[i][1], m) - 162;
+          return [172 + x * c - y * s, 162 + x * s + y * c];
+        });
+
+      pL.setAttribute('d', toPathD(mix(sL, aL)));
+      pM.setAttribute('d', toPathD(mix(sM, aM)));
+      pL.setAttribute('stroke-width', sw);
+      pM.setAttribute('stroke-width', sw);
+      pL.setAttribute('opacity', String(opacity));
+      pM.setAttribute('opacity', String(opacity));
+    }
+
+    function tick(now) {
+      rafId = 0;
+      if (document.hidden) return;
+      let anyActive = false;
+
+      instances.forEach((inst) => {
+        if (!inst.el.isConnected) {
+          instances.delete(inst);
+          return;
+        }
+        if (!inst.visible || !inst.running) return;
+
+        if (reducedMotion) {
+          const op = 0.7 + 0.3 * Math.sin(now / 500);
+          paint(inst, 0, op);
+          if (inst.once && now - inst.startAt >= PERIOD) {
+            inst.running = false;
+            paint(inst, 0, 1);
+            if (inst.onDone) inst.onDone();
+          } else {
+            anyActive = true;
+          }
+          return;
+        }
+
+        const elapsed = now - inst.startAt;
+        if (inst.once && elapsed >= PERIOD) {
+          inst.running = false;
+          paint(inst, 0, 1);
+          if (inst.onDone) inst.onDone();
+          return;
+        }
+
+        const phase = (elapsed % PERIOD) / PERIOD;
+        paint(inst, phase, 1);
+        anyActive = true;
+      });
+
+      if (anyActive) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function ensureLoop() {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureLoop();
+    });
+
+    const visObserver =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const inst = entry.target._inkSpinner;
+                if (!inst) return;
+                inst.visible = entry.isIntersecting;
+                if (inst.visible && inst.running) ensureLoop();
+              });
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    function create(el, size, { autoplay = false } = {}) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 344 324');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(Math.round((size * 324) / 344)));
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+
+      const pL = document.createElementNS(NS, 'path');
+      const pM = document.createElementNS(NS, 'path');
+      svg.append(pL, pM);
+      el.innerHTML = '';
+      el.appendChild(svg);
+
+      const inst = {
+        el,
+        paths: [pL, pM],
+        running: autoplay,
+        once: false,
+        visible: true,
+        startAt: performance.now(),
+        onDone: null,
+        playOnce(cb) {
+          if (inst.running && inst.once) return;
+          inst.once = true;
+          inst.running = true;
+          inst.startAt = performance.now();
+          inst.onDone = cb || null;
+          ensureLoop();
+        },
+        start() {
+          inst.once = false;
+          inst.running = true;
+          inst.startAt = performance.now();
+          inst.onDone = null;
+          ensureLoop();
+        },
+        stop() {
+          inst.running = false;
+          paint(inst, 0, 1);
+        },
+      };
+
+      paint(inst, 0, 1);
+      el._inkSpinner = inst;
+      instances.add(inst);
+      if (visObserver) visObserver.observe(el);
+      if (autoplay) ensureLoop();
+      return inst;
+    }
+
+    return { create, PERIOD };
+  })();
+
+  // 掛載頁面上宣告的 InkSpinner 元素（hover = 移入時轉一圈；loop = 進入視野持續運轉）
+  document.querySelectorAll('[data-ink-spinner]').forEach((el) => {
+    const mode = el.dataset.inkSpinner;
+    const size = Number(el.dataset.size) || 22;
+    const inst = InkSpinner.create(el, size, { autoplay: mode === 'loop' });
+
+    if (mode === 'hover') {
+      const trigger = el.closest('a, button') || el;
+      trigger.addEventListener('mouseenter', () => inst.playOnce());
+      trigger.addEventListener('focus', () => inst.playOnce());
+    }
+  });
+
+  /* ========================================================================
      1. 頂部極細閱讀進度線（全站自動掛載）
      ======================================================================== */
   const header = document.querySelector('.site-header');
@@ -100,10 +337,11 @@
   }
 
   /* ========================================================================
-     4. 首頁互動式 App 視窗預覽（含滑動分段按鈕、譯文霧轉與復原動效）
+     4. 首頁互動式 App 視窗預覽（融入 InkSpinner 整理與本機翻譯狀態）
      ======================================================================== */
   const listEl = document.getElementById('demo-mail-list');
   const detailEl = document.getElementById('demo-detail');
+  const footEl = document.getElementById('demo-app-foot');
 
   if (listEl && detailEl) {
     const DEMO_MAILS = [
@@ -220,6 +458,8 @@
 
     let selectedId = DEMO_MAILS[0].id;
     let mode = 'dst';
+    let isTriaging = false;
+    let txTimer = 0;
     const undoneSet = new Set();
 
     const sparkleSvg =
@@ -230,6 +470,42 @@
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
     const mailSvg =
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>';
+
+    function setFootState(triaging) {
+      if (!footEl) return;
+      if (triaging) {
+        footEl.innerHTML = `<span class="demo-triaging-bar"><span class="ink-spinner" id="foot-spinner"></span><span>正在本機整理信件…</span></span><span class="app-foot-right tnum">41 封</span>`;
+        const sp = document.getElementById('foot-spinner');
+        if (sp) InkSpinner.create(sp, 14, { autoplay: true });
+      } else {
+        footEl.innerHTML = `<span class="live-dot" aria-hidden="true"></span><span>本機處理 · 未連網</span><span class="app-foot-right tnum">剛剛已同步</span>`;
+      }
+    }
+
+    function runLiveTriage() {
+      if (isTriaging) return;
+      isTriaging = true;
+      setFootState(true);
+      const btn = document.getElementById('demo-triage-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="ink-spinner" id="btn-spinner"></span><span>整理中…</span>`;
+        const sp = document.getElementById('btn-spinner');
+        if (sp) InkSpinner.create(sp, 13, { autoplay: true });
+      }
+
+      setTimeout(() => {
+        isTriaging = false;
+        setFootState(false);
+        const btnNow = document.getElementById('demo-triage-btn');
+        if (btnNow) {
+          btnNow.disabled = false;
+          btnNow.innerHTML = `<span class="ink-spinner" id="btn-idle-spinner"></span><span>重新整理</span>`;
+          const idleSp = document.getElementById('btn-idle-spinner');
+          if (idleSp) InkSpinner.create(idleSp, 13, { autoplay: false });
+        }
+      }, InkSpinner.PERIOD);
+    }
 
     function renderList() {
       listEl.innerHTML = DEMO_MAILS.map((m) => {
@@ -252,6 +528,10 @@
       listEl.querySelectorAll('[data-mail-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (selectedId === btn.dataset.mailId) return;
+          if (txTimer) {
+            clearTimeout(txTimer);
+            txTimer = 0;
+          }
           selectedId = btn.dataset.mailId;
           mode = 'dst';
           renderList();
@@ -277,6 +557,10 @@
 
       detailEl.innerHTML = `
         <div class="app-right-top">
+          <button type="button" class="mac-pill-btn" id="demo-triage-btn" ${isTriaging ? 'disabled' : ''}>
+            <span class="ink-spinner" id="btn-idle-spinner"></span>
+            <span>${isTriaging ? '整理中…' : '重新整理'}</span>
+          </button>
           <span class="mac-pill-btn" aria-hidden="true">${mailSvg}在郵件 App 打開</span>
         </div>
         <div class="app-doc ${animateDoc ? 'doc-pane-anim' : ''}">
@@ -322,6 +606,12 @@
         </div>
       `;
 
+      const idleSp = document.getElementById('btn-idle-spinner');
+      if (idleSp) InkSpinner.create(idleSp, 13, { autoplay: isTriaging });
+
+      const triageBtn = document.getElementById('demo-triage-btn');
+      if (triageBtn) triageBtn.addEventListener('click', runLiveTriage);
+
       const segEl = document.getElementById('demo-seg');
       const bodyEl = document.getElementById('demo-body-text');
       if (segEl && bodyEl) {
@@ -329,16 +619,35 @@
           btn.addEventListener('click', () => {
             const nextMode = btn.dataset.bodyMode;
             if (nextMode === mode) return;
+            if (txTimer) {
+              clearTimeout(txTimer);
+              txTimer = 0;
+            }
             mode = nextMode;
             segEl.dataset.mode = mode;
             segEl.querySelectorAll('[data-body-mode]').forEach((b) => {
               b.classList.toggle('is-active', b.dataset.bodyMode === mode);
             });
+
             const nextParas = mode === 'dst' ? m.dst : m.src;
-            bodyEl.classList.remove('doc-body-anim');
-            void bodyEl.offsetWidth;
-            bodyEl.innerHTML = nextParas.map((p) => `<p>${p}</p>`).join('');
-            bodyEl.classList.add('doc-body-anim');
+            if (mode === 'dst' && !reducedMotion) {
+              // 切到譯文時，呈現 App 原生「化成圓」正在本機翻譯的短暫動態
+              bodyEl.innerHTML = `<div class="tx-loading"><span class="ink-spinner" id="tx-spinner"></span><span>正在本機翻譯…</span></div>`;
+              const txSp = document.getElementById('tx-spinner');
+              if (txSp) InkSpinner.create(txSp, 18, { autoplay: true });
+              txTimer = setTimeout(() => {
+                txTimer = 0;
+                bodyEl.classList.remove('doc-body-anim');
+                void bodyEl.offsetWidth;
+                bodyEl.innerHTML = nextParas.map((p) => `<p>${p}</p>`).join('');
+                bodyEl.classList.add('doc-body-anim');
+              }, 480);
+            } else {
+              bodyEl.classList.remove('doc-body-anim');
+              void bodyEl.offsetWidth;
+              bodyEl.innerHTML = nextParas.map((p) => `<p>${p}</p>`).join('');
+              bodyEl.classList.add('doc-body-anim');
+            }
           });
         });
       }
@@ -359,6 +668,11 @@
 
     renderList();
     renderDetail(false);
+
+    // 首次開啟頁面對話視窗後，自動示範一次俐落的 2.1 秒「化成圓」本機整理同步
+    if (!reducedMotion) {
+      setTimeout(() => runLiveTriage(), 950);
+    }
   }
 
   /* ========================================================================
@@ -458,7 +772,6 @@
   if (faqItems.length > 0) {
     let activeCat = 'all';
 
-    // 平滑展開／收合 <details>
     if (!reducedMotion && Element.prototype.animate) {
       faqItems.forEach((details) => {
         const summary = details.querySelector('summary');
