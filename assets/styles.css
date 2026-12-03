@@ -590,7 +590,75 @@ button.mac-pill-btn:active {
    Hero — Asymmetric Architectural Opening + Floating macOS Stage
    ========================================================================== */
 .hero {
+  position: relative;
   padding: 76px 0 96px;
+}
+
+.hero-mail-art {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    --mail-gutter: calc((100% - var(--max-w)) / 2 + 32px);
+  }
+
+  .hero-mail-art {
+    position: absolute;
+    inset-block: 0;
+    display: block;
+    width: min(var(--mail-gutter), 240px);
+  }
+
+  .hero-mail-art-left {
+    inset-inline-end: calc(100% - var(--mail-gutter));
+  }
+
+  .hero-mail-art-right {
+    inset-inline-start: calc(100% - var(--mail-gutter));
+  }
+
+  .hero-mail-art::before,
+  .hero-mail-art::after {
+    position: absolute;
+    inset-inline-start: 50%;
+    width: min(calc(100% - 2rem), var(--mail-size));
+    aspect-ratio: 1;
+    background: var(--mail-art) center / contain no-repeat;
+    opacity: .8;
+    transform: translateX(-50%);
+    content: "";
+  }
+
+  :root.dark .hero-mail-art::before,
+  :root.dark .hero-mail-art::after {
+    opacity: .6;
+  }
+
+  .hero-mail-art-left::before {
+    --mail-art: url("mail-envelope.png");
+    --mail-size: 112px;
+    inset-block-start: 11.5rem;
+  }
+
+  .hero-mail-art-right::before {
+    --mail-art: url("mail-open-letter.png");
+    --mail-size: 124px;
+    inset-block-start: 20rem;
+  }
+
+  .hero-mail-art-left::after {
+    --mail-art: url("mail-envelope-stack.png");
+    --mail-size: 132px;
+    inset-block-start: 35.5rem;
+  }
+
+  .hero-mail-art-right::after {
+    --mail-art: url("mail-folded-note.png");
+    --mail-size: 99px;
+    inset-block-start: 44rem;
+  }
 }
 
 .hero-grid {
