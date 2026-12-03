@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>LM · V3 選單列</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/lm.css">
+<style>
+body{background:var(--desk)}
+.window{border-radius:14px;background:var(--desk)}
+.menubar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;gap:20px;padding:0 18px;font-size:13px;color:var(--text);
+  background:color-mix(in srgb,var(--win) 45%,transparent);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.menubar b{font-weight:700}
+.mbr{position:absolute;right:18px;top:0;height:30px;display:flex;align-items:center;gap:18px;color:var(--text)}
+.lmi{position:absolute;left:700px;top:4px;width:30px;height:22px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 14%,transparent);color:var(--text)}
+.lmi em{position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px var(--win)}
+/* 面板 */
+.panel{position:absolute;left:535px;top:38px;width:360px;border-radius:22px;padding:8px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 10px 12px}
+.ph img{width:26px;height:26px}
+.ph .t{font-size:13px;font-weight:600}.ph .s{font-size:11.5px;color:var(--text-2);margin-top:1px;display:flex;align-items:center;gap:6px}
+.ph .ibtn{margin-left:auto;width:26px;height:26px}
+.big{display:flex;align-items:baseline;gap:10px;padding:2px 12px 12px}
+.big b{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--red);line-height:1}
+.big span{font-size:13px;color:var(--text-2)}
+.big .r{margin-left:auto;font-size:12px;color:var(--text-3);text-align:right;line-height:1.5}
+.it{display:flex;gap:10px;padding:9px 10px;border-radius:13px}
+.it .x{flex:1;min-width:0}
+.it .a{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.it .a .tm{margin-left:auto;font-size:11px;font-weight:400;color:var(--text-3)}
+.it .s{font-size:12px;color:var(--text-2);margin-top:2px;line-height:1.5}
+.it.on{background:var(--surface);box-shadow:var(--shadow)}
+.it.on .s{color:var(--text)}
+.it .acts{display:flex;gap:6px;margin-top:9px}
+.it .acts .btn{height:26px;padding:0 9px;font-size:11.5px;background:var(--fill);box-shadow:none}
+.it .acts .btn.pri{background:var(--accent);color:var(--on-accent)}
+.done{display:flex;align-items:center;gap:12px;margin:6px 4px 0;padding:11px 10px;border-top:.5px solid var(--hair);font-size:12px;color:var(--text-2)}
+.done .n{margin-left:auto;color:var(--text-3)}
+.pf{display:flex;align-items:center;gap:8px;padding:6px 10px 6px;font-size:12px;color:var(--text-3)}
+.pf .o{margin-left:auto;display:flex;align-items:center;gap:3px;color:var(--text);font-weight:500}
+/* 通知 */
+.note{position:absolute;right:14px;top:40px;width:344px;display:flex;gap:11px;padding:12px 14px;border-radius:18px}
+.note img{width:34px;height:34px;flex:none}
+.note .a{display:flex;font-size:12.5px;font-weight:600}.note .a span{margin-left:auto;font-weight:400;font-size:11px;color:var(--text-3)}
+.note .b{font-size:12px;color:var(--text);margin-top:2px;line-height:1.5}
+.note .c{font-size:11.5px;color:var(--text-3);margin-top:3px}
+.hint{position:absolute;left:64px;bottom:60px;color:var(--text)}
+.hint .t{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.hint .s{font-size:15px;margin-top:10px;color:var(--text-2);line-height:1.75}
+</style></head>
+<body>
+<div class="stage"><div class="window">
+  <div class="menubar"><b>Mail</b><span>檔案</span><span>編輯</span><span>顯示方式</span><span>信箱</span><span>郵件</span></div>
+  <div class="mbr" id="mbr"></div>
+  <div class="lmi" id="lmi"></div>
+  <div class="panel glass" id="panel"></div>
+  <div class="note glass" id="note"></div>
+  <div class="hint"><div class="t">平常看不到它。</div>
+    <div class="s">住在選單列，新信一進來就在背景整理好。<br>你照常用原本的郵件 App，需要時才點開。</div></div>
+</div></div>
+<div class="themehint">D 深淺色 · P 換配色</div>
+<script src="shared/data.js"></script>
+<script>
+document.getElementById('mbr').innerHTML = `<span style="width:40px"></span>${icon('search',14)}<span>12月3日 週四 10:24</span>`;
+document.getElementById('lmi').innerHTML = `<svg width="15" height="14" viewBox="0 0 344 324" fill="currentColor" aria-label="LM"><path d="M0 28A28 28 0 0 1 56 28V244A24 24 0 0 0 80 268H316A28 28 0 0 1 316 324H80A80 80 0 0 1 0 244Z"/><path d="M139.8 8.2L218 86.4L296.2 8.2A28 28 0 0 1 344 28V204A28 28 0 0 1 288 204V95.6L237.8 145.8A28 28 0 0 1 198.2 145.8L100.2 47.8A28 28 0 1 1 139.8 8.2Z"/></svg><em></em>`;
+const reply = MAILS.filter(m=>m.reply).slice(0,4);
+document.getElementById('panel').innerHTML = `
+  <div class="ph"><img src="shared/icon.svg" alt=""><div><div class="t">LM</div><div class="s"><span class="live"></span>本機模型 · 未連網</div></div><span class="ibtn">${icon('gear',15)}</span></div>
+  <div class="big"><b>5</b><span>封等你回覆</span><div class="r">今天已整理 42 封<br>翻譯 4 封</div></div>
+  ${reply.map((m,i)=>`<div class="it ${i===1?'on':''}">${av(m,28)}<div class="x">
+     <div class="a">${m.from}${langTag(m)}<span class="tm">${m.time}</span></div>
+     <div class="s ${i===1?'':'clamp1'}">${m.summary}</div>
+     ${i===1?`<div class="acts"><span class="btn pri">${icon('translate',12)}看譯文</span><span class="btn">${icon('mail',12)}打開</span><span class="btn">${icon('check',12)}已處理</span></div>`:''}</div></div>`).join('')}
+  <div class="done">${catChip('通知')}${catChip('電子報')}${catChip('帳單')}<span class="n">已整理 37 封</span></div>
+  <div class="pf">${icon('eye',13)}觀察模式 · 還剩 5 天<span class="o">打開 LM ${icon('chevronR',12)}</span></div>`;
+document.getElementById('note').innerHTML = `<img src="shared/icon.svg" alt=""><div style="flex:1;min-width:0">
+  <div class="a">Klaus Weber<span>現在</span></div>
+  <div class="b">德文版手冊翻譯報價 EUR 2,400、兩週交件，希望 12/15 前確認。</div>
+  <div class="c">德文 → 中文 · 已加標籤「工作」「需要回覆」</div></div>`;
+fitStage();
+</script>
+</body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LM · 設計探索</title>
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/lm.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;-webkit-font-smoothing:antialiased;background:var(--win);padding:56px 56px 96px}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;align-items:center;gap:22px}
+header img{width:88px;height:88px}
+header h1{font-size:34px;font-weight:700;letter-spacing:-.025em}
+header p{font-size:15px;color:var(--text-2);margin-top:6px;line-height:1.6}
+header .ctrls{margin-left:auto;display:flex;gap:10px;flex:none}
+.back{display:inline-block;margin-bottom:18px;color:var(--text);font-size:14px;text-underline-offset:3px}
+.intro{margin-top:30px;max-width:760px;font-size:14.5px;line-height:1.75;color:var(--text-2)}
+h2{font-size:13px;font-weight:600;color:var(--text-3);letter-spacing:.06em;margin:48px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow),0 10px 30px rgba(0,0,0,.05)}
+.card.wide{grid-column:1/-1}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden}
+.wide .shot{aspect-ratio:16/9}
+.shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.shot a{position:absolute;inset:0}
+.info{display:flex;gap:24px;padding:20px 24px 22px;align-items:flex-start}
+.info .n{font-size:12px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:6px;padding:3px 8px;flex:none;margin-top:2px}
+.info h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.info p{font-size:13.5px;color:var(--text-2);line-height:1.7;margin-top:6px}
+.info .open{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--accent-text);text-decoration:none;margin-top:2px}
+.ds{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px}
+.panel{background:var(--surface);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.panel h4{font-size:13px;font-weight:600;margin-bottom:14px}
+.sw{display:flex;flex-wrap:wrap;gap:14px}
+.chip{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--text-2);width:64px}
+.chip i{display:block;width:64px;height:44px;border-radius:10px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.chip b{font-weight:600;color:var(--text)}
+.type div{display:flex;align-items:baseline;gap:14px;padding:6px 0;border-bottom:.5px solid var(--hair)}
+.type span{width:72px;flex:none;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.comp{display:flex;flex-direction:column;gap:14px}
+.comp .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.principles div{font-size:13.5px;line-height:1.7;color:var(--text-2)}
+.principles b{display:block;font-size:14px;color:var(--text);margin-bottom:4px}
+@media(max-width:760px){body{padding:24px 18px 48px}header{flex-wrap:wrap}header .ctrls{margin-left:0;flex-wrap:wrap}.grid,.ds,.principles{grid-template-columns:1fr}.info{gap:12px;padding-inline:16px}}
+</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">返回 LM 首頁</a>
+  <header><img src="shared/icon.svg" alt="LM 圖示">
+    <div><h1>LM · Local Mail</h1><p>在背景用本機 LLM 讀信、分類、翻譯的 macOS 選單列工具</p></div>
+    <div class="ctrls"><div class="seg" id="pal"><span data-p="ink">墨</span><span data-p="native">原生</span><span data-p="forest">森</span><span data-p="sand">沙</span></div><div class="seg" id="theme"><span data-t="light">淺色</span><span data-t="dark">深色</span></div></div></header>
+  <p class="intro">LM 不取代你的郵件 App。三個畫面是同一個工具：平常只在選單列（V3），需要細看時打開今日整理（V1），唯一的設定是類別（V2）。配色已定稿為<b>墨</b>（黑白灰＋一點橘）。其他三套留著對照：<b>原生</b>（macOS 系統藍）、<b>森</b>（墨綠）、<b>沙</b>（暖米＋銅色）。每套都有淺色與深色。</p>
+
+  <h2>畫面</h2>
+  <div class="grid">
+    <article class="card wide"><div class="shot"><iframe src="v3-menubar.html" loading="lazy"></iframe><a href="v3-menubar.html"></a></div>
+      <div class="info"><span class="n">V3</span><div><h3>選單列面板 + 通知</h3><p>平常的樣子。外文信進來，通知直接顯示中文摘要；面板只列等你回覆的信。</p></div><a class="open" href="v3-menubar.html">全尺寸 →</a></div></article>
+    <article class="card"><div class="shot"><iframe src="v1-today.html" loading="lazy"></iframe><a href="v1-today.html"></a></div>
+      <div class="info"><span class="n">V1</span><div><h3>今日整理</h3><p>左邊是等你回覆的信和自動整理的結果，右邊是摘要、譯文與 LM 做過的動作（可復原）。</p></div><a class="open" href="v1-today.html">全尺寸 →</a></div></article>
+    <article class="card"><div class="shot"><iframe src="v2-rules.html" loading="lazy"></iframe><a href="v2-rules.html"></a></div>
+      <div class="info"><span class="n">V2</span><div><h3>類別設定</h3><p>一句話描述一個類別，右邊即時預覽會分進來的信與信心分數。</p></div><a class="open" href="v2-rules.html">全尺寸 →</a></div></article>
+    <article class="card wide"><div class="shot"><iframe src="v4-onboarding.html" loading="lazy"></iframe><a href="v4-onboarding.html"></a></div>
+      <div class="info"><span class="n">V4</span><div><h3>引導頁</h3><p>第一次打開時的設定。左邊一頁只問一件事，右邊的收件匣馬上照選擇變化。可以實際操作。</p></div><a class="open" href="v4-onboarding.html">全尺寸 →</a></div></article>
+  </div>
+
+  <h2>設計系統</h2>
+  <div class="ds">
+    <div class="panel"><h4>顏色</h4><div class="sw" id="colors"></div></div>
+    <div class="panel type"><h4>字級（SF Pro / 蘋方）</h4>
+      <div><span>26 Bold</span><b style="font-size:26px;letter-spacing:-.02em">今天</b></div>
+      <div><span>24 Bold</span><b style="font-size:20px">信件主旨</b></div>
+      <div><span>15 Regular</span><span style="width:auto;font-size:15px;color:var(--text)">內文與譯文</span></div>
+      <div><span>13 Semibold</span><b style="font-size:13px">寄件人、按鈕</b></div>
+      <div><span>12.5 Regular</span><span style="width:auto;font-size:12.5px;color:var(--text-2)">摘要、說明文字</span></div>
+      <div style="border:0"><span>11 Semibold</span><span class="t-cap" style="width:auto">區塊標題</span></div></div>
+    <div class="panel comp"><h4>元件</h4>
+      <div class="r"><span class="btn pri">標為已處理</span><span class="btn">複製譯文</span><span class="btn ghost">復原</span></div>
+      <div class="r"><span class="seg"><span>原文</span><span class="on">譯文</span></span><span class="switch on"></span><span class="switch"></span></div>
+      <div class="r" id="cats"></div>
+      <div class="r"><span class="lang">日 → 中</span><span class="lang">德 → 中</span><span class="lang">英 → 中</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)"><span class="live"></span>本機模型</span></div></div>
+  </div>
+
+  <h2>原則</h2>
+  <div class="principles">
+    <div><b>一個強調色</b>強調色只用在「現在可以按」的地方；唯一的鮮明色（橘 / 紅）只留給「等你回覆」。</div>
+    <div><b>色點，不是色塊</b>分類用 7px 色點 + 文字，畫面再多類別也不吵。</div>
+    <div><b>結果先行</b>先給一句話摘要，原文與譯文放在下面，按需展開。</div>
+    <div><b>看得見、退得回</b>LM 做的每個動作都寫出來，旁邊就是「復原」。</div>
+  </div>
+</div>
+<script>
+const colors=[['強調','var(--accent)'],['等你回覆','var(--red)'],['完成','var(--green)'],['提醒','var(--amber)'],['表面','var(--surface)'],['視窗','var(--win)'],['文字','var(--text)'],['次要文字','var(--text-2)']];
+document.getElementById('colors').innerHTML=colors.map(([n,c])=>`<div class="chip"><i style="background:${c}"></i><b>${n}</b></div>`).join('');
+const C={"工作":"work","個人":"personal","帳單":"bill","旅行":"travel","電子報":"news","通知":"notice"};
+document.getElementById('cats').innerHTML=Object.entries(C).map(([n,k])=>`<span class="cat" style="--c:var(--c-${k})"><i></i>${n}</span>`).join('');
+const root=document.documentElement,pal=document.getElementById('pal'),th=document.getElementById('theme');
+let P=localStorage.getItem('lm-p')||'ink',T=localStorage.getItem('lm-t')||'light';
+const sync=()=>{root.dataset.p=P;root.classList.toggle('dark',T==='dark');localStorage.setItem('lm-p',P);localStorage.setItem('lm-t',T);
+  [...pal.children].forEach(x=>x.classList.toggle('on',x.dataset.p===P));[...th.children].forEach(x=>x.classList.toggle('on',x.dataset.t===T));
+  document.querySelectorAll('iframe').forEach(f=>f.contentWindow&&f.contentWindow.postMessage({palette:P,theme:T},'*'));};
+pal.onclick=e=>{if(e.target.dataset.p){P=e.target.dataset.p;sync()}};
+th.onclick=e=>{if(e.target.dataset.t){T=e.target.dataset.t;sync()}};
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',sync));
+sync();
+</script>
+</body></html>

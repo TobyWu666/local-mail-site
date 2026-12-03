@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>LM · V2 類別設定</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/lm.css">
+<style>
+.window{display:grid;grid-template-columns:1fr 400px;grid-template-rows:minmax(0,1fr)}
+.lp{display:flex;flex-direction:column;min-height:0;padding:0 40px 0 28px}
+.top{height:52px;display:flex;align-items:center;margin-left:-8px}
+.lp h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.lp .lead{font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.6}
+.group{margin-top:20px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.obs{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.obs .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.obs .t{font-size:13px;font-weight:600}.obs .s{font-size:12px;color:var(--text-2);margin-top:2px}
+.obs .switch{margin-left:auto}
+.gl{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 0}
+.rule{display:grid;grid-template-columns:96px 1fr 196px 40px;align-items:center;gap:16px;padding:0 16px;min-height:52px;position:relative}
+.rule + .rule::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--hair)}
+.rule .cat{font-size:13px;color:var(--text);font-weight:600;gap:8px}
+.rule .cat i{width:8px;height:8px}
+.rule .d{font-size:13px;color:var(--text-2);line-height:1.5;padding:10px 0}
+.pop{display:flex;align-items:center;gap:7px;height:26px;padding:0 6px 0 9px;border-radius:7px;background:var(--fill);font-size:12px;color:var(--text)}
+.pop .i{color:var(--text-2)}
+.pop .ch{margin-left:auto;display:flex;flex-direction:column;color:var(--text-3)}
+.rule .n{text-align:right;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.rule.edit{background:var(--surface-2);padding-top:12px;padding-bottom:12px}
+.rule.edit .d{padding:9px 11px;border-radius:8px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--accent),0 0 0 4px var(--accent-soft)}
+.rule.edit .d::after{content:"";display:inline-block;width:1.5px;height:15px;background:var(--accent);vertical-align:-3px;margin-left:1px}
+.rule.edit + .rule::before{display:none}
+.add{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;font-size:13px;color:var(--accent-text);border-top:.5px solid var(--hair)}
+/* 右欄預覽 */
+.rp{background:var(--surface);border-left:.5px solid var(--hair);display:flex;flex-direction:column;min-height:0;padding:0 24px}
+.rp .top{justify-content:flex-end;margin:0}
+.rp h2{font-size:15px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:8px}
+.rp .s{font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.6}
+.list{margin-top:14px}
+.it{display:grid;grid-template-columns:1fr 56px 34px;align-items:center;gap:10px;padding:10px 0;border-bottom:.5px solid var(--hair)}
+.it .a{font-size:13px;font-weight:600}.it .b{font-size:12px;color:var(--text-2);margin-top:2px}
+.meter{height:4px;border-radius:4px;background:var(--fill-2);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--green)}
+.it .p{text-align:right;font-size:12px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+.it.low .meter i{background:var(--amber)}.it.low .p{color:var(--amber)}.it.low .a{color:var(--text-2)}
+.th{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:11px;color:var(--text-3)}
+.th::before,.th::after{content:"";flex:1;border-top:1px dashed var(--fill-2)}
+.note{margin-top:auto;margin-bottom:20px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:12px;line-height:1.6;color:var(--text-2)}
+.note .i{color:var(--text-3);margin-top:2px}
+</style></head>
+<body>
+<div class="stage"><div class="window">
+  <section class="lp" id="lp"></section>
+  <aside class="rp" id="rp"></aside>
+</div></div>
+<div class="themehint">D 深淺色 · P 換配色</div>
+<script src="shared/data.js"></script>
+<script>
+const updown = `<span class="ch"><svg width="8" height="5" viewBox="0 0 8 5"><path d="M1 4l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg width="8" height="5" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>`;
+const actIcon = a => a.startsWith('移')?'folder':a.startsWith('封存')?'archive':a.startsWith('標')?'flagI':'tag';
+document.getElementById('lp').innerHTML = `
+  <div class="top"><div class="lights"><span></span><span></span><span></span></div></div>
+  <h1>類別</h1>
+  <div class="lead">每個類別寫一句話，本機模型會照這個意思分類。不用寫規則，也不用設關鍵字。</div>
+  <div class="group"><div class="obs"><span class="ic">${icon('eye',16)}</span>
+    <div><div class="t">觀察模式</div><div class="s">只加標籤、不移動信件，讓你先確認分得準不準。還剩 5 天。</div></div><span class="switch on"></span></div></div>
+  <div class="gl"><span class="t-cap">6 個類別</span><span class="t-cap" style="letter-spacing:0">最近 200 封</span></div>
+  <div class="group" style="margin-top:8px">
+    ${RULES.map(r=>`<div class="rule ${r.name==='帳單'?'edit':''}">${catChip(r.name)}<div class="d">${r.desc}</div>
+      <div class="pop">${icon(actIcon(r.act),13)}<span class="clamp1">${r.act}</span>${updown}</div><div class="n">${r.n}</div></div>`).join('')}
+    <div class="add">${icon('plus',14,2)}新增類別</div>
+  </div>`;
+const it = (a,b,c)=>`<div class="it ${c<.8?'low':''}"><div style="min-width:0"><div class="a clamp1">${a}</div><div class="b clamp1">${b}</div></div><div class="meter"><i style="width:${c*100}%"></i></div><span class="p">${Math.round(c*100)}</span></div>`;
+document.getElementById('rp').innerHTML = `
+  <div class="top"><span class="ibtn">${icon('sidebar',16)}</span></div>
+  <h2>預覽 ${catChip('帳單')}</h2>
+  <div class="s">依照你正在輸入的描述，最近 200 封信中有 6 封會分到這裡。</div>
+  <div class="list">
+    ${it('Northwind Studio','發票 INV-20418 · USD 1,250',.99)}
+    ${it('城市電力','11 月電費帳單 NT$1,284',.97)}
+    ${it('Nimbus 雲端','年費方案扣款成功',.94)}
+    ${it('張先生（房東）','12 月租金收據',.91)}
+    <div class="th">80% 以下只加標籤，不移動</div>
+    ${it('晨光印刷','名片打樣報價單',.72)}
+    ${it('Northwind 航空','電子機票收據',.66)}
+  </div>
+  <div class="note">${icon('chip',15)}<span>分類在這台 Mac 上完成，約每封 1 秒。停止輸入後，預覽會自動重跑。</span></div>`;
+fitStage();
+</script>
+</body></html>

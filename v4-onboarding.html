@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM · V4 引導頁</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/lm.css">
+<style>
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1:focus{outline:none}
+.stage{width:1040px;height:728px}
+.window{inset:0 0 48px;display:grid;grid-template-columns:440px 1fr;grid-template-rows:minmax(0,1fr)}
+
+/* 左：一頁只問一件事 */
+.ask{display:flex;flex-direction:column;min-height:0}
+.ask .lights{padding:20px 20px 0}
+.q{flex:1;min-height:0;padding:72px 44px 0;animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.q h1{font-size:29px;font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+.q .lead{font-size:14.5px;line-height:1.7;color:var(--text-2);margin-top:10px;text-wrap:pretty}
+.ctl{margin-top:28px}
+.nav{display:flex;align-items:center;gap:10px;height:76px;padding:0 44px}
+.nav .sp{flex:1}
+.b{height:36px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:600;white-space:nowrap;background:var(--fill-2)}
+.b.pri{background:var(--accent);color:var(--on-accent)}
+.b.txt{background:none;color:var(--text-2);padding:0 8px;font-weight:500}
+.b.txt:hover{color:var(--text)}
+.b:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--fill-2);transition:width .25s,background .25s}
+.dots i.on{background:var(--accent)}.dots i.now{width:20px}
+
+/* 歡迎 */
+.mark{height:46px;display:block;margin-bottom:34px}
+.q.hello{padding-top:128px}
+.hello h1{font-size:36px}
+.hello .lead{font-size:15.5px}
+
+/* 清單卡片 */
+.card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow)}
+.li{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.li+.li{border-top:.5px solid var(--hair)}
+.li .m{flex:1;min-width:0}
+.li .n{font-size:14px;font-weight:600}
+.li .s{font-size:12.5px;line-height:1.5;color:var(--text-2);margin-top:2px}
+.name{width:100%;height:28px;padding:0 8px;margin-left:-8px;border-radius:7px;font-size:14px;font-weight:600;background:var(--fill)}
+.name+.s{margin-top:4px}
+.sw{flex:none;width:38px;height:23px;border-radius:99px;background:var(--fill-2);position:relative;transition:background .18s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.sw[aria-checked=true]{background:var(--accent)}
+.sw[aria-checked=true]::after{transform:translateX(15px);background:var(--on-accent)}
+.done{flex:none;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--green)}
+.hint{font-size:12.5px;line-height:1.6;color:var(--text-2);margin-top:14px;min-height:20px}
+
+/* 選項磚 */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;border-radius:13px;font-size:14px;font-weight:500;text-align:left;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--hair);transition:background .15s,color .15s}
+.tile .k{margin-left:auto;opacity:0;color:var(--text)}
+.tile[aria-pressed=true]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+.tile[aria-pressed=true] .k{opacity:1}
+.tile[disabled]{cursor:default}
+
+/* 時間範圍 */
+.range{display:grid;grid-template-columns:repeat(5,1fr);padding:3px;border-radius:11px;background:var(--fill)}
+.range button{height:34px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text-2)}
+.range button[aria-checked=true]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.dark .range button[aria-checked=true]{background:var(--fill-2)}
+.est{display:flex;align-items:baseline;gap:8px;margin:20px 0 26px;font-size:14px;color:var(--text-2)}
+.est b{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.radio{flex:none;width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--text-3)}
+[aria-checked=true]>.radio{box-shadow:inset 0 0 0 5px var(--accent)}
+button.li{width:100%;text-align:left}
+
+/* 整理中 */
+.bar{height:6px;border-radius:3px;background:var(--fill-2);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:3px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.pl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-2);margin:9px 0 28px;font-variant-numeric:tabular-nums}
+.big{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:600}
+.big b{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--red);font-variant-numeric:tabular-nums}
+.big+.lead{margin-top:16px}
+
+/* 右：收件匣即時預覽 */
+.see{position:relative;background:var(--surface);border-left:.5px solid var(--hair);overflow:hidden}
+.layer{position:absolute;inset:0;transition:opacity .3s}
+.layer[hidden]{display:block;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.gh,.mail{position:absolute;left:20px;right:20px;top:0;transition:transform .55s cubic-bezier(.3,.8,.25,1),opacity .35s}
+.gh{display:flex;align-items:baseline;gap:7px;height:32px;padding:6px 10px 0;font-size:13px;font-weight:700}
+.gh span{font-weight:500;color:var(--text-2);font-variant-numeric:tabular-nums}
+.mail{display:grid;grid-template-columns:28px 104px minmax(0,1fr) auto;align-items:center;gap:11px;height:44px;padding:0 10px;border-radius:10px;font-size:13px}
+.mail .f{font-weight:600}
+.mail .j{color:var(--text-2)}
+.mail .t{font-size:12px;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mail .t.hot{color:var(--red);font-weight:600}
+.mail .t.box{padding:2px 8px;border-radius:6px;background:var(--fill);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.mail.dim{opacity:.55}
+.mail.hl{background:var(--fill)}
+.still *{transition:none!important}
+.mail.out{opacity:0;pointer-events:none}
+
+/* 右：權限示意 */
+.sys{display:grid;place-items:center}
+.pane{width:400px;border-radius:16px;background:var(--win);box-shadow:var(--shadow),0 18px 44px rgba(40,35,30,.14);overflow:hidden}
+.pane h2{font-size:14px;font-weight:700;padding:16px 18px 4px}
+.pane p{font-size:12.5px;line-height:1.55;color:var(--text-2);padding:0 18px 14px}
+.pane .card{margin:0 14px 14px;border-radius:11px}
+.pane .li{padding:10px 12px}
+.pane .li.o{opacity:.4}
+.pane img{width:30px;height:30px}
+.ph{width:24px;height:24px;margin:3px;border-radius:6px;background:var(--fill-2)}
+.ln{height:8px;border-radius:4px;background:var(--fill-2)}
+.dlg{width:290px;padding:22px 20px 18px;text-align:center}
+.dlg img{width:60px;height:60px}
+.dlg h2{padding:10px 0 4px;line-height:1.45}
+.dlg p{padding:0 0 16px}
+.dlg div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg span{height:30px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:500;background:var(--fill-2)}
+.dlg .ok{background:var(--accent);color:var(--on-accent)}
+
+/* 介紹頁：左邊選一項，右邊示範 */
+.its{display:grid;gap:4px;margin:24px -14px 0}
+.it{display:grid;grid-template-columns:20px 1fr;gap:2px 12px;padding:12px 14px;border-radius:13px;text-align:left;transition:background .15s}
+.it .i{grid-row:span 2;margin-top:1px;color:var(--text-2)}
+.it b{font-size:14px;font-weight:600}
+.it span{font-size:12.5px;line-height:1.55;color:var(--text-2);text-wrap:pretty}
+button.it:hover{background:var(--fill)}
+button.it[aria-pressed=true]{background:var(--surface);box-shadow:var(--shadow)}
+button.it[aria-pressed=true] .i{color:var(--text)}
+.demo{display:grid;place-items:center;padding:0 56px}
+.demo>div{width:100%;animation:in .4s cubic-bezier(.2,.7,.2,1)}
+.soft{border-radius:14px;background:var(--win);padding:14px 16px}
+.demo .btn{cursor:pointer}
+.cap{font-size:12.5px;font-weight:600;color:var(--text-2)}
+/* 示範：一封信 */
+.letter h2{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.35;margin-top:16px}
+.letter .who{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.letter .soft{font-size:14.5px;line-height:1.65;margin-top:18px}
+.letter .tx{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-bottom:10px;border-bottom:.5px solid var(--hair)}
+.letter .seg button{height:24px;padding:0 11px;border-radius:6px;font-size:12px;font-weight:500;color:var(--text-2)}
+.letter .seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.dark .letter .seg button[aria-pressed=true]{background:var(--fill-2)}
+.letter .body{font-size:14px;line-height:1.85;margin-top:12px;min-height:182px}
+.ev{display:flex;align-items:center;gap:14px}
+.day{flex:none;width:48px;text-align:center;font-size:11.5px;color:var(--text-2)}
+.day b{display:block;font-size:25px;line-height:1.1;font-weight:700;color:var(--text)}
+.ev .n{font-size:14.5px;font-weight:600}.ev .s{font-size:12.5px;color:var(--text-2);margin-top:2px}
+.acts{display:flex;gap:8px;margin-top:14px}
+/* 示範：郵件 */
+.mw{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow),0 14px 36px rgba(40,35,30,.12)}
+.mw header{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;font-size:13px;font-weight:600;background:var(--win)}
+.mr{display:grid;grid-template-columns:20px 92px 1fr;align-items:center;gap:8px;height:42px;padding:0 14px;font-size:13px;border-top:.5px solid var(--hair)}
+.mr>span:last-child{color:var(--text-2)}
+.fl{color:var(--red);opacity:0;transform:scale(.4);transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.fl.on{opacity:1;transform:none}.fl path{fill:currentColor}
+.lmrow{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lmrow .m{flex:1;font-size:13.5px;font-weight:600}
+.lmrow .s{font-size:12.5px;font-weight:400;color:var(--text-2);margin-top:2px}
+/* 示範：行事曆 */
+.hr{display:grid;grid-template-columns:44px 1fr;height:46px;font-size:11.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.hr i{border-top:.5px solid var(--hair);margin-top:7px}
+.cal{position:relative;padding:14px 16px 4px}
+.cal .e{position:absolute;left:64px;right:16px;top:97px;height:44px;border-radius:8px;padding:6px 11px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600}
+.cal .e small{display:block;font-size:11.5px;font-weight:400;opacity:.75}
+.todo{display:flex;align-items:center;gap:11px;padding:13px 16px;margin-top:14px}
+/* 示範：選單列 */
+.desk{height:420px!important;border-radius:16px;background:var(--desk);overflow:hidden;position:relative}
+.mb{display:flex;align-items:center;justify-content:flex-end;gap:14px;height:30px;padding:0 14px;font-size:12.5px;font-weight:500;background:var(--glass)}
+.mb .me{height:24px;padding:5px 8px;border-radius:6px;background:var(--fill-2)}
+.mb svg.lg{height:14px;display:block}
+.pop{position:absolute;right:54px;top:38px;width:300px;border-radius:16px;padding:14px 8px 8px}
+.pop .k{display:flex;align-items:baseline;gap:8px;padding:0 10px 8px;font-size:13px;color:var(--text-2)}
+.pop .k b{font-size:34px;line-height:1.1;color:var(--red)}
+.pop .r{padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600}
+.pop .r div{font-size:12.5px;font-weight:400;color:var(--text-2);margin-top:2px}
+/* 示範：晶片與隱私 */
+.st{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px 2px;font-size:13.5px;line-height:1.5}
+.st+.st{border-top:.5px solid var(--hair)}
+.st b{font-weight:600}.st span{color:var(--text-2)}
+.chip2{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:17px;font-weight:700}
+.chip2 .i{padding:11px;width:52px;height:52px;border-radius:14px;background:var(--accent);color:var(--on-accent)}
+.home{border-radius:20px;border:1.5px solid var(--text);padding:16px 20px 22px}
+.flow{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;align-items:center;margin-top:16px;text-align:center;font-size:13.5px;font-weight:600}
+.flow .ic{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;background:var(--win)}
+.flow .ic img{width:58px;height:58px;transform:scale(1.22)}
+.flow small{display:block;font-size:12px;font-weight:400;color:var(--text-2);margin-top:2px}
+.flow>.i{color:var(--text-3);margin-bottom:46px}
+.net{margin-top:26px}
+.net .st{grid-template-columns:150px 1fr;padding:11px 2px;font-size:13px}
+
+/* 右：用一段話確認設定 */
+.recap{display:flex;flex-direction:column;justify-content:center;padding:0 64px}
+.recap p{font-size:21px;line-height:1.9;font-weight:500;color:var(--text-2);text-wrap:pretty}
+.recap p+p{margin-top:18px}
+.recap button{font-weight:700;color:var(--text);text-align:left;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--text-3);text-underline-offset:6px}
+.recap button:hover{text-decoration-color:var(--text)}
+
+/* mockup 檢視工具（不屬於產品畫面） */
+.review{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;justify-content:center;align-items:center;gap:2px;font-size:12.5px;color:var(--text-2)}
+.review button{height:28px;padding:0 11px;border-radius:7px}
+.review button:hover{color:var(--text)}
+.review button[aria-current=step]{background:var(--fill-2);color:var(--text);font-weight:600}
+.review .th{margin-left:14px}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="stage">
+  <main class="window">
+    <section class="ask"><div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="q" id="q"></div><div class="nav" id="nav"></div></section>
+    <section class="see" aria-label="收件匣預覽">
+      <div class="layer" id="inbox"></div>
+      <div class="layer sys" id="sys" hidden></div>
+      <div class="layer recap" id="recap" hidden></div>
+      <div class="layer demo" id="demo" hidden></div>
+    </section>
+  </main>
+  <nav class="review" id="review" aria-label="Mockup 頁面切換"></nav>
+</div>
+<script src="shared/data.js"></script>
+<script>
+// 假資料：人名、公司、信件皆為虛構
+const M = [
+  {c:"工作",f:"林子凱",i:"林",a:"g",l:"zh",s:"下週工作坊的場地確認",r:"reply",t:"09:41"},
+  {c:"廣告促銷",f:"青禾選物",i:"青",a:"i",l:"zh",s:"冬季特賣，全館 8 折",t:"09:32"},
+  {c:"工作",f:"田中 優",i:"優",a:"g",l:"ja",s:"展示会の打ち合わせについて",z:"關於展覽的討論",r:"reply",t:"09:20"},
+  {c:"繳費",f:"教務處",i:"教",a:"s",l:"zh",s:"學雜費繳費單，12/15 截止",r:"pay",t:"09:05"},
+  {c:"個人",f:"Mira Chen",i:"MC",a:"i",l:"en",s:"Coffee next week?",z:"下週喝咖啡？",r:"reply",t:"08:40"},
+  {c:"電子報",f:"慢讀週報",i:"慢",a:"i",l:"zh",s:"第 112 期｜看不見的介面",t:"08:30"},
+  {c:"工作",f:"Klaus Weber",i:"KW",a:"g",l:"de",s:"Angebot für die Übersetzung",z:"翻譯報價",r:"reply",t:"08:12"},
+  {c:"旅行票券",f:"Haru Stay",i:"H",a:"i",l:"ko",s:"제주 숙소 예약 확정 안내",z:"濟州住宿訂房確認",r:"trip",t:"07:55"},
+  {c:"服務通知",f:"Harbor CI",i:"H",a:"g",l:"en",s:"Build #482 passed on main",z:"main 建置成功 #482",t:"07:30"},
+  {c:"登入安全",f:"Nimbus 帳號",i:"N",a:"i",l:"zh",s:"有新裝置登入你的帳號",r:"safe",t:"07:02"},
+  {c:"訂單物流",f:"街角超商",i:"街",a:"i",l:"zh",s:"包裹已到店，請於 12/9 前領取",r:"pick",t:"昨天"},
+  {c:"服務通知",f:"Fern 網域",i:"F",a:"g",l:"zh",s:"你的網域即將到期",r:"urgent",t:"昨天"},
+];
+P.cal = '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>';
+P.bar = '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M15 6.2h.01M18 6.2h.01"/>';
+P.hand = '<path d="M5 3l14 8-6 1.6L9.6 19z"/>';
+P.arrow = '<path d="M4 12h15M13 6l6 6-6 6"/>';
+P.ticket = '<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M14 5v2.5M14 10.75v2.5M14 16.5V19"/>';
+P.box = '<path d="M12 2.8 20.5 7.4v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2M7.7 5.1l8.6 4.7"/>';
+const KIND = {reply:["需要回覆","reply"],pay:["待繳費","receipt"],trip:["行程票券","ticket"],safe:["帳號安全","shield"],pick:["待取件","box"],urgent:["緊急通知","bell"]};
+const LANG = {zh:["中文","中"],en:["English","英"],ja:["日本語","日"],ko:["한국어","韓"],de:["Deutsch","德"]};
+const RANGE = [["1 個月",430,"不到 1 分鐘"],["3 個月",1284,"不到 1 分鐘"],["半年",2610,"不到 1 分鐘"],["1 年",5340,"約 1 分鐘"],["全部",18920,"約 4 分鐘"]];
+const MODEL = [["平衡","Qwen3.5 4B",3.06,"最適合這台 Mac"],["輕巧","Qwen3.5 2B",1.75,"省空間，速度較快"]];
+
+const WHAT = [
+  ["tag","分好類","工作、帳單、電子報各自歸類，該處理的排在最前面。"],
+  ["sparkles","寫重點","長信濃縮成一到三句話，先看重點再決定要不要讀。"],
+  ["translate","翻譯","看不懂的語言翻成中文，隨時能切回原文。"],
+  ["cal","找出日期","會議時間、繳費期限自動挑出來，不用自己抄。"]];
+const MAC = [
+  ["mail","郵件","照常用原本的 App，LM 加的旗標也會出現。"],
+  ["cal","行事曆與提醒事項","按一下就加進去，之後還能從行程點回原信。"],
+  ["bar","選單列","不用開視窗，右上角就能看到待處理的信。"],
+  ["chip","Apple 晶片","模型直接在這台 Mac 上跑，沒電或太熱會自己暫停。"]];
+const PRIV = [
+  ["chip","不把信傳出去","分類、摘要、翻譯都由這台 Mac 上的模型完成。"],
+  ["doc","不另存整封信","LM 只記下寄件人、主旨、摘要和分類，存在這台 Mac。"],
+  ["hand","你按了才會動信","LM 不會寄信或刪信。加旗標、封存、移動都能復原。"]];
+const MARK = '<path d="M0 28A28 28 0 0 1 56 28V244A24 24 0 0 0 80 268H316A28 28 0 0 1 316 324H80A80 80 0 0 1 0 244Z"/><path d="M139.8 8.2L218 86.4L296.2 8.2A28 28 0 0 1 344 28V204A28 28 0 0 1 288 204V95.6L237.8 145.8A28 28 0 0 1 198.2 145.8L100.2 47.8A28 28 0 1 1 139.8 8.2Z"/>';
+
+const S = {
+  step:"welcome", sel:0, src:false, flag:false, added:new Set(), sorted:false, disk:false, auto:false,
+  acc:{i:{n:"iCloud",e:"me@icloud.example",on:true},g:{n:"Google",e:"me@gmail.example",on:true},s:{n:"學校",e:"s1234@school.example",on:true}},
+  kind:new Set(Object.keys(KIND)), lang:new Set(["zh"]), range:1, model:0, pick:false, prog:0, dl:0,
+};
+const STEPS = ["welcome","what","mac","privacy","connect","accounts","remind","lang","start","run","done"];
+const NAMES = ["歡迎","功能","Mac 整合","隱私","連接","信箱","提醒","語言","開始","整理中","完成"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const accs = () => Object.values(S.acc).filter((a) => a.on);
+const mine = () => M.filter((m) => S.acc[m.a].on);
+const todo = (m) => m.r && S.kind.has(m.r);
+
+/* ---------- 左欄 ---------- */
+const head = (t, d) => `<h1 tabindex="-1">${t}</h1><p class="lead">${d}</p>`;
+const tile = (act, k, ic, label, on, off) => `<button class="tile" data-act="${act}" data-k="${k}" aria-pressed="${on}" ${off ? "disabled" : ""}>${ic ? icon(ic, 18) : ""}${label}<span class="k">${icon("check", 15, 2.4)}</span></button>`;
+const its = (a) => `<div class="its">${a.map(([i, n, d], k) => `<button class="it" data-act="sel" data-k="${k}" aria-pressed="${S.sel === k}">${icon(i, 20)}<b>${n}</b><span>${d}</span></button>`).join("")}</div>`;
+const ok = `<span class="done">${icon("check", 15, 2.4)}已允許</span>`;
+
+const Q = {
+  welcome: () => `<svg class="mark" viewBox="0 0 344 324" fill="currentColor" role="img" aria-label="LM">${MARK}</svg>
+    ${head("打開信箱，<br>先看到該處理的信", "LM 幫你讀信、分類、翻譯，全都在這台 Mac 上完成。你照常用原本的「郵件」。")}`,
+  what: () => `${head("LM 幫你做的事", "選一項，看看信箱會變成什麼樣子。")}${its(WHAT)}`,
+  mac: () => `${head("和你的 Mac 接在一起", "不用換 App，也不用搬信。")}${its(MAC)}`,
+  privacy: () => `${head("你的信，留在你的 Mac", "不用註冊帳號，也沒有 LM 的伺服器。")}
+    <div class="its">${PRIV.map(([i, n, d]) => `<div class="it">${icon(i, 20)}<b>${n}</b><span>${d}</span></div>`).join("")}</div>`,
+  connect: () => `${head("連上「郵件」", "需要你允許兩件事，之後隨時能在系統設定關掉。")}
+    <div class="ctl card">
+      <div class="li"><div class="m"><div class="n">讀取信件</div><div class="s">在系統設定裡打開 LM</div></div>${S.disk ? ok : `<button class="b pri" data-act="disk">打開設定</button>`}</div>
+      <div class="li"><div class="m"><div class="n">操作「郵件」App</div><div class="s">系統詢問時按「好」</div></div>${S.auto ? ok : `<button class="b ${S.disk ? "pri" : ""}" data-act="auto" ${S.disk ? "" : "disabled"}>允許</button>`}</div>
+    </div>
+    <p class="hint">${S.disk ? "" : "「完全取用磁碟」的範圍很大，但 LM 只讀「郵件」的資料。打開後系統可能會請你重新啟動 LM，回來會從這一步繼續。"}</p>`,
+  accounts: () => `${head("要整理哪些信箱？", "取個好認的名字，每封信都會標上。")}
+    <div class="ctl card">${Object.entries(S.acc).map(([k, a]) => `<div class="li"><div class="m"><input class="name" data-k="${k}" value="${esc(a.n)}" maxlength="12" aria-label="${a.e} 的名稱"><div class="s">${a.e}</div></div><button class="sw" role="switch" data-act="acc" data-k="${k}" aria-checked="${a.on}" aria-label="整理 ${a.e}"></button></div>`).join("")}</div>
+    <p class="hint" id="hint"></p>`,
+  remind: () => `${head("哪些信要提醒你？", "沒選的信一樣會分類，只是不會放進「待處理」。")}
+    <div class="ctl tiles">${Object.entries(KIND).map(([k, [n, ic]]) => tile("kind", k, ic, n, S.kind.has(k))).join("")}</div>`,
+  lang: () => `${head("你看得懂哪些語言？", "其他語言的信會翻成中文，原文隨時能看。")}
+    <div class="ctl tiles">${["zh", "en", "ja", "ko"].map((k) => tile("lang", k, "", LANG[k][0], S.lang.has(k), k === "zh")).join("")}</div>`,
+  start: () => `${head("從多久以前的信開始？", "之後可以在設定裡改。")}
+    <div class="ctl range" role="radiogroup" aria-label="整理範圍">${RANGE.map((r, i) => `<button role="radio" data-act="range" data-k="${i}" aria-checked="${S.range === i}">${r[0]}</button>`).join("")}</div>
+    <div class="est"><b>${RANGE[S.range][1].toLocaleString()}</b>封信，${RANGE[S.range][2]}</div>
+    <div class="card" ${S.pick ? 'role="radiogroup" aria-label="本機模型"' : ""}>${S.pick
+      ? MODEL.map((m, i) => `<button class="li" role="radio" data-act="model" data-k="${i}" aria-checked="${S.model === i}"><span class="radio"></span><div class="m"><div class="n">${m[0]}</div><div class="s">${m[3]}</div></div><span class="s">${m[2]} GB</span></button>`).join("")
+      : `<div class="li"><div class="m"><div class="n">本機模型：${MODEL[S.model][0]}</div><div class="s">${MODEL[S.model][3]}，下載 ${MODEL[S.model][2]} GB</div></div><button class="b" data-act="pick">更換</button></div>`}</div>`,
+  run: () => `${head("正在整理", "可以關掉視窗，LM 會在背景繼續。")}
+    <div class="ctl"><div class="bar"><i id="pb"></i></div><div class="pl"><span>分類信件</span><span id="pt"></span></div>
+    <div class="bar"><i id="db"></i></div><div class="pl"><span>下載模型</span><span id="dt"></span></div></div>`,
+  done: () => `<h1 tabindex="-1">可以開始用了</h1>
+    <div class="ctl"><div class="big"><b>${mine().filter((m) => m.r === "reply").length}</b>封信可能在等你回覆</div>
+    <p class="lead">大部分信已經分好類。模型下載完，會接著處理剩下的，並補上摘要和翻譯。</p></div>`,
+};
+
+function nav() {
+  const n = STEPS.indexOf(S.step) - 3, inFlow = n >= 1 && n <= 5, intro = n > -3 && n < 1;
+  const ready = {connect: S.disk && S.auto, accounts: accs().length > 0}[S.step] ?? true;
+  const label = {welcome:"認識 LM", privacy:"開始設定", start:"開始整理", done:"看今天的信"}[S.step] || "繼續";
+  const skip = {welcome:["直接設定","connect"], what:["跳過介紹","connect"], mac:["跳過介紹","connect"], accounts:["用建議設定","start"]}[S.step];
+  $("nav").innerHTML = (inFlow || intro ? `<button class="b" data-act="back">上一步</button>` : "")
+    + (inFlow ? `<span class="dots" role="img" aria-label="第 ${n} 步，共 5 步">${[1,2,3,4,5].map((i) => `<i class="${i <= n ? "on" : ""} ${i === n ? "now" : ""}"></i>`).join("")}</span>` : "")
+    + `<span class="sp"></span>` + (skip ? `<button class="b txt" data-go="${skip[1]}" ${ready ? "" : "disabled"}>${skip[0]}</button>` : "")
+    + (S.step === "run" ? "" : `<button class="b pri" data-act="next" ${ready ? "" : "disabled"}>${label}</button>`);
+  if ($("hint")) $("hint").textContent = ready ? "" : "至少要選一個信箱。";
+}
+
+/* ---------- 右欄：同一個收件匣，跟著選擇變化 ---------- */
+$("inbox").innerHTML = `<div class="gh" id="g0"></div><div class="gh" id="g1"></div>` + M.map((m, i) =>
+  `<div class="mail" id="m${i}"><span class="av" style="width:28px;height:28px;font-size:10.5px;--h:0">${m.i}</span><span class="f clamp1">${m.f}</span><span class="j clamp1"></span><span class="t"></span></div>`).join("");
+
+function groups() {
+  const all = mine(), s = S.step;
+  if (s === "accounts") return [["收件匣", all]];
+  if (s === "lang") return [["翻成中文", all.filter((m) => !S.lang.has(m.l))], ["直接看原文", all.filter((m) => S.lang.has(m.l))]];
+  if (s === "run") { const k = Math.floor(S.prog * all.length), d = all.slice(0, k);
+    return [["待處理", d.filter(todo)], ["其他信件", all.filter((m) => !d.includes(m) || !todo(m))]]; }
+  if (s === "remind" || s === "done" || s === "what" || (s === "welcome" && S.sorted)) return [["待處理", all.filter(todo)], ["其他信件", all.filter((m) => !todo(m))]];
+  return [["收件匣", all]];
+}
+function inbox() {
+  const gs = groups(), seen = new Set(), s = S.step;
+  let y = 22;
+  [0, 1].forEach((i) => {
+    const el = $("g" + i), g = gs[i];
+    el.style.opacity = g ? 1 : 0;
+    if (!g) return;
+    el.innerHTML = `${g[0]}<span>${g[1].length}</span>`;
+    el.style.transform = `translateY(${y}px)`; y += 34;
+    g[1].forEach((m) => {
+      const r = $("m" + M.indexOf(m)), t = r.querySelector(".t"), tr = s === "lang" && !S.lang.has(m.l);
+      seen.add(m);
+      r.style.transform = `translateY(${y}px)`; y += 44;
+      r.className = "mail" + (gs.length > 1 && i === 1 && s !== "lang" ? " dim" : "");
+      r.querySelector(".j").textContent = tr ? m.z : m.s;
+      const flagged = gs.length > 1 && i === 0 && s !== "lang";
+      t.className = "t" + (flagged && s !== "what" && m.r === "reply" ? " hot" : "") + (s === "accounts" || s === "what" || tr ? " box" : "");
+      t.textContent = s === "accounts" ? S.acc[m.a].n || S.acc[m.a].e : s === "what" ? m.c : tr ? `${LANG[m.l][1]} → 中` : flagged ? KIND[m.r][0] : m.t;
+    });
+    y += 10;
+  });
+  M.forEach((m, i) => { if (!seen.has(m)) $("m" + i).classList.add("out"); });
+}
+function sys() {
+  $("sys").innerHTML = !S.disk
+    ? `<div class="pane"><h2>完全取用磁碟</h2><p>找到 LM，把右邊的開關打開。</p><div class="card">
+        <div class="li o"><span class="ph"></span><div class="m"><div class="ln" style="width:90px"></div></div><span class="sw"></span></div>
+        <div class="li"><img src="shared/icon.svg" alt=""><div class="m n">LM</div><span class="sw" id="ds" aria-checked="false"></span></div>
+        <div class="li o"><span class="ph"></span><div class="m"><div class="ln" style="width:120px"></div></div><span class="sw"></span></div></div></div>`
+    : `<div class="pane dlg"><img src="shared/icon.svg" alt=""><h2>「LM」想要控制「郵件」</h2><p>看到這個視窗時，按「好」。</p><div><span>不允許</span><span class="ok">好</span></div></div>`;
+}
+function recap() {
+  const k = [...S.kind], names = accs().map((a) => esc(a.n || a.e)).join("、");
+  const ks = k.length === 6 ? "<button data-go='remind'>6 種重要的信</button> 會提醒你" : k.length ? `<button data-go="remind">${k.map((x) => KIND[x][0]).join("、")}</button> 的信會提醒你` : `<button data-go="remind">不特別提醒</button>，只分類`;
+  $("recap").innerHTML = `<p>LM 會整理 <button data-go="accounts">${names}</button>。</p>
+    <p>${ks}。</p>
+    <p>除了 <button data-go="lang">${[...S.lang].map((x) => LANG[x][0]).join("、")}</button>，其他語言都翻成中文。</p>
+    <p>信件留在原位，你按了才會加旗標。</p>`;
+}
+const flag = () => { $("fl")?.classList.toggle("on", S.flag); const b = $("fb"); if (b) b.textContent = S.flag ? "復原" : "加上旗標"; };
+const addBtn = (k, ic, n) => `<button class="btn" data-act="add" data-k="${k}">${icon(S.added.has(k) ? "check" : ic, 14)}${S.added.has(k) ? "已加入" : n}</button>`;
+function letter() {
+  const zh = S.sel === 2 && !S.src, m = M[2];
+  return `<div class="letter"><div class="who"><span class="av" style="width:34px;height:34px;font-size:12px;--h:0">${m.i}</span>${m.f}</div>
+    <h2>${zh || S.sel !== 2 ? m.z : m.s}</h2>
+    ${S.sel === 1 ? `<div class="soft">想約 12/9（三）14:00 線上討論京都展覽的場地、預算與翻譯分工，請確認時間。</div>` : ""}
+    ${S.sel === 3 ? `<div class="soft"><div class="ev"><div class="day">12 月<b>9</b>週三</div><div><div class="n">京都展覽線上會議</div><div class="s">14:00–15:00</div></div></div><div class="acts">${addBtn("c", "cal", "加入行事曆")}${addBtn("r", "todo", "加入提醒事項")}</div></div>` : ""}
+    <div class="tx"><span class="cap">內文</span>${S.sel === 2 ? `<div class="seg"><button data-act="src" data-k="1" aria-pressed="${S.src}">原文</button><button data-act="src" data-k="0" aria-pressed="${!S.src}">譯文</button></div>` : ""}</div>
+    <div class="body">${(S.sel === 2 && S.src ? JP.src : JP.dst).map((x) => `<p>${x}</p>`).join("")}</div></div>`;
+}
+const MACDEMO = [
+  () => `<div><div class="soft lmrow"><span class="av" style="width:34px;height:34px;font-size:12px;--h:0">優</span><div class="m">田中 優<div class="s">想約 12/9 討論京都展覽</div></div><button class="btn pri" id="fb" data-act="flag">加上旗標</button></div>
+    <div class="mw"><header>${icon("mail", 16)}郵件</header>${[0, 2, 4, 6].map((i) => `<div class="mr"><span>${i === 2 ? `<span id="fl" class="fl" style="display:block">${icon("flag", 15, 1.8)}</span>` : ""}</span><b class="clamp1">${M[i].f}</b><span class="clamp1">${M[i].s}</span></div>`).join("")}</div></div>`,
+  () => `<div><div class="mw cal"><div class="cap" style="margin-bottom:14px">12 月 9 日 週三</div>${["13:00", "14:00", "15:00", "16:00"].map((h) => `<div class="hr">${h}<i></i></div>`).join("")}<div class="e">京都展覽線上會議<small>點一下打開原信</small></div></div>
+    <div class="mw todo"><span class="radio"></span><div class="ev"><div><div class="n">繳交學雜費</div><div class="s">提醒事項，12/15 到期</div></div></div></div></div>`,
+  () => `<div class="desk"><div class="mb"><span class="me"><svg class="lg" viewBox="0 0 344 324" fill="currentColor">${MARK}</svg></span><span>12月3日 週四 10:24</span></div>
+    <div class="pop glass"><div class="k"><b>${M.filter(todo).length}</b>封待處理</div>${[["林子凱", "場地已確認，請回覆人數與茶點預算"], ["田中 優", "想約 12/9 討論京都展覽"], ["教務處", "學雜費 12/15 前繳清"]].map((x, i) => `<div class="r" ${i ? "" : 'style="background:var(--fill)"'}>${x[0]}<div class="clamp1">${x[1]}</div></div>`).join("")}</div></div>`,
+  () => `<div><div class="chip2">${icon("chip", 30)}模型會看 Mac 的狀況</div>${[["需要時", "載入模型，整理信件"], ["閒置 5 分鐘", "自動釋放記憶體"], ["低電量或過熱", "暫停模型，只用規則分類"], ["沒插電", "舊信先等著，新信照常處理"]].map((x) => `<div class="st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`,
+];
+const privacy = () => `<div><div class="home"><div class="cap">這台 Mac</div><div class="flow">
+    <div><div class="ic">${icon("mail", 26, 1.5)}</div>郵件<small>你的信</small></div>${icon("arrow", 18)}<div><div class="ic">${icon("chip", 26, 1.5)}</div>本機模型<small>讀完不保留</small></div>${icon("arrow", 18)}<div><div class="ic"><img src="shared/icon.svg" alt=""></div>LM<small>顯示結果</small></div></div></div>
+  <div class="net"><div class="cap" style="margin-bottom:6px">什麼時候會連網</div>${[["下載模型", "只有下載時連到 Hugging Face，不含信件內容"], ["網路圖片和連結", "預設不載入，你按了才會連"], ["行事曆與提醒事項", "你加入的項目，由系統照設定同步"]].map((x) => `<div class="st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>`;
+function demo() { $("demo").innerHTML = S.step === "privacy" ? privacy() : S.step === "mac" ? MACDEMO[S.sel]() : letter(); flag(); }
+function right() {
+  const s = S.step, onSys = s === "connect" && !(S.disk && S.auto), onRecap = s === "start";
+  const onDemo = s === "privacy" || s === "mac" || (s === "what" && S.sel > 0);
+  if (onSys) sys(); if (onRecap) recap(); if (onDemo) demo();
+  $("sys").hidden = !onSys; $("recap").hidden = !onRecap; $("demo").hidden = !onDemo; $("inbox").hidden = onSys || onRecap || onDemo;
+  inbox();
+}
+
+/* ---------- 流程 ---------- */
+let timers = [], raf = 0;
+const later = (f, ms) => timers.push(setTimeout(f, calm ? 0 : ms));
+function left() { $("q").innerHTML = Q[S.step](); $("q").classList.toggle("hello", S.step === "welcome"); nav(); }
+function go(step, first) {
+  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+  S.step = step; S.pick = false; S.prog = 0; S.sorted = false; S.sel = 0; S.src = S.flag = false; S.added.clear();
+  if (STEPS.indexOf(step) > 4) S.disk = S.auto = true;
+  if (first && step === "connect") S.disk = S.auto = false;
+  const q = $("q"); q.style.animation = "none"; q.offsetWidth; q.style.animation = "";
+  left(); right();
+  if (!first) q.querySelector("h1").focus({preventScroll: true});
+  history.replaceState(null, "", "#" + step);
+  $("review").innerHTML = STEPS.map((s, i) => `<button data-go="${s}" ${s === step ? 'aria-current="step"' : ""}>${NAMES[i]}</button>`).join("") + `<button class="th" data-act="theme">切換深淺色</button>`;
+  if (step === "welcome") later(() => { S.sorted = true; inbox(); }, 1300);
+  if (step === "run") run();
+}
+function run() {
+  const t0 = performance.now(), total = RANGE[S.range][1], gb = MODEL[S.model][2];
+  const tick = (t) => {
+    const p = Math.min(1, Math.max(0, t - t0) / 5200), d = p * .42;
+    const k = Math.floor(p * 12) !== Math.floor(S.prog * 12); S.prog = p;
+    $("pb").style.transform = `scaleX(${p})`; $("pt").textContent = `${Math.round(p * total).toLocaleString()} / ${total.toLocaleString()} 封`;
+    $("db").style.transform = `scaleX(${d})`; $("dt").textContent = `${(d * gb).toFixed(2)} / ${gb} GB`;
+    if (k) inbox();
+    if (p < 1) raf = requestAnimationFrame(tick); else later(() => go("done"), 500);
+  };
+  tick(t0);
+}
+const flip = (set, k) => set.has(k) ? set.delete(k) : set.add(k);
+const refocus = (sel) => $("q").querySelector(sel)?.focus();
+const ACT = {
+  next: () => S.step === "done" ? (location.href = "v1-today.html") : go(STEPS[STEPS.indexOf(S.step) + 1]),
+  back: () => go(STEPS[STEPS.indexOf(S.step) - 1]),
+  sel: (b, k) => { S.sel = +k; S.src = S.flag = false; S.added.clear(); $("q").querySelectorAll(".it").forEach((x) => x.setAttribute("aria-pressed", x === b)); right(); },
+  src: (b, k) => { S.src = k === "1"; demo(); $("demo").querySelector(`[data-act=src][data-k="${k}"]`).focus(); },
+  flag: () => { S.flag = !S.flag; flag(); },
+  add: (b, k) => { S.added.add(k); b.innerHTML = `${icon("check", 14, 2.2)}已加入`; },
+  disk: (b) => { b.disabled = true; later(() => $("ds")?.setAttribute("aria-checked", "true"), 500); later(() => { S.disk = true; left(); right(); refocus("[data-act=auto]"); }, 1200); },
+  auto: () => { S.auto = true; left(); right(); $("nav").querySelector(".pri").focus(); },
+  acc: (b, k) => { S.acc[k].on = !S.acc[k].on; b.setAttribute("aria-checked", S.acc[k].on); nav(); inbox(); },
+  kind: (b, k) => { flip(S.kind, k); b.setAttribute("aria-pressed", S.kind.has(k)); inbox(); },
+  lang: (b, k) => { flip(S.lang, k); b.setAttribute("aria-pressed", S.lang.has(k)); inbox(); },
+  range: (b, k) => { S.range = +k; left(); refocus(`[data-act=range][data-k="${k}"]`); },
+  pick: () => { S.pick = true; left(); refocus("[data-act=model][aria-checked=true]"); },
+  model: (b, k) => { S.model = +k; S.pick = false; left(); refocus("[data-act=pick]"); },
+  theme: () => { const d = document.documentElement.classList.toggle("dark"); localStorage.setItem("lm-t", d ? "dark" : "light"); },
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) go(b.dataset.go, b.closest("#review") !== null);
+  else if (b.dataset.act) ACT[b.dataset.act](b, b.dataset.k);
+});
+$("q").addEventListener("input", (e) => { if (e.target.dataset.k) { S.acc[e.target.dataset.k].n = e.target.value.trim(); inbox(); } });
+$("q").addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT") e.stopPropagation(); }); // 打字時不觸發 D / P 快捷鍵
+// 滑過選項時，標出對應的信
+["mouseover", "mouseout"].forEach((ev) => $("q").addEventListener(ev, (e) => {
+  const b = e.target.closest("[data-act=kind]"); if (!b) return;
+  M.forEach((m, i) => $("m" + i).classList.toggle("hl", ev === "mouseover" && m.r === b.dataset.k));
+}));
+
+window.fitStage = () => {
+  const k = Math.min((innerWidth - 32) / 1040, (innerHeight - 32) / 728, 1.25);
+  document.querySelector(".stage").style.transform = `translate(-50%,-50%) scale(${k})`;
+};
+fitStage();
+$("inbox").classList.add("still"); // 第一次排版不要動畫
+go(STEPS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "welcome", true);
+$("inbox").offsetWidth; $("inbox").classList.remove("still");
+</script>
+</body></html>
