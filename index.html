@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LM — Local Mail｜讓信箱自己整理好</title>
-  <meta name="description" content="不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，幫你挑出要回的信、自動分類、翻譯外文。信件內容不會離開你的電腦。">
+  <meta name="description" content="不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，在你的電腦本機讀信、分類、翻譯。絕對隱私，信件永不離開你的 Mac。">
   <meta property="og:title" content="LM — Local Mail｜讓信箱自己整理好">
-  <meta property="og:description" content="接在 Mac「郵件」後面的本機整理助手。讀信、分類、翻譯都在你的電腦完成，永不刪信，隨時可復原。">
+  <meta property="og:description" content="接在 Mac「郵件」後面的本機整理助手。挑出等你回覆的信、自動分類與翻譯，絕對隱私、永不刪信、隨時可復原。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <script>
@@ -34,6 +34,8 @@
 
       <nav class="nav-links" id="nav-links" aria-label="主導覽">
         <a href="index.html" aria-current="page">總覽</a>
+        <a href="#features">功能特色</a>
+        <a href="#privacy">絕對隱私</a>
         <a href="privacy.html">隱私權政策</a>
         <a href="support.html">支援中心</a>
       </nav>
@@ -61,21 +63,21 @@
         <div class="hero-copy">
           <span class="status-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            macOS 專屬 · 全部在你的 Mac 運作
+            完全離線 · 信件永不離開這台 Mac
           </span>
           <h1>讓信箱自己整理好</h1>
           <p class="hero-lead">
-            不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，幫你挑出要回的信、自動分類、翻譯外文。你照常用原本的郵件 App，信件內容不會離開你的電腦。
+            不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，在你的電腦本機幫你讀信、分類、翻譯，結果直接同步回原本的郵件 App。不送雲端、免登入帳號，你的信永遠只屬於你。
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" href="#download">取得 macOS 版</a>
-            <a class="btn btn-lg" href="privacy.html">隱私權政策</a>
+            <a class="btn btn-lg" href="#privacy">為什麼絕對隱私？</a>
           </div>
-          <p class="hero-meta">不送雲端 · 永不刪信 · 隨時可復原</p>
+          <p class="hero-meta">零上傳 · 零追蹤 · 觀察模式只標旗標，永不刪信</p>
         </div>
 
         <!-- Interactive App Preview -->
-        <div class="app-window" id="demo-window" aria-label="LM 今日整理介面預覽">
+        <div class="app-window" id="demo-window" aria-label="LM 今日整理介面互動預覽">
           <aside class="app-left">
             <div class="app-topbar">
               <div class="traffic-lights" aria-hidden="true">
@@ -137,16 +139,17 @@
 
           <section class="app-right" id="demo-detail" aria-live="polite"></section>
         </div>
-        <p class="window-hint">點選左側信件，或切換「原文 / 譯文」體驗介面（以上為示意範例）</p>
+        <p class="window-hint">點選左側不同信件，或切換「原文 / 譯文」與「復原」直接體驗（以上為示意範例）</p>
       </div>
     </section>
 
-    <!-- Three Things -->
-    <section class="section">
+    <!-- Core Capabilities -->
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <h2>只做三件事，不打擾你的習慣</h2>
-          <p>收信、寫信照常在原本的「郵件」App 完成。LM 安靜待在選單列，整理完直接把旗標和分類同步回去。</p>
+          <p class="eyebrow">核心功能</p>
+          <h2>讀、分類、翻譯——幫你拿回每天的專注</h2>
+          <p>收信、寫信照常在原本的「郵件」App 完成。LM 在背後替你把雜訊收乾淨，只把真正重要的事推到眼前。</p>
         </div>
 
         <div class="grid-3">
@@ -156,8 +159,13 @@
                 <path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>
               </svg>
             </div>
-            <h3>讀</h3>
-            <p>值得看的信才給一句話摘要，並用橘色標出「等你回覆」。廣告和通知直接幫你安靜收好。</p>
+            <h3>讀：一眼看出誰在等你回信</h3>
+            <p>不再被上百封未讀淹沒。值得閱讀的長信自動給你一句重點摘要，並挑出真正需要你回覆的信。</p>
+            <ul class="feature-points">
+              <li>整個介面唯一的橘色，只留給「等你回覆」</li>
+              <li>一眼掌握時間、金額與待確認事項</li>
+              <li>系統通知、驗證碼與行銷信絕不誤報</li>
+            </ul>
           </article>
 
           <article class="card">
@@ -166,8 +174,13 @@
                 <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/>
               </svg>
             </div>
-            <h3>分類</h3>
-            <p>不用寫複雜規則。每個分類只要用自己的話寫一句說明，就能幫你加上旗標、封存或移到指定信箱。</p>
+            <h3>分類：用白話定義你的信箱</h3>
+            <p>不用寫複雜的關鍵字規則。只要用平常說話的方式寫一句說明，LM 就能幫你分門別類。</p>
+            <ul class="feature-points">
+              <li>內建 12 種日常分類，開箱就能用</li>
+              <li>隨時修改說明文字或新增專屬分類</li>
+              <li>自由指定動作：上旗標、封存或移到信箱</li>
+            </ul>
           </article>
 
           <article class="card">
@@ -176,30 +189,61 @@
                 <path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8.5M10 5c-.5 3.5-3 6.5-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>
               </svg>
             </div>
-            <h3>翻譯</h3>
-            <p>只翻你看不懂的語言。外文信自動翻好主旨，點開就能一鍵切換原文與中文譯文。</p>
+            <h3>翻譯：看不懂的語言才翻</h3>
+            <p>跨國工作、日文展覽、英文報價不再卡關。把你熟悉的語言勾起來，其他外文信自動幫你整理好。</p>
+            <ul class="feature-points">
+              <li>外文主旨自動翻成自然流暢的繁體中文</li>
+              <li>點開信件即可一鍵切換「原文 / 譯文」</li>
+              <li>推銷信不浪費時間翻內文，專注在重要信件</li>
+            </ul>
           </article>
+        </div>
+
+        <div class="cat-cloud" aria-label="內建 12 種預設分類">
+          <span class="cat-pill"><i style="--dot:var(--c-work)"></i>工作</span>
+          <span class="cat-pill"><i style="--dot:var(--c-school)"></i>學校</span>
+          <span class="cat-pill"><i style="--dot:var(--c-personal)"></i>個人</span>
+          <span class="cat-pill"><i style="--dot:var(--c-due)"></i>繳費</span>
+          <span class="cat-pill"><i style="--dot:var(--c-security)"></i>登入安全</span>
+          <span class="cat-pill"><i style="--dot:var(--c-travel)"></i>旅行票券</span>
+          <span class="cat-pill"><i style="--dot:var(--c-bill)"></i>帳單收據</span>
+          <span class="cat-pill"><i style="--dot:var(--c-order)"></i>訂單物流</span>
+          <span class="cat-pill"><i style="--dot:var(--c-notice)"></i>服務通知</span>
+          <span class="cat-pill"><i style="--dot:var(--c-news)"></i>電子報</span>
+          <span class="cat-pill"><i style="--dot:var(--c-promo)"></i>廣告促銷</span>
+          <span class="cat-pill"><i style="--dot:var(--c-notice)"></i>註冊驗證</span>
         </div>
       </div>
     </section>
 
-    <!-- Trust & Calm -->
+    <!-- Thoughtful Everyday Details -->
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>安心交給它整理的四個理由</h2>
-          <p>整理信箱最怕漏信、誤刪或外洩隱私。LM 從一開始就把這些顧慮都避開了。</p>
+          <p class="eyebrow">貼心設計</p>
+          <h2>安靜配合你的日常節奏</h2>
+          <p>好工具應該退在背後，只在你需要時出現，而且每一個動作都讓你握有主導權。</p>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card">
             <div class="card-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+                <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/>
               </svg>
             </div>
-            <h3>信件不會離開你的 Mac</h3>
-            <p>所有讀信、分類與翻譯都在電腦本機完成，不送雲端、不用註冊帳號，也不會另外保存你的信件全文。</p>
+            <h3>選單列快速總覽</h3>
+            <p>點開選單列圖示，立刻看到今天整理了幾封、還有幾封等你回信，也能直接看譯文或跳回「郵件」回覆。不想佔用 Dock 也能一鍵隱藏。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+              </svg>
+            </div>
+            <h3>多信箱一次搞定</h3>
+            <p>工作、個人、學校信箱同時整理，同一封信寄到多個地址不會重複出現，自己寄出的信也不會被誤認成需要回覆。</p>
           </article>
 
           <article class="card">
@@ -208,8 +252,8 @@
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
               </svg>
             </div>
-            <h3>預設「觀察模式」</h3>
-            <p>剛開始只標旗標、不移動信件，讓你先確認準確度。「需要回覆」的信也永遠留在收件匣。</p>
+            <h3>先用「觀察模式」確認</h3>
+            <p>預設只加上旗標、不移動也不封存任何信件，讓你先看準確度再決定要不要自動歸檔；「需要回覆」的信更永遠留在收件匣。</p>
           </article>
 
           <article class="card">
@@ -218,8 +262,8 @@
                 <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
               </svg>
             </div>
-            <h3>永不刪信，隨時復原</h3>
-            <p>LM 沒有刪信與寄信功能。任何旗標或移動動作，都可以單筆或全部一鍵退回原狀。</p>
+            <h3>永不刪信，一鍵復原</h3>
+            <p>LM 沒有刪除信件與自動寄信功能。任何寫回「郵件」的旗標或移動都能單筆退回，或一次全部復原回原本的樣子。</p>
           </article>
 
           <article class="card">
@@ -228,9 +272,94 @@
                 <path d="M13 2 3 14h9l-1 8 10-12h-9z"/>
               </svg>
             </div>
-            <h3>安靜又省電</h3>
-            <p>沒有信要處理時會自動釋放記憶體；使用電池或電量偏低時也會自動暫停，不拖慢你的 Mac。</p>
+            <h3>省電安靜，不搶效能</h3>
+            <p>沒在整理時自動釋放記憶體；使用電池、電量偏低或筆電溫度偏高時也會自動暫停，不讓電腦發燙或掉電。</p>
           </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+              </svg>
+            </div>
+            <h3>照常用原本的「郵件」</h3>
+            <p>不用搬信、不用學新的郵件軟體，也不必把信箱密碼交給第三方。所有整理結果都直接反映在 Mac「郵件」裡。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Absolute Privacy Flagship Section -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner">
+          <div class="privacy-banner-head">
+            <span class="status-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              絕對隱私 · 100% 本機運作
+            </span>
+            <h2>你的信件，從頭到尾不離開這台 Mac</h2>
+            <p>信箱裡有帳單、合約、驗證碼與最私密的對話。LM 不把你的信送到任何雲端伺服器——所有的讀信、分類、摘要與翻譯，都在你眼前的這台電腦離線完成。</p>
+          </div>
+
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="width:20%">你在意的事</th>
+                  <th style="width:38%">一般雲端 AI 郵件工具</th>
+                  <th style="width:42%">LM — Local Mail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="compare-label">信件內容去向</td>
+                  <td class="compare-other">上傳到外部雲端伺服器進行分析</td>
+                  <td class="compare-lm"><span class="compare-lm-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>完全留在你的 Mac，零上傳</span></span></td>
+                </tr>
+                <tr>
+                  <td class="compare-label">信箱帳號與密碼</td>
+                  <td class="compare-other">要求授權第三方存取整個信箱</td>
+                  <td class="compare-lm"><span class="compare-lm-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>不需登入、不要密碼，直接搭配「郵件」</span></span></td>
+                </tr>
+                <tr>
+                  <td class="compare-label">原文保存</td>
+                  <td class="compare-other">可能在雲端留存信件備份或快取</td>
+                  <td class="compare-lm"><span class="compare-lm-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>連本機都不另存信件全文，只記分類與摘要</span></span></td>
+                </tr>
+                <tr>
+                  <td class="compare-label">外部追蹤圖片</td>
+                  <td class="compare-other">打開信件常直接洩漏開信時間與位置</td>
+                  <td class="compare-lm"><span class="compare-lm-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>預設封鎖外部圖片，阻斷廣告追蹤</span></span></td>
+                </tr>
+                <tr>
+                  <td class="compare-label">資料收集與分析</td>
+                  <td class="compare-other">追蹤使用行為或回傳診斷紀錄</td>
+                  <td class="compare-lm"><span class="compare-lm-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>沒有後端伺服器，零追蹤、零廣告</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="privacy-pillars">
+            <div class="privacy-pillar">
+              <h3>斷網照樣運作</h3>
+              <p>初次下載完模型後，就算完全拔掉網路，分類、摘要與翻譯依然在你的電腦正常運作。</p>
+            </div>
+            <div class="privacy-pillar">
+              <h3>不碰郵件以外的檔案</h3>
+              <p>只讀取 Mac「郵件」裡的信件，絕不掃描你的照片、文件或其他個人資料夾。</p>
+            </div>
+            <div class="privacy-pillar">
+              <h3>所有控制權在你手上</h3>
+              <p>隨時可以一鍵清除分類紀錄、全部復原動作，或直接撤銷系統權限。</p>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <a class="btn btn-primary" href="privacy.html">閱讀完整隱私權政策</a>
+            <a class="btn" href="support.html">常見隱私與權限問題</a>
+          </div>
         </div>
       </div>
     </section>
@@ -240,17 +369,18 @@
       <div class="container">
         <div class="download-box">
           <div>
-            <h2>開始使用 LM</h2>
-            <p>安裝後跟著畫面開啟兩個系統權限，就能自動接上你原本的「郵件」App。</p>
+            <h2>把清靜還給你的收件匣</h2>
+            <p>安裝後跟著引導完成設定，幾分鐘內就能讓 LM 幫你整理好信箱。過程中全程本機運作，放心試用。</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px">
               <a class="btn btn-primary btn-lg" href="mailto:mail@wutoby.com?subject=LM%20macOS%20下載詢問">取得最新版本</a>
-              <a class="btn btn-lg" href="support.html">查看使用說明</a>
+              <a class="btn btn-lg" href="support.html">查看使用指南</a>
             </div>
           </div>
 
           <ul class="spec-list">
             <li><span>系統需求</span><strong>macOS 26 以上</strong></li>
             <li><span>電腦機型</span><strong>Apple Silicon（M1 或更新）</strong></li>
+            <li><span>記憶體</span><strong>8 GB 以上（自動推薦合適模型）</strong></li>
             <li><span>搭配使用</span><strong>Mac 內建「郵件」App</strong></li>
             <li><span>隱私保護</span><strong style="color:var(--ok)">完全本機 · 零上傳</strong></li>
           </ul>
