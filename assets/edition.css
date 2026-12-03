@@ -23,6 +23,77 @@
   padding-block: clamp(3rem, 5.7vw, 5rem) clamp(3.25rem, 6.5vw, 5.75rem);
 }
 
+/* Paper light stays behind both content and product imagery. */
+.edition-hero,
+.edition-home .vault-band {
+  position: relative;
+  isolation: isolate;
+}
+
+.edition-hero {
+  --ambient-light: rgb(153 123 83 / 32%);
+  --ambient-tone: rgb(179 157 122 / 17%);
+}
+
+:root.dark .edition-hero {
+  --ambient-light: rgb(164 128 82 / 27%);
+  --ambient-tone: rgb(104 83 60 / 15%);
+}
+
+.edition-home .vault-band {
+  --ambient-light: rgb(154 119 75 / 30%);
+  --ambient-tone: rgb(112 91 68 / 15%);
+}
+
+.edition-ambient {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.edition-ambient::before,
+.edition-ambient::after {
+  position: absolute;
+  content: "";
+}
+
+.edition-ambient::before {
+  inset: -30% -42%;
+  background: linear-gradient(119deg, transparent 34%, var(--ambient-light) 48%, var(--ambient-light) 51%, transparent 64%);
+  transform: translate3d(-21%, -5%, 0);
+}
+
+.edition-ambient::after {
+  inset: -26% 17% -43% -29%;
+  background: radial-gradient(ellipse at 43% 59%, var(--ambient-tone), transparent 66%);
+  transform: translate3d(12%, 7%, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .edition-ambient::before {
+    animation: edition-light-drift 9s ease-in-out -1.8s infinite alternate paused;
+  }
+
+  .edition-ambient::after {
+    animation: edition-tone-drift 16s ease-in-out -3s infinite alternate paused;
+  }
+
+  :root:not(.is-paused) .edition-ambient.is-in-view::before,
+  :root:not(.is-paused) .edition-ambient.is-in-view::after {
+    animation-play-state: running;
+  }
+
+  @keyframes edition-light-drift {
+    to { transform: translate3d(21%, 6%, 0); }
+  }
+
+  @keyframes edition-tone-drift {
+    to { transform: translate3d(-16%, -10%, 0); }
+  }
+}
+
 .edition-opening {
   display: grid;
   grid-template-columns: minmax(21rem, .8fr) minmax(0, 1.65fr);
