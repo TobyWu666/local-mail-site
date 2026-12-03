@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LM · Mac 上的郵件整理助手</title>
-  <meta name="description" content="LM 搭配 Mac 內建的「郵件」，幫你找出需要回覆的信、分類、摘要與翻譯。信件內容留在你的 Mac。">
-  <meta property="og:title" content="LM · Mac 上的郵件整理助手">
-  <meta property="og:description" content="LM 搭配 Mac 內建的「郵件」，幫你找出需要回覆的信、分類、摘要與翻譯。信件內容留在你的 Mac。">
+  <title>LM — Local Mail｜讓信箱，自己整理好。</title>
+  <meta name="description" content="不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，在你的電腦本機幫你讀信、分類、翻譯。絕對隱私，信件永不離開這台 Mac。">
+  <meta property="og:title" content="LM — Local Mail｜讓信箱，自己整理好。">
+  <meta property="og:description" content="接在 Mac「郵件」後面的本機整理助手。挑出等你回覆的信、自動分類與翻譯，絕對隱私、永不刪信、隨時可復原。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <script>
@@ -19,10 +19,8 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/product.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="LM 首頁">
@@ -59,93 +57,342 @@
     </div>
   </header>
 
-  <main id="main">
-    <div class="product-main">
-      <section class="hero wrap" aria-labelledby="title">
-        <div class="hero-intro">
-          <h1 id="title"><span>一眼看出</span><span>哪些信需要回覆。</span></h1>
-          <div class="hero-copy">
-            <p>LM 搭配 Mac 內建的「郵件」，在背景分類、摘要與翻譯。需要回覆的信會特別標出，信件內容留在你的 Mac。</p>
-            <a class="button" href="#preview">
-              看 App 畫面
-              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
-                <path d="M10 3.5v12m-4.5-4.5 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <p class="requirements">Apple Silicon · macOS 26 以上</p>
+  <main>
+    <!-- Hero: Asymmetric Opening + Floating macOS Desk Stage -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <h1 class="hero-title">讓信箱，<br>自己整理好。</h1>
+
+          <div class="hero-aside">
+            <p class="hero-lead">
+              不是另一個郵件 App。LM 接在 Mac 的「郵件」後面，在你的電腦本機幫你讀信、分類、翻譯，結果直接同步回原本的郵件 App。
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#download">取得 macOS 版</a>
+              <a class="text-link" href="#privacy">為什麼絕對隱私</a>
+            </div>
+            <div class="hero-promise">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>完全免費、免登入帳號 · 信件永不離開這台 Mac，永不刪信</span>
+            </div>
           </div>
         </div>
 
-        <figure class="preview" id="preview">
-          <div class="preview-stage">
-            <div class="product-window">
-              <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                今日整理
+        <div class="desk-stage">
+          <div class="mac-menubar" aria-hidden="true">
+            <div class="mac-menubar-left">
+              <span style="font-weight:600;color:var(--ink)">LM</span>
+              <span>今日整理</span>
+              <span>類別規則</span>
+              <span>設定</span>
+            </div>
+            <div class="mac-menubar-right tnum">
+              <span class="menubar-lm">
+                <svg width="12" height="11" viewBox="0 0 344 324" fill="currentColor">
+                  <path d="M0 28A28 28 0 0 1 56 28V244A24 24 0 0 0 80 268H316A28 28 0 0 1 316 324H80A80 80 0 0 1 0 244Z"/>
+                  <path d="M139.8 8.2L218 86.4L296.2 8.2A28 28 0 0 1 344 28V204A28 28 0 0 1 288 204V95.6L237.8 145.8A28 28 0 0 1 198.2 145.8L100.2 47.8A28 28 0 1 1 139.8 8.2Z"/>
+                </svg>
+                <b>4</b> 封等你回覆
+              </span>
+              <span>12 月 3 日 週四 10:24</span>
+            </div>
+          </div>
+
+          <div class="app-window" id="demo-window" aria-label="LM 今日整理介面互動預覽">
+            <aside class="app-left">
+              <div class="app-topbar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="tnum" style="font-size:11.5px;color:var(--ink-3)">今日整理</span>
               </div>
-              <picture>
-                <source media="(max-width: 600px)" srcset="assets/lm-today-detail.png" width="1248" height="700">
-                <img src="assets/lm-today.png" width="2080" height="1360" fetchpriority="high"
-                     alt="LM 今日整理畫面，顯示一封日文郵件的中文摘要。">
-              </picture>
-            </div>
+
+              <div class="app-hero">
+                <div class="app-hero-title">今天</div>
+                <div class="app-hero-date">12 月 3 日 週四 · 個人、工作信箱</div>
+                <div class="app-kpi tnum">
+                  <span class="kpi-hot"><b>4</b>封等你回覆</span>
+                  <span><b>41</b>封已整理</span>
+                  <span><b>3</b>封已翻譯</span>
+                </div>
+              </div>
+
+              <div class="app-section-label">
+                <span>需要回覆</span>
+                <span style="color:var(--signal)">橘色旗標</span>
+              </div>
+
+              <div class="mail-list" id="demo-mail-list" role="listbox" aria-label="範例信件清單"></div>
+
+              <div class="app-section-label" style="margin-top:6px">
+                <span>已自動整理 · 37</span>
+              </div>
+
+              <div class="auto-list">
+                <div class="auto-row">
+                  <span class="cat-chip" style="--dot:var(--c-bill)"><i></i>帳單收據</span>
+                  <span class="auto-act">移到「帳單收據」</span>
+                  <span class="auto-num tnum">3</span>
+                </div>
+                <div class="auto-row">
+                  <span class="cat-chip" style="--dot:var(--c-travel)"><i></i>旅行票券</span>
+                  <span class="auto-act">移到「旅行票券」</span>
+                  <span class="auto-num tnum">1</span>
+                </div>
+                <div class="auto-row">
+                  <span class="cat-chip" style="--dot:var(--c-news)"><i></i>電子報</span>
+                  <span class="auto-act">封存</span>
+                  <span class="auto-num tnum">9</span>
+                </div>
+                <div class="auto-row">
+                  <span class="cat-chip" style="--dot:var(--c-notice)"><i></i>服務通知</span>
+                  <span class="auto-act">封存</span>
+                  <span class="auto-num tnum">24</span>
+                </div>
+              </div>
+
+              <div class="app-foot" id="demo-app-foot">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>本機處理 · 未連網</span>
+                <span class="app-foot-right tnum">10:24 已同步</span>
+              </div>
+            </aside>
+
+            <section class="app-right" id="demo-detail" aria-live="polite"></section>
           </div>
-          <figcaption>
-            <span>「今日整理」顯示待處理信件、摘要與譯文。畫面使用範例信件。</span>
-            <span class="preview-links">
-              <a href="assets/lm-today.png">查看完整截圖</a>
-              <a href="demo.html">試用互動展示</a>
-            </span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="features wrap" id="features" aria-labelledby="features-title">
-        <div class="feature-copy">
-          <h2 id="features-title">打開選單列，<br>看看有哪些信在等你。</h2>
-          <dl>
-            <div>
-              <dt>先看需要回覆的信</dt>
-              <dd>LM 把待回覆的信集中在一起。從選單列點一下，就能回到「郵件」打開原信。</dd>
-            </div>
-            <div>
-              <dt>外文郵件，先看中文摘要</dt>
-              <dd>先讀重點，再切換原文和譯文。收到外文信時，也能從選單列直接看譯文。</dd>
-            </div>
-            <div>
-              <dt>收據、電子報和通知自動分類</dt>
-              <dd>你可以為不同類別設定整理方式，並在「今日整理」查看已處理的信件。</dd>
-            </div>
-          </dl>
         </div>
-        <figure class="menu-stage">
-          <img src="assets/lm-menubar.png" width="720" height="1040" loading="lazy" decoding="async"
-               alt="LM 選單列面板，顯示待處理信件、中文摘要，以及看譯文和打開郵件的按鈕。">
-          <figcaption>選單列面板</figcaption>
-        </figure>
-      </section>
 
-      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
-        <div class="privacy-content">
-          <h2 id="privacy-title">信件內容<br>留在你的 Mac。</h2>
+        <p class="window-caption">點選左側任一信件，或切換「原文 / 譯文」與「復原」直接體驗（以上均為示意範例）</p>
+      </div>
+    </section>
+
+    <!-- Core Capabilities: Open Architectural 3-Column Ledger + Interactive 12-Category Explorer -->
+    <section class="chapter" id="features">
+      <div class="container">
+        <div class="chapter-head" data-reveal>
+          <h2>讀、分類、翻譯。<br>只做這三件事。</h2>
+          <p>收信與寫信照常在 Mac 原本的「郵件」完成。LM 安靜在背後把雜訊收好，只把真正需要你回應的事推到眼前。</p>
+        </div>
+
+        <div class="ledger-3" data-rule data-reveal>
+          <div class="ledger-col">
+            <h3 class="ledger-word">
+              <span>讀</span>
+              <span class="ledger-word-signal"><span class="signal-dot" aria-hidden="true"></span>等你回覆</span>
+            </h3>
+            <p class="ledger-sub">一眼看出誰真的在等你回信</p>
+            <p class="ledger-body">不再被上百封未讀淹沒。值得閱讀的長信自動給你一句重點摘要，並挑出真人寄來、需要你回應或確認的信。</p>
+            <ul class="ledger-points">
+              <li>整個介面唯一的橘色，只留給「需要回覆」</li>
+              <li>一眼掌握時間、金額與待確認事項</li>
+              <li>驗證碼、系統通知與廣告推播絕不打擾</li>
+            </ul>
+          </div>
+
+          <div class="ledger-col">
+            <h3 class="ledger-word">分類</h3>
+            <p class="ledger-sub">用一句白話，定義自己的收件匣</p>
+            <p class="ledger-body">不必寫繁瑣的過濾規則。每個分類只要用平常說話的方式寫一句說明，LM 就會照你的標準加上旗標、封存或移到指定信箱。</p>
+            <ul class="ledger-points">
+              <li>內建 12 種日常分類，開箱就能上手</li>
+              <li>隨時修改一句話說明，或新增自己的分類</li>
+              <li>每個分類都能各自決定旗標色與歸檔方式</li>
+            </ul>
+          </div>
+
+          <div class="ledger-col">
+            <h3 class="ledger-word">翻譯</h3>
+            <p class="ledger-sub">看得懂的不動，看不懂的才翻</p>
+            <p class="ledger-body">把你熟悉的語言勾起來，外文信自動翻成自然流暢的繁體中文主旨；點開信件就能一鍵切換原文與譯文。</p>
+            <ul class="ledger-points">
+              <li>跨國合作、日文展覽、英文報價一眼看懂</li>
+              <li>保留段落、日期、金額與專有名詞</li>
+              <li>推銷與廣告信不浪費電力翻內文</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive 12-Category Rule Preview -->
+        <div class="cat-explorer" data-reveal>
           <div>
-            <p>分類、摘要與翻譯都在 Mac 上處理。LM 透過 macOS 的權限讀取「郵件」資料，並在你允許後將旗標或移動等操作寫回「郵件」。</p>
-            <p>可以先開啟觀察模式，讓 LM 加上旗標，信件留在原處。LM 對郵件做過的變更也能從「今日整理」復原。</p>
-            <a class="policy-link" href="privacy.html">閱讀隱私權政策</a>
+            <h3 class="cat-explorer-title">開箱即用的 12 種日常分類</h3>
+            <p class="cat-explorer-hint">點選任一分類，看看 LM 怎麼用一句話理解你的信箱（皆可自由修改）。</p>
+            <div class="cat-pills" id="cat-pills" role="tablist" aria-label="內建 12 種分類"></div>
+          </div>
+
+          <div class="cat-rule-readout" id="cat-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Everyday Craft: Sticky Left + Menu Bar Popover / Right Hairline List -->
+    <section class="chapter chapter-alt">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="sticky-col" data-reveal>
+            <h2>安靜退在背後，<br>只在需要時出現。</h2>
+            <p>好工具不該搶你的注意力。LM 住在選單列，把整理好的結果直接同步回「郵件」，而且每一步都由你做主。</p>
+
+            <div class="menubar-popover" aria-label="LM 選單列面板示意">
+              <div class="mp-head">
+                <span class="mp-count tnum"><b>4</b>封等你回覆</span>
+                <span class="mp-sub tnum">今天已整理 41 封</span>
+              </div>
+              <div class="mp-list">
+                <div class="mp-item">
+                  <span class="avatar">優</span>
+                  <div>
+                    <div class="mp-item-title">田中 優 <span class="lang-tag" style="margin-left:4px">日 → 中</span></div>
+                    <div class="mp-item-desc">約 12/9 線上討論京都展覽場地與預算</div>
+                  </div>
+                </div>
+                <div class="mp-item">
+                  <span class="avatar">子凱</span>
+                  <div>
+                    <div class="mp-item-title">林子凱</div>
+                    <div class="mp-item-desc">12/10 工作坊場地確認，請回覆人數與預算</div>
+                  </div>
+                </div>
+                <div class="mp-item">
+                  <span class="avatar">KW</span>
+                  <div>
+                    <div class="mp-item-title">Klaus Weber <span class="lang-tag" style="margin-left:4px">德 → 中</span></div>
+                    <div class="mp-item-desc">翻譯報價 EUR 2,400，希望 12/15 前確認</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mp-foot">
+                <span style="display:inline-flex;align-items:center;gap:6px"><span class="live-dot" aria-hidden="true"></span>觀察模式開啟中</span>
+                <span>打開主視窗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-list" data-rule data-reveal>
+            <div class="detail-row">
+              <h3>選單列一眼看清</h3>
+              <p>隨時點開選單列圖示，就能看到今天整理了幾封、還有誰在等你回信，也能直接看譯文或跳回「郵件」回覆。不想佔用 Dock 也能一鍵隱藏。</p>
+            </div>
+            <div class="detail-row">
+              <h3>多信箱一次整理</h3>
+              <p>工作、個人、學校信箱同時管理，同一封信寄到多個地址不會重複出現，自己寄出的信也不會被誤認成待回覆。</p>
+            </div>
+            <div class="detail-row">
+              <h3>預設「觀察模式」</h3>
+              <p>剛開始只標旗標、不移動也不封存任何信件，讓你先看準確度再決定要不要自動歸檔；「需要回覆」的信更永遠留在收件匣。</p>
+            </div>
+            <div class="detail-row">
+              <h3>永不刪信，隨時復原</h3>
+              <p>LM 沒有刪信與寄信功能。任何寫回「郵件」的旗標或移動，都可以單筆退回，或在設定裡一次全部復原。</p>
+            </div>
+            <div class="detail-row">
+              <h3>安靜省電，不搶效能</h3>
+              <p>沒在整理時自動釋放記憶體；拔掉電源、開啟低電量模式或筆電偏熱時也會自動暫停，不讓風扇狂轉或拖慢工作。</p>
+            </div>
+            <div class="detail-row">
+              <h3>照常用原本的「郵件」</h3>
+              <p>不用搬信、不用學新的郵件介面，也不必把信箱密碼交給第三方。所有旗標與分類都直接寫回 Mac「郵件」。</p>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
+    <!-- Flagship Absolute Privacy Band: Full-Bleed Deep Sumi-Ink Vault -->
+    <section class="vault-band" id="privacy">
+      <div class="container">
+        <div class="vault-seal" data-reveal>
+          <span class="vault-seal-badge">
+            <span class="ink-spinner" data-ink-spinner="loop" data-size="30" aria-hidden="true"></span>
+          </span>
+          <span class="vault-seal-text">
+            <span class="vault-seal-title"><span class="live-dot" aria-hidden="true"></span>本機即時運算 · 全程離線</span>
+            <span class="vault-seal-sub">讀信、分類、摘要與翻譯都在你的 Mac 裡完成</span>
+          </span>
+        </div>
+
+        <div class="vault-head" data-reveal>
+          <h2>你的信件，<br>從頭到尾不離開這台 Mac。</h2>
+          <p>信箱裡有帳單、合約、驗證碼與最私密的對話。LM 不把你的信送到任何雲端伺服器——所有讀信、分類、摘要與翻譯，都在你眼前的這台電腦離線完成。</p>
+        </div>
+
+        <div class="vault-table-wrap" data-rule>
+          <table class="vault-table">
+            <thead>
+              <tr>
+                <th style="width:20%">你在意的事</th>
+                <th style="width:38%">一般雲端 AI 郵件工具</th>
+                <th style="width:42%">LM — Local Mail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="vt-topic">信件內容去向</td>
+                <td class="vt-cloud">上傳到外部雲端伺服器進行分析</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>100% 留在你的 Mac，零上傳</span></span></td>
+              </tr>
+              <tr>
+                <td class="vt-topic">費用與帳號</td>
+                <td class="vt-cloud">需綁定帳號登入，多數採月費訂閱制</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>完全免費、免註冊免登入，無訂閱無廣告</span></span></td>
+              </tr>
+              <tr>
+                <td class="vt-topic">信箱密碼授權</td>
+                <td class="vt-cloud">要求授權第三方存取整個信箱</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>不要信箱密碼，直接搭配 Mac「郵件」</span></span></td>
+              </tr>
+              <tr>
+                <td class="vt-topic">原文保存</td>
+                <td class="vt-cloud">雲端可能留存信件副本或快取</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>連本機都不另存全文，只記分類與摘要</span></span></td>
+              </tr>
+              <tr>
+                <td class="vt-topic">外部追蹤圖片</td>
+                <td class="vt-cloud">開信常直接洩漏閱讀時間與位置</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>預設封鎖外部圖片，阻斷開信追蹤</span></span></td>
+              </tr>
+              <tr>
+                <td class="vt-topic">資料收集與分析</td>
+                <td class="vt-cloud">收集使用習慣或回傳診斷資料</td>
+                <td class="vt-lm"><span class="vt-lm-inner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>無後端伺服器，零追蹤、零廣告</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vault-pillars" data-reveal>
+          <div class="vault-pillar">
+            <h3>斷網照樣運作</h3>
+            <p>初次下載完模型後，就算完全拔掉網路，讀信、分類、摘要與翻譯依然在你的電腦正常運作。</p>
+          </div>
+          <div class="vault-pillar">
+            <h3>絕不碰郵件以外的檔案</h3>
+            <p>只讀取 Mac「郵件」裡的信件，不會掃描你的照片、文件或其他個人資料夾。</p>
+          </div>
+          <div class="vault-pillar">
+            <h3>所有控制權在你手上</h3>
+            <p>隨時可以一鍵清除本機紀錄、全部復原寫回動作，或到系統設定撤銷權限。</p>
+          </div>
+        </div>
+
+        <div class="vault-actions">
+          <a class="btn btn-inverted" href="privacy.html">閱讀完整隱私權政策</a>
+          <a class="btn btn-inverted-ghost" href="support.html">常見隱私與權限問題</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Download Band -->
     <section class="closing-band" id="download">
       <div class="container">
         <div class="closing-grid" data-reveal>
           <div class="closing-copy">
             <img class="app-icon-img" src="assets/icon.svg" alt="LM App 圖示" width="68" height="68">
-            <h2>取得 LM macOS 版</h2>
+            <h2>把清靜還給你的收件匣。</h2>
             <p>完全免費、免登入帳號。安裝後跟著畫面開啟兩個系統權限，幾分鐘內就能讓 LM 接上你原本的「郵件」開始整理。</p>
             <div class="closing-cta">
-              <a class="btn btn-primary" href="mailto:mail@wutoby.com?subject=LM%20macOS%20下載詢問">來信索取最新版本</a>
+              <a class="btn btn-primary" href="mailto:mail@wutoby.com?subject=LM%20macOS%20下載詢問">取得最新版本</a>
               <a class="btn" href="support.html">查看使用指南</a>
             </div>
           </div>
@@ -178,8 +425,6 @@
           <a href="index.html">總覽</a>
           <a href="privacy.html">隱私權政策</a>
           <a href="support.html">支援中心</a>
-          <a href="demo.html">互動展示</a>
-          <a href="design.html">設計探索</a>
           <a href="mailto:mail@wutoby.com">聯絡我們</a>
         </div>
       </div>
