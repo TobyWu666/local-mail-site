@@ -1,0 +1,381 @@
+(() => {
+  'use strict';
+
+  /* ========================================================================
+     1. 深淺色切換（記憶於 localStorage，並支援快捷鍵 D）
+     ======================================================================== */
+  const root = document.documentElement;
+  const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+
+  const sunSvg =
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const moonSvg =
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+  function syncThemeIcons() {
+    const isDark = root.classList.contains('dark');
+    themeButtons.forEach((btn) => {
+      btn.innerHTML = isDark ? sunSvg : moonSvg;
+      btn.setAttribute('aria-label', isDark ? '切換為淺色外觀' : '切換為深色外觀');
+    });
+  }
+
+  function toggleTheme() {
+    const nextDark = !root.classList.contains('dark');
+    root.classList.toggle('dark', nextDark);
+    try {
+      localStorage.setItem('lm-site-theme', nextDark ? 'dark' : 'light');
+    } catch (_) {}
+    syncThemeIcons();
+  }
+
+  themeButtons.forEach((btn) => btn.addEventListener('click', toggleTheme));
+  syncThemeIcons();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    if (e.key === 'd' || e.key === 'D') toggleTheme();
+  });
+
+  /* ========================================================================
+     2. 行動裝置導覽選單
+     ======================================================================== */
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ========================================================================
+     3. 首頁互動式 App 視窗預覽（全為虛構 .example 範例）
+     ======================================================================== */
+  const listEl = document.getElementById('demo-mail-list');
+  const detailEl = document.getElementById('demo-detail');
+
+  if (listEl && detailEl) {
+    const DEMO_MAILS = [
+      {
+        id: 'tanaka',
+        from: '田中 優',
+        ini: '優',
+        addr: 'yu.tanaka@kyoto-gallery.example',
+        time: '09:20',
+        fullTime: '今天 09:20',
+        cat: '工作',
+        catDot: 'var(--c-work)',
+        lang: '日',
+        subject: '展示会の打ち合わせについて',
+        zhSubject: '關於展覽的討論',
+        summary: '想約 12/9（三）14:00 線上討論京都展覽的場地候選、整體預算與翻譯分工，請確認時間。',
+        actionText: '已在郵件 App 標橘色旗標（觀察模式）',
+        src: [
+          'お疲れ様です。田中です。',
+          '3月の京都展示会について、一度オンラインで打ち合わせをさせていただけないでしょうか。',
+          '候補日：12月9日（水）14:00〜15:00',
+          '議題：会場の候補（2か所）、全体予算、翻訳の体制',
+          'ご都合をお知らせいただけますと幸いです。',
+          '田中 優',
+        ],
+        dst: [
+          '辛苦了，我是田中。',
+          '關於 3 月的京都展覽，想跟您約一次線上會議。',
+          '候選時間：12 月 9 日（三）14:00–15:00',
+          '議題：場地候選（兩處）、整體預算、翻譯分工',
+          '再麻煩告訴我您方便的時間。',
+          '田中 優',
+        ],
+      },
+      {
+        id: 'lin',
+        from: '林子凱',
+        ini: '子凱',
+        addr: 'zikai.lin@studio-north.example',
+        time: '09:41',
+        fullTime: '今天 09:41',
+        cat: '工作',
+        catDot: 'var(--c-work)',
+        lang: '中',
+        subject: '下週工作坊的場地確認',
+        zhSubject: '',
+        summary: '場地已確認 12/10（四）14:00–18:00；請回覆最終人數、茶點預算與開場時長。',
+        actionText: '已在郵件 App 標橘色旗標（觀察模式）',
+        src: [
+          '早安，剛剛跟場地方確認好了，12/10（四）下午 14:00–18:00 已經保留下來。',
+          '進場時間從 13:30 開始，投影機跟雙麥克風都包含在內。',
+          '這兩天需要跟你確認三件事：最終出席人數、茶點預算上限，以及開場簡報預計留幾分鐘。',
+          '方便的話今天下班前回我一聲，謝謝！',
+        ],
+        dst: null,
+      },
+      {
+        id: 'weber',
+        from: 'Klaus Weber',
+        ini: 'KW',
+        addr: 'k.weber@verlag-nord.example',
+        time: '08:12',
+        fullTime: '今天 08:12',
+        cat: '工作',
+        catDot: 'var(--c-work)',
+        lang: '德',
+        subject: 'Angebot für die Übersetzung',
+        zhSubject: '手冊翻譯報價單',
+        summary: '德文版手冊翻譯報價 EUR 2,400、預計兩週交件，希望 12/15 前回覆是否確認。',
+        actionText: '已在郵件 App 標橘色旗標（觀察模式）',
+        src: [
+          'Guten Tag,',
+          'vielen Dank für die Zusendung des Manuskripts. Gerne unterbreiten wir Ihnen folgendes Angebot für die Übersetzung ins Deutsche:',
+          'Honorar: EUR 2.400 (netto) · Lieferzeit: ca. 2 Wochen nach Freigabe.',
+          'Bitte geben Sie uns bis zum 15. Dezember kurz Bescheid, ob wir starten dürfen.',
+          'Mit freundlichen Grüßen, Klaus Weber',
+        ],
+        dst: [
+          '您好：',
+          '感謝寄來手冊稿件。以下為本次德文版翻譯的正式報價：',
+          '費用：EUR 2,400（未稅）· 交期：確認後約兩週內完成。',
+          '再煩請於 12 月 15 日前告知是否可以啟動作業。',
+          '順頌商祺，Klaus Weber',
+        ],
+      },
+      {
+        id: 'mira',
+        from: 'Mira Chen',
+        ini: 'MC',
+        addr: 'mira@chen-notes.example',
+        time: '08:40',
+        fullTime: '今天 08:40',
+        cat: '個人',
+        catDot: 'var(--c-personal)',
+        lang: '英',
+        subject: 'Coffee next week?',
+        zhSubject: '下週喝咖啡？',
+        summary: '週二到週五人在台北，想約個下午見面聊你最近在做的本機郵件工具。',
+        actionText: '已在郵件 App 標橘色旗標（觀察模式）',
+        src: [
+          'Hey! I will be in Taipei from Tuesday through Friday next week.',
+          'Would love to catch up over coffee and hear how the local mail tool is coming along.',
+          'Let me know which afternoon works best for you!',
+          '— Mira',
+        ],
+        dst: [
+          '嗨！我下週二到週五都會在台北。',
+          '很想約喝杯咖啡敘敘舊，順便聽聽你最近在做的本機郵件工具進展如何。',
+          '再告訴我你哪個下午比較方便！',
+          '— Mira',
+        ],
+      },
+    ];
+
+    let selectedId = DEMO_MAILS[0].id;
+    let mode = 'dst'; // 'dst' = 譯文, 'src' = 原文
+    const undoneSet = new Set();
+
+    const sparkleSvg =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9L4.3 9.7l4.9-1.8z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>';
+    const checkSvg =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    const undoSvg =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    const mailSvg =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>';
+
+    function renderList() {
+      listEl.innerHTML = DEMO_MAILS.map((m) => {
+        const isSel = m.id === selectedId;
+        const langPill = m.lang !== '中' ? `<span class="lang-tag">${m.lang} → 中</span>` : '';
+        return `
+          <button type="button" class="mail-row ${isSel ? 'is-selected' : ''}" role="option" aria-selected="${isSel}" data-mail-id="${m.id}">
+            <span class="avatar">${m.ini}</span>
+            <span class="mail-row-body">
+              <span class="mail-row-top">
+                <span>${m.from}</span>
+                ${langPill}
+                <span class="mail-row-time tnum">${m.time}</span>
+              </span>
+              <span class="mail-row-summary">${m.summary}</span>
+            </span>
+          </button>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-mail-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedId = btn.dataset.mailId;
+          mode = 'dst';
+          renderList();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const m = DEMO_MAILS.find((x) => x.id === selectedId) || DEMO_MAILS[0];
+      const hasTranslation = Array.isArray(m.dst);
+      const showDst = hasTranslation && mode === 'dst';
+      const paragraphs = showDst ? m.dst : m.src;
+      const isUndone = undoneSet.has(m.id);
+
+      const segHtml = hasTranslation
+        ? `<div class="seg" role="group" aria-label="切換原文與譯文">
+             <button type="button" data-body-mode="src" class="${!showDst ? 'is-active' : ''}">原文</button>
+             <button type="button" data-body-mode="dst" class="${showDst ? 'is-active' : ''}">譯文</button>
+           </div>`
+        : `<span style="margin-left:auto;font-size:11.5px;color:var(--text-3)">已符合閱讀語言，不需翻譯</span>`;
+
+      detailEl.innerHTML = `
+        <div class="app-right-top">
+          <span class="btn btn-sm" style="pointer-events:none;opacity:.85">${mailSvg}在郵件 App 打開</span>
+        </div>
+        <div class="app-doc">
+          <div class="doc-sender">
+            <span class="avatar avatar-lg">${m.ini}</span>
+            <div>
+              <div class="doc-sender-name">${m.from}</div>
+              <div class="doc-sender-addr tnum">${m.addr} · ${m.fullTime}</div>
+            </div>
+            <div class="doc-chips">
+              <span class="cat-chip" style="--dot:${m.catDot}"><i></i>${m.cat}</span>
+              <span class="cat-chip" style="--dot:var(--c-reply);color:var(--signal)"><i></i>需要回覆</span>
+            </div>
+          </div>
+
+          <h3 class="doc-subject">${m.subject}</h3>
+          ${m.zhSubject ? `<p class="doc-sub-zh">${m.zhSubject}</p>` : ''}
+
+          <div class="doc-summary">
+            ${sparkleSvg}
+            <span>${m.summary}</span>
+          </div>
+
+          <div class="doc-body-head">
+            <span class="doc-body-label">內文</span>
+            ${hasTranslation ? `<span class="lang-tag">${m.lang} → 中</span>` : ''}
+            ${segHtml}
+          </div>
+
+          <div class="doc-body-text">
+            ${paragraphs.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+        </div>
+
+        <div class="app-action-bar">
+          <span class="action-status ${isUndone ? 'is-undone' : ''}">
+            ${isUndone ? undoSvg : checkSvg}
+            <span>${isUndone ? '已復原：已取消郵件 App 的橘色旗標' : m.actionText}</span>
+          </span>
+          <div class="action-btns">
+            <button type="button" class="btn btn-sm btn-ghost" id="demo-undo-btn">
+              ${undoSvg}${isUndone ? '重新套用' : '復原'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      detailEl.querySelectorAll('[data-body-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.bodyMode;
+          renderDetail();
+        });
+      });
+
+      const undoBtn = document.getElementById('demo-undo-btn');
+      if (undoBtn) {
+        undoBtn.addEventListener('click', () => {
+          if (undoneSet.has(m.id)) undoneSet.delete(m.id);
+          else undoneSet.add(m.id);
+          renderDetail();
+        });
+      }
+    }
+
+    renderList();
+    renderDetail();
+  }
+
+  /* ========================================================================
+     4. 支援中心：即時關鍵字搜尋與分類篩選
+     ======================================================================== */
+  const faqSearch = document.getElementById('faq-search');
+  const faqClear = document.getElementById('faq-search-clear');
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+  const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
+  const faqCount = document.getElementById('faq-count');
+  const faqEmpty = document.getElementById('faq-empty');
+
+  if (faqItems.length > 0) {
+    let activeCat = 'all';
+
+    function applyFaqFilter() {
+      const q = (faqSearch ? faqSearch.value : '').trim().toLowerCase();
+      if (faqClear) faqClear.classList.toggle('is-visible', q.length > 0);
+
+      let visible = 0;
+      faqItems.forEach((item) => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const text = item.textContent.toLowerCase();
+        const matchQuery = !q || text.includes(q);
+        const show = matchCat && matchQuery;
+        item.classList.toggle('is-hidden', !show);
+        if (show) {
+          visible++;
+          if (q.length >= 2) item.open = true;
+        }
+      });
+
+      if (faqCount) faqCount.textContent = `顯示 ${visible} 則問題`;
+      if (faqEmpty) faqEmpty.classList.toggle('is-visible', visible === 0);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.filter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFaqFilter();
+      });
+    });
+
+    if (faqSearch) faqSearch.addEventListener('input', applyFaqFilter);
+    if (faqClear && faqSearch) {
+      faqClear.addEventListener('click', () => {
+        faqSearch.value = '';
+        faqSearch.focus();
+        applyFaqFilter();
+      });
+    }
+
+    applyFaqFilter();
+  }
+
+  /* ========================================================================
+     5. 隱私權政策：左側目錄捲動高亮
+     ======================================================================== */
+  const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sections = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            tocLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+})();
