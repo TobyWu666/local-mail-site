@@ -1,10 +1,47 @@
 (() => {
   'use strict';
 
-  /* ========================================================================
-     1. 深淺色切換（記憶於 localStorage，支援快捷鍵 D）
-     ======================================================================== */
   const root = document.documentElement;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    root.classList.add('has-motion');
+  }
+
+  /* 分頁隱藏時暫停微循環動畫 */
+  document.addEventListener('visibilitychange', () => {
+    root.classList.toggle('is-paused', document.hidden);
+  });
+
+  /* ========================================================================
+     1. 頂部極細閱讀進度線（全站自動掛載）
+     ======================================================================== */
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
+
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateProgress();
+  }
+
+  /* ========================================================================
+     2. 深淺色切換（含圖示微旋轉與快捷鍵 D）
+     ======================================================================== */
   const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 
   const sunSvg =
@@ -20,27 +57,32 @@
     });
   }
 
-  function toggleTheme() {
+  function toggleTheme(triggerBtn) {
     const nextDark = !root.classList.contains('dark');
     root.classList.toggle('dark', nextDark);
     try {
       localStorage.setItem('lm-site-theme', nextDark ? 'dark' : 'light');
     } catch (_) {}
     syncThemeIcons();
+
+    if (!reducedMotion && triggerBtn) {
+      triggerBtn.classList.add('is-spinning');
+      setTimeout(() => triggerBtn.classList.remove('is-spinning'), 340);
+    }
   }
 
-  themeButtons.forEach((btn) => btn.addEventListener('click', toggleTheme));
+  themeButtons.forEach((btn) => btn.addEventListener('click', () => toggleTheme(btn)));
   syncThemeIcons();
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
-    if (e.key === 'd' || e.key === 'D') toggleTheme();
+    if (e.key === 'd' || e.key === 'D') toggleTheme(themeButtons[0]);
   });
 
   /* ========================================================================
-     2. 行動裝置導覽選單
+     3. 行動裝置導覽選單
      ======================================================================== */
   const menuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('nav-links');
@@ -58,7 +100,7 @@
   }
 
   /* ========================================================================
-     3. 首頁互動式 App 視窗預覽（全為虛構 .example 範例）
+     4. 首頁互動式 App 視窗預覽（含滑動分段按鈕、譯文霧轉與復原動效）
      ======================================================================== */
   const listEl = document.getElementById('demo-mail-list');
   const detailEl = document.getElementById('demo-detail');
@@ -209,15 +251,16 @@
 
       listEl.querySelectorAll('[data-mail-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (selectedId === btn.dataset.mailId) return;
           selectedId = btn.dataset.mailId;
           mode = 'dst';
           renderList();
-          renderDetail();
+          renderDetail(true);
         });
       });
     }
 
-    function renderDetail() {
+    function renderDetail(animateDoc = false) {
       const m = DEMO_MAILS.find((x) => x.id === selectedId) || DEMO_MAILS[0];
       const hasTranslation = Array.isArray(m.dst);
       const showDst = hasTranslation && mode === 'dst';
@@ -225,7 +268,8 @@
       const isUndone = undoneSet.has(m.id);
 
       const segHtml = hasTranslation
-        ? `<div class="seg" role="group" aria-label="切換原文與譯文">
+        ? `<div class="seg" id="demo-seg" data-mode="${showDst ? 'dst' : 'src'}" role="group" aria-label="切換原文與譯文">
+             <span class="seg-thumb" aria-hidden="true"></span>
              <button type="button" data-body-mode="src" class="${!showDst ? 'is-active' : ''}">原文</button>
              <button type="button" data-body-mode="dst" class="${showDst ? 'is-active' : ''}">譯文</button>
            </div>`
@@ -235,7 +279,7 @@
         <div class="app-right-top">
           <span class="mac-pill-btn" aria-hidden="true">${mailSvg}在郵件 App 打開</span>
         </div>
-        <div class="app-doc">
+        <div class="app-doc ${animateDoc ? 'doc-pane-anim' : ''}">
           <div class="doc-sender">
             <span class="avatar avatar-lg">${m.ini}</span>
             <div>
@@ -262,13 +306,13 @@
             ${segHtml}
           </div>
 
-          <div class="doc-body-text">
+          <div class="doc-body-text" id="demo-body-text">
             ${paragraphs.map((p) => `<p>${p}</p>`).join('')}
           </div>
         </div>
 
         <div class="app-action-bar">
-          <span class="action-status ${isUndone ? 'is-undone' : ''}">
+          <span class="action-status ${isUndone ? 'is-undone' : ''}" id="demo-action-status">
             ${isUndone ? undoSvg : checkSvg}
             <span>${isUndone ? '已復原：已取消郵件 App 的橘色旗標' : m.actionText}</span>
           </span>
@@ -278,29 +322,47 @@
         </div>
       `;
 
-      detailEl.querySelectorAll('[data-body-mode]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          mode = btn.dataset.bodyMode;
-          renderDetail();
+      const segEl = document.getElementById('demo-seg');
+      const bodyEl = document.getElementById('demo-body-text');
+      if (segEl && bodyEl) {
+        segEl.querySelectorAll('[data-body-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextMode = btn.dataset.bodyMode;
+            if (nextMode === mode) return;
+            mode = nextMode;
+            segEl.dataset.mode = mode;
+            segEl.querySelectorAll('[data-body-mode]').forEach((b) => {
+              b.classList.toggle('is-active', b.dataset.bodyMode === mode);
+            });
+            const nextParas = mode === 'dst' ? m.dst : m.src;
+            bodyEl.classList.remove('doc-body-anim');
+            void bodyEl.offsetWidth;
+            bodyEl.innerHTML = nextParas.map((p) => `<p>${p}</p>`).join('');
+            bodyEl.classList.add('doc-body-anim');
+          });
         });
-      });
+      }
 
       const undoBtn = document.getElementById('demo-undo-btn');
-      if (undoBtn) {
+      const statusEl = document.getElementById('demo-action-status');
+      if (undoBtn && statusEl) {
         undoBtn.addEventListener('click', () => {
           if (undoneSet.has(m.id)) undoneSet.delete(m.id);
           else undoneSet.add(m.id);
-          renderDetail();
+          const nowUndone = undoneSet.has(m.id);
+          statusEl.className = `action-status ${nowUndone ? 'is-undone' : ''} action-flash`;
+          statusEl.innerHTML = `${nowUndone ? undoSvg : checkSvg}<span>${nowUndone ? '已復原：已取消郵件 App 的橘色旗標' : m.actionText}</span>`;
+          undoBtn.innerHTML = `${undoSvg}${nowUndone ? '重新套用' : '復原'}`;
         });
       }
     }
 
     renderList();
-    renderDetail();
+    renderDetail(false);
   }
 
   /* ========================================================================
-     4. 首頁：12 種日常分類互動預覽
+     5. 首頁：12 種日常分類互動預覽（含切換過場）
      ======================================================================== */
   const catPillsEl = document.getElementById('cat-pills');
   const catReadoutEl = document.getElementById('cat-readout');
@@ -323,13 +385,15 @@
 
     let activeCatName = CATEGORIES[0].name;
 
-    function renderCats() {
+    function renderCats(animate = false) {
       catPillsEl.innerHTML = CATEGORIES.map((c) => {
         const isActive = c.name === activeCatName;
         return `<button type="button" class="cat-pill-btn ${isActive ? 'is-active' : ''}" role="tab" aria-selected="${isActive}" data-cat-name="${c.name}"><i style="--dot:${c.dot}"></i>${c.name}</button>`;
       }).join('');
 
       const cur = CATEGORIES.find((c) => c.name === activeCatName) || CATEGORIES[0];
+      catReadoutEl.classList.remove('cat-readout-anim');
+      if (animate) void catReadoutEl.offsetWidth;
       catReadoutEl.innerHTML = `
         <div class="cat-rule-head">
           <span class="cat-rule-name"><i style="--dot:${cur.dot}"></i>${cur.name}</span>
@@ -338,20 +402,51 @@
         <p class="cat-rule-desc">「${cur.desc}」</p>
         <p class="cat-rule-note">在 App 的「類別規則」裡，這段白話說明與動作隨時都能修改。</p>
       `;
+      if (animate) catReadoutEl.classList.add('cat-readout-anim');
 
       catPillsEl.querySelectorAll('[data-cat-name]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (activeCatName === btn.dataset.catName) return;
           activeCatName = btn.dataset.catName;
-          renderCats();
+          renderCats(true);
         });
       });
     }
 
-    renderCats();
+    renderCats(false);
   }
 
   /* ========================================================================
-     5. 支援中心：即時關鍵字搜尋與分類篩選
+     6. 捲動觸發建築線條繪製、區塊入鏡與隱私對照表打勾動效
+     ======================================================================== */
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll('[data-reveal], [data-rule], .vault-table');
+
+    document.querySelectorAll('.vault-table tbody tr').forEach((tr, i) => {
+      tr.style.setProperty('--row-d', `${Math.min(i * 50, 220)}ms`);
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('[data-reveal], [data-rule], .vault-table').forEach((el) => {
+      el.classList.add('is-in');
+    });
+  }
+
+  /* ========================================================================
+     7. 支援中心：即時搜尋、分類篩選 + 平滑 FAQ 展開／收合
      ======================================================================== */
   const faqSearch = document.getElementById('faq-search');
   const faqClear = document.getElementById('faq-search-clear');
@@ -362,6 +457,52 @@
 
   if (faqItems.length > 0) {
     let activeCat = 'all';
+
+    // 平滑展開／收合 <details>
+    if (!reducedMotion && Element.prototype.animate) {
+      faqItems.forEach((details) => {
+        const summary = details.querySelector('summary');
+        const body = details.querySelector('.faq-body');
+        if (!summary || !body) return;
+
+        let anim = null;
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (anim) {
+            anim.cancel();
+            anim = null;
+          }
+
+          if (details.open) {
+            const startH = body.offsetHeight;
+            anim = body.animate(
+              [
+                { height: `${startH}px`, opacity: 1, paddingBottom: '26px' },
+                { height: '0px', opacity: 0, paddingBottom: '0px' },
+              ],
+              { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+            anim.onfinish = () => {
+              details.open = false;
+              anim = null;
+            };
+          } else {
+            details.open = true;
+            const endH = body.offsetHeight;
+            anim = body.animate(
+              [
+                { height: '0px', opacity: 0, paddingBottom: '0px' },
+                { height: `${endH}px`, opacity: 1, paddingBottom: '26px' },
+              ],
+              { duration: 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            );
+            anim.onfinish = () => {
+              anim = null;
+            };
+          }
+        });
+      });
+    }
 
     function applyFaqFilter() {
       const q = (faqSearch ? faqSearch.value : '').trim().toLowerCase();
@@ -405,7 +546,7 @@
   }
 
   /* ========================================================================
-     6. 隱私權政策：左側目錄捲動高亮
+     8. 隱私權政策：左側目錄捲動高亮
      ======================================================================== */
   const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
   if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
