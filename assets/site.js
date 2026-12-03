@@ -2,15 +2,15 @@
   'use strict';
 
   /* ========================================================================
-     1. 深淺色切換（記憶於 localStorage，並支援快捷鍵 D）
+     1. 深淺色切換（記憶於 localStorage，支援快捷鍵 D）
      ======================================================================== */
   const root = document.documentElement;
   const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 
   const sunSvg =
-    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const moonSvg =
-    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 
   function syncThemeIcons() {
     const isDark = root.classList.contains('dark');
@@ -177,17 +177,17 @@
     ];
 
     let selectedId = DEMO_MAILS[0].id;
-    let mode = 'dst'; // 'dst' = 譯文, 'src' = 原文
+    let mode = 'dst';
     const undoneSet = new Set();
 
     const sparkleSvg =
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9L4.3 9.7l4.9-1.8z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>';
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9L4.3 9.7l4.9-1.8z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>';
     const checkSvg =
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     const undoSvg =
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
     const mailSvg =
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>';
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>';
 
     function renderList() {
       listEl.innerHTML = DEMO_MAILS.map((m) => {
@@ -229,11 +229,11 @@
              <button type="button" data-body-mode="src" class="${!showDst ? 'is-active' : ''}">原文</button>
              <button type="button" data-body-mode="dst" class="${showDst ? 'is-active' : ''}">譯文</button>
            </div>`
-        : `<span style="margin-left:auto;font-size:11.5px;color:var(--text-3)">已符合閱讀語言，不需翻譯</span>`;
+        : `<span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)">已符合閱讀語言，不需翻譯</span>`;
 
       detailEl.innerHTML = `
         <div class="app-right-top">
-          <span class="btn btn-sm" style="pointer-events:none;opacity:.85">${mailSvg}在郵件 App 打開</span>
+          <span class="mac-pill-btn" aria-hidden="true">${mailSvg}在郵件 App 打開</span>
         </div>
         <div class="app-doc">
           <div class="doc-sender">
@@ -272,11 +272,9 @@
             ${isUndone ? undoSvg : checkSvg}
             <span>${isUndone ? '已復原：已取消郵件 App 的橘色旗標' : m.actionText}</span>
           </span>
-          <div class="action-btns">
-            <button type="button" class="btn btn-sm btn-ghost" id="demo-undo-btn">
-              ${undoSvg}${isUndone ? '重新套用' : '復原'}
-            </button>
-          </div>
+          <button type="button" class="mac-pill-btn" id="demo-undo-btn">
+            ${undoSvg}${isUndone ? '重新套用' : '復原'}
+          </button>
         </div>
       `;
 
@@ -302,7 +300,58 @@
   }
 
   /* ========================================================================
-     4. 支援中心：即時關鍵字搜尋與分類篩選
+     4. 首頁：12 種日常分類互動預覽
+     ======================================================================== */
+  const catPillsEl = document.getElementById('cat-pills');
+  const catReadoutEl = document.getElementById('cat-readout');
+
+  if (catPillsEl && catReadoutEl) {
+    const CATEGORIES = [
+      { name: '工作', dot: 'var(--c-work)', action: '標藍色旗標', desc: '公司或接案的真實 1 對 1 工作往來：專案、客戶、同事、合作夥伴、報價與面試邀約。' },
+      { name: '學校', dot: 'var(--c-school)', action: '標藍色旗標', desc: '教授、助教、同學、實驗室、系辦、課程平台、作業與論文等校園往來信件。' },
+      { name: '個人', dot: 'var(--c-personal)', action: '標紫色旗標', desc: '朋友、家人或熟人的私人往來、聚會邀約、出遊討論與生活閒聊。' },
+      { name: '繳費', dot: 'var(--c-due)', action: '標橘色旗標', desc: '明確需要你去付款、尚未繳清的待繳通知、水電電信帳單或扣款失敗提醒。' },
+      { name: '登入安全', dot: 'var(--c-security)', action: '標紅色旗標', desc: '真實發生在你帳號上的安全事件：新裝置登入、異常活動警示、密碼已變更或授權異動。' },
+      { name: '旅行票券', dot: 'var(--c-travel)', action: '移到「旅行票券」', desc: '機票、訂房、高鐵火車票、活動票券與完整行程確認。' },
+      { name: '帳單收據', dot: 'var(--c-bill)', action: '移到「帳單收據」', desc: '已付款收據、電子發票、信用卡對帳單、消費明細與交易完成通知。' },
+      { name: '訂單物流', dot: 'var(--c-order)', action: '標黃色旗標', desc: '網購訂單成立、出貨通知、包裹物流追蹤、到貨與超商取件提醒。' },
+      { name: '服務通知', dot: 'var(--c-notice)', action: '自動封存', desc: '雲端空間、社群互動、服務條款更新或系統維護等一般平台自動通知。' },
+      { name: '電子報', dot: 'var(--c-news)', action: '自動封存', desc: '個人作者、媒體或專欄寄來的深度閱讀文章、部落格、設計或技術週報。' },
+      { name: '廣告促銷', dot: 'var(--c-promo)', action: '自動封存', desc: '品牌、商家或平台寄來的行銷推播、商品推薦、折扣特賣與優惠券宣傳。' },
+      { name: '註冊驗證', dot: 'var(--c-notice)', action: '自動封存', desc: '一次性驗證碼、信箱驗證、註冊確認、歡迎加入或密碼重設連結。' },
+    ];
+
+    let activeCatName = CATEGORIES[0].name;
+
+    function renderCats() {
+      catPillsEl.innerHTML = CATEGORIES.map((c) => {
+        const isActive = c.name === activeCatName;
+        return `<button type="button" class="cat-pill-btn ${isActive ? 'is-active' : ''}" role="tab" aria-selected="${isActive}" data-cat-name="${c.name}"><i style="--dot:${c.dot}"></i>${c.name}</button>`;
+      }).join('');
+
+      const cur = CATEGORIES.find((c) => c.name === activeCatName) || CATEGORIES[0];
+      catReadoutEl.innerHTML = `
+        <div class="cat-rule-head">
+          <span class="cat-rule-name"><i style="--dot:${cur.dot}"></i>${cur.name}</span>
+          <span class="cat-rule-action">預設動作：${cur.action}</span>
+        </div>
+        <p class="cat-rule-desc">「${cur.desc}」</p>
+        <p class="cat-rule-note">在 App 的「類別規則」裡，這段白話說明與動作隨時都能修改。</p>
+      `;
+
+      catPillsEl.querySelectorAll('[data-cat-name]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCatName = btn.dataset.catName;
+          renderCats();
+        });
+      });
+    }
+
+    renderCats();
+  }
+
+  /* ========================================================================
+     5. 支援中心：即時關鍵字搜尋與分類篩選
      ======================================================================== */
   const faqSearch = document.getElementById('faq-search');
   const faqClear = document.getElementById('faq-search-clear');
@@ -356,7 +405,7 @@
   }
 
   /* ========================================================================
-     5. 隱私權政策：左側目錄捲動高亮
+     6. 隱私權政策：左側目錄捲動高亮
      ======================================================================== */
   const tocLinks = Array.from(document.querySelectorAll('#toc-list a'));
   if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
