@@ -6,8 +6,10 @@
 
 :root {
   color-scheme: light;
-  --paper: #f4f3f1;
-  --paper-alt: #eceae5;
+  --paper: #f3f0ea;
+  --paper-alt: rgba(218, 211, 200, 0.36);
+  --paper-tex: url("paper-light.png");
+  --paper-light-wash: radial-gradient(88% 58% at 50% 0%, rgba(255, 253, 248, 0.46) 0%, rgba(235, 229, 218, 0.14) 68%, rgba(226, 219, 207, 0.06) 100%);
   --sheet: #ffffff;
   --sheet-2: #f9f8f6;
 
@@ -56,7 +58,7 @@
   --desk: radial-gradient(75% 85% at 18% 12%, #f7f5f0 0%, transparent 65%),
           radial-gradient(65% 80% at 88% 92%, #d9d5cd 0%, transparent 70%),
           #e4e1db;
-  --glass: rgba(244, 243, 241, 0.84);
+  --glass: rgba(243, 240, 234, 0.78);
   --win-shadow: 0 0 0 0.5px rgba(26, 24, 22, 0.16),
                 0 34px 90px -12px rgba(34, 29, 24, 0.24),
                 0 12px 28px -8px rgba(34, 29, 24, 0.12);
@@ -76,7 +78,9 @@
 :root.dark {
   color-scheme: dark;
   --paper: #161514;
-  --paper-alt: #1c1b19;
+  --paper-alt: rgba(255, 255, 255, 0.026);
+  --paper-tex: url("paper-dark.png");
+  --paper-light-wash: radial-gradient(85% 55% at 50% 0%, rgba(255, 252, 245, 0.032) 0%, transparent 72%);
   --sheet: #22211f;
   --sheet-2: #282725;
 
@@ -123,7 +127,7 @@
   --desk: radial-gradient(75% 85% at 18% 12%, #2c2a27 0%, transparent 65%),
           radial-gradient(65% 80% at 88% 92%, #0e0d0c 0%, transparent 70%),
           #1c1b19;
-  --glass: rgba(22, 21, 20, 0.84);
+  --glass: rgba(22, 21, 20, 0.78);
   --win-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.13),
                 0 40px 100px -12px rgba(0, 0, 0, 0.72),
                 0 14px 32px -8px rgba(0, 0, 0, 0.48);
@@ -146,7 +150,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-light-wash), var(--paper-tex);
+  background-size: 100% 920px, 256px 256px;
+  background-repeat: no-repeat, repeat;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -1618,7 +1625,10 @@ p {
    Absolute Privacy — Full-Bleed Deep Sumi-Ink Vault Band
    ========================================================================== */
 .vault-band {
-  background: var(--vault);
+  background-color: var(--vault);
+  background-image: radial-gradient(80% 70% at 20% 0%, rgba(255, 250, 240, 0.045) 0%, rgba(10, 9, 8, 0.45) 100%), url("paper-dark.png");
+  background-size: 100% 100%, 256px 256px;
+  background-repeat: no-repeat, repeat;
   color: var(--vault-text);
   padding: 120px 0;
   border-top: 0.5px solid var(--vault-hair);
