@@ -1,3 +1,68 @@
+:root {
+  --dark-paper: #161514;
+  --dark-paper-alt: rgba(255, 255, 255, 0.026);
+  --dark-paper-tex: url("paper-dark.png");
+  --dark-paper-light-wash: radial-gradient(85% 55% at 50% 0%, rgba(255, 252, 245, 0.032) 0%, transparent 72%);
+  --dark-sheet: #22211f;
+  --dark-sheet-2: #282725;
+  --dark-vault: #0d0c0b;
+  --dark-vault-elevated: #171615;
+  --dark-vault-text: #f3f1ee;
+  --dark-vault-text-2: #a59f97;
+  --dark-vault-text-3: #6f6a63;
+  --dark-vault-hair: rgba(255, 255, 255, 0.09);
+  --dark-vault-hair-strong: rgba(255, 255, 255, 0.17);
+  --dark-ink: #f3f1ee;
+  --dark-ink-2: #a8a29a;
+  --dark-ink-3: #746e67;
+  --dark-fill: rgba(255, 255, 255, 0.065);
+  --dark-fill-2: rgba(255, 255, 255, 0.12);
+  --dark-hair: rgba(255, 255, 255, 0.09);
+  --dark-hair-strong: rgba(255, 255, 255, 0.18);
+  --dark-signal: #f0805a;
+  --dark-signal-soft: rgba(240, 128, 90, 0.15);
+  --dark-ok: #7fb48b;
+  --dark-ok-soft: rgba(127, 180, 139, 0.16);
+  --dark-caution: #d9a44a;
+  --dark-caution-soft: rgba(217, 164, 74, 0.15);
+  --dark-c-school: #86a8ca;
+  --dark-c-work: #8ea2c0;
+  --dark-c-personal: #c99aa8;
+  --dark-c-due: #d9a44a;
+  --dark-c-security: #d4827a;
+  --dark-c-travel: #80b6b4;
+  --dark-c-bill: #8fba98;
+  --dark-c-order: #9eb08a;
+  --dark-c-news: #bca984;
+  --dark-c-promo: #8e857b;
+  --dark-c-notice: #8a857e;
+  --dark-c-reply: #f0805a;
+  --dark-av-bg: #33312e;
+  --dark-av-fg: #ccc7c0;
+  --dark-desk: radial-gradient(75% 85% at 18% 12%, #2c2a27 0%, transparent 65%),
+          radial-gradient(65% 80% at 88% 92%, #0e0d0c 0%, transparent 70%),
+          #1c1b19;
+  --dark-glass: rgba(22, 21, 20, 0.78);
+  --dark-win-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.13),
+                0 40px 100px -12px rgba(0, 0, 0, 0.72),
+                0 14px 32px -8px rgba(0, 0, 0, 0.48);
+  --dark-popover-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+                    0 28px 64px -12px rgba(0, 0, 0, 0.65);
+  --dark-control-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --selection-fill: rgba(207, 90, 46, 0.2);
+  --selection-fill-dark: rgba(240, 128, 90, 0.28);
+  --vault-badge-fill: rgba(255, 255, 255, 0.055);
+  --vault-ghost-hover: rgba(255, 255, 255, 0.08);
+  --vault-ghost-hover-rule: rgba(255, 255, 255, 0.35);
+  --control-shadow-light: rgba(0, 0, 0, 0.12);
+  --control-shadow-dark: rgba(0, 0, 0, 0.35);
+  --vault-paper-light: rgba(255, 250, 240, 0.045);
+  --vault-paper-shadow: rgba(10, 9, 8, 0.45);
+  --vault-ok: #7fb48b;
+  --app-icon-shadow: rgba(26, 24, 22, 0.16);
+  --app-icon-shadow-dark: rgba(0, 0, 0, 0.55);
+}
+
 /* ==========================================================================
    LM — Local Mail｜「墨紙與窗」高美學設計系統
    對齊 App 端 Ink.swift（黑白暖灰基底，橘色僅保留給「等你回覆」）
@@ -10,7 +75,7 @@
   --paper-alt: rgba(218, 211, 200, 0.36);
   --paper-tex: url("paper-light.png");
   --paper-light-wash: radial-gradient(88% 58% at 50% 0%, rgba(255, 253, 248, 0.46) 0%, rgba(235, 229, 218, 0.14) 68%, rgba(226, 219, 207, 0.06) 100%);
-  --sheet: #ffffff;
+  --sheet: #fdfcf9;
   --sheet-2: #f9f8f6;
 
   --vault: #161514;
@@ -77,63 +142,58 @@
 
 :root.dark {
   color-scheme: dark;
-  --paper: #161514;
-  --paper-alt: rgba(255, 255, 255, 0.026);
-  --paper-tex: url("paper-dark.png");
-  --paper-light-wash: radial-gradient(85% 55% at 50% 0%, rgba(255, 252, 245, 0.032) 0%, transparent 72%);
-  --sheet: #22211f;
-  --sheet-2: #282725;
+  --paper: var(--dark-paper);
+  --paper-alt: var(--dark-paper-alt);
+  --paper-tex: var(--dark-paper-tex);
+  --paper-light-wash: var(--dark-paper-light-wash);
+  --sheet: var(--dark-sheet);
+  --sheet-2: var(--dark-sheet-2);
 
-  --vault: #0d0c0b;
-  --vault-elevated: #171615;
-  --vault-text: #f3f1ee;
-  --vault-text-2: #a59f97;
-  --vault-text-3: #6f6a63;
-  --vault-hair: rgba(255, 255, 255, 0.09);
-  --vault-hair-strong: rgba(255, 255, 255, 0.17);
+  --vault: var(--dark-vault);
+  --vault-elevated: var(--dark-vault-elevated);
+  --vault-text: var(--dark-vault-text);
+  --vault-text-2: var(--dark-vault-text-2);
+  --vault-text-3: var(--dark-vault-text-3);
+  --vault-hair: var(--dark-vault-hair);
+  --vault-hair-strong: var(--dark-vault-hair-strong);
 
-  --ink: #f3f1ee;
-  --ink-2: #a8a29a;
-  --ink-3: #746e67;
+  --ink: var(--dark-ink);
+  --ink-2: var(--dark-ink-2);
+  --ink-3: var(--dark-ink-3);
 
-  --fill: rgba(255, 255, 255, 0.065);
-  --fill-2: rgba(255, 255, 255, 0.12);
-  --hair: rgba(255, 255, 255, 0.09);
-  --hair-strong: rgba(255, 255, 255, 0.18);
+  --fill: var(--dark-fill);
+  --fill-2: var(--dark-fill-2);
+  --hair: var(--dark-hair);
+  --hair-strong: var(--dark-hair-strong);
 
-  --signal: #f0805a;
-  --signal-soft: rgba(240, 128, 90, 0.15);
-  --ok: #7fb48b;
-  --ok-soft: rgba(127, 180, 139, 0.16);
-  --caution: #d9a44a;
-  --caution-soft: rgba(217, 164, 74, 0.15);
+  --signal: var(--dark-signal);
+  --signal-soft: var(--dark-signal-soft);
+  --ok: var(--dark-ok);
+  --ok-soft: var(--dark-ok-soft);
+  --caution: var(--dark-caution);
+  --caution-soft: var(--dark-caution-soft);
 
-  --c-school: #86a8ca;
-  --c-work: #8ea2c0;
-  --c-personal: #c99aa8;
-  --c-due: #d9a44a;
-  --c-security: #d4827a;
-  --c-travel: #80b6b4;
-  --c-bill: #8fba98;
-  --c-order: #9eb08a;
-  --c-news: #bca984;
-  --c-promo: #8e857b;
-  --c-notice: #8a857e;
-  --c-reply: #f0805a;
+  --c-school: var(--dark-c-school);
+  --c-work: var(--dark-c-work);
+  --c-personal: var(--dark-c-personal);
+  --c-due: var(--dark-c-due);
+  --c-security: var(--dark-c-security);
+  --c-travel: var(--dark-c-travel);
+  --c-bill: var(--dark-c-bill);
+  --c-order: var(--dark-c-order);
+  --c-news: var(--dark-c-news);
+  --c-promo: var(--dark-c-promo);
+  --c-notice: var(--dark-c-notice);
+  --c-reply: var(--dark-c-reply);
 
-  --av-bg: #33312e;
-  --av-fg: #ccc7c0;
+  --av-bg: var(--dark-av-bg);
+  --av-fg: var(--dark-av-fg);
 
-  --desk: radial-gradient(75% 85% at 18% 12%, #2c2a27 0%, transparent 65%),
-          radial-gradient(65% 80% at 88% 92%, #0e0d0c 0%, transparent 70%),
-          #1c1b19;
-  --glass: rgba(22, 21, 20, 0.78);
-  --win-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.13),
-                0 40px 100px -12px rgba(0, 0, 0, 0.72),
-                0 14px 32px -8px rgba(0, 0, 0, 0.48);
-  --popover-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12),
-                    0 28px 64px -12px rgba(0, 0, 0, 0.65);
-  --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --desk: var(--dark-desk);
+  --glass: var(--dark-glass);
+  --win-shadow: var(--dark-win-shadow);
+  --popover-shadow: var(--dark-popover-shadow);
+  --control-shadow: var(--dark-control-shadow);
 }
 
 /* ==========================================================================
@@ -164,12 +224,12 @@ body {
 }
 
 ::selection {
-  background: rgba(207, 90, 46, 0.2);
+  background: var(--selection-fill);
   color: var(--ink);
 }
 
 :root.dark ::selection {
-  background: rgba(240, 128, 90, 0.28);
+  background: var(--selection-fill-dark);
   color: var(--ink);
 }
 
@@ -261,13 +321,13 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-lg, 24px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -298,8 +358,8 @@ p {
 .vault-seal {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: var(--space-md, 16px);
+  margin-bottom: var(--space-lg, 24px);
 }
 
 .vault-seal-badge {
@@ -308,7 +368,7 @@ p {
   border-radius: 15px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.055);
+  background: var(--vault-badge-fill);
   border: 0.5px solid var(--vault-hair-strong);
   color: var(--vault-text);
   flex: none;
@@ -317,7 +377,7 @@ p {
 .vault-seal-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-3xs, 2px);
 }
 
 .vault-seal-title {
@@ -326,7 +386,7 @@ p {
   color: var(--vault-text);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
 }
 
 .vault-seal-sub {
@@ -337,19 +397,19 @@ p {
 .tx-loading {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   font-size: 13px;
   color: var(--ink-2);
-  padding: 18px 0 8px;
+  padding: 20px 0 var(--space-xs, 8px);
   animation: docSwap 0.18s var(--ease-out) both;
 }
 
 .mac-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs, 8px);
   height: 28px;
-  padding: 0 11px;
+  padding: 0 var(--space-sm, 12px);
   border-radius: 7px;
   border: none;
   background: var(--sheet-2);
@@ -371,7 +431,7 @@ button.mac-pill-btn:active {
 .demo-triaging-bar {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-xs, 8px);
   font-size: 11.5px;
   color: var(--ink-2);
 }
@@ -389,7 +449,7 @@ button.mac-pill-btn:active {
 
 .nav-links a {
   position: relative;
-  padding: 6px 0;
+  padding: var(--space-xs, 8px) 0;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-2);
@@ -437,7 +497,7 @@ button.mac-pill-btn:active {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
 }
 
 .icon-btn {
@@ -468,9 +528,9 @@ button.mac-pill-btn:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   height: 44px;
-  padding: 0 22px;
+  padding: 0 var(--space-lg, 24px);
   border-radius: 999px;
   border: 0.5px solid var(--hair-strong);
   background: transparent;
@@ -503,7 +563,7 @@ button.mac-pill-btn:active {
 
 .btn-sm {
   height: 34px;
-  padding: 0 15px;
+  padding: 0 var(--space-md, 16px);
   font-size: 13px;
 }
 
@@ -525,14 +585,14 @@ button.mac-pill-btn:active {
 }
 
 .btn-inverted-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--vault-ghost-hover);
+  border-color: var(--vault-ghost-hover-rule);
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2xs, 4px);
   font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
@@ -590,7 +650,7 @@ button.mac-pill-btn:active {
    Hero — Asymmetric Architectural Opening + Floating macOS Stage
    ========================================================================== */
 .hero {
-  padding: 76px 0 96px;
+  padding: 76px 0 var(--space-3xl, 96px);
 }
 
 .hero-grid {
@@ -613,8 +673,8 @@ button.mac-pill-btn:active {
 .hero-aside {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding-bottom: 4px;
+  gap: var(--space-lg, 24px);
+  padding-bottom: var(--space-2xs, 4px);
 }
 
 .hero-lead {
@@ -628,13 +688,13 @@ button.mac-pill-btn:active {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md, 16px);
 }
 
 .hero-promise {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-xs, 8px);
   font-size: 13px;
   color: var(--ink-3);
 }
@@ -745,14 +805,14 @@ button.mac-pill-btn:active {
   width: calc(50% - 2px);
   border-radius: 6px;
   background: var(--sheet);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px var(--control-shadow-light);
   transition: transform 0.22s var(--ease-out);
   pointer-events: none;
 }
 
 .dark .seg-thumb {
   background: var(--fill-2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 2px var(--control-shadow-dark);
 }
 
 .seg[data-mode="dst"] .seg-thumb {
@@ -776,7 +836,7 @@ button.mac-pill-btn:active {
 }
 
 /* Scroll-Revealed Hairlines & Architectural Entrances */
-.has-motion [data-reveal] {
+.js.has-motion [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
@@ -815,7 +875,7 @@ button.mac-pill-btn:active {
 }
 
 /* Privacy Vault Row Stagger + Checkmark Stroke Draw */
-.has-motion .vault-table tbody tr {
+.js.has-motion .vault-table tbody tr {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
@@ -882,7 +942,7 @@ button.mac-pill-btn:active {
   align-items: center;
   justify-content: space-between;
   height: 28px;
-  padding: 0 6px 12px;
+  padding: 0 var(--space-xs, 8px) var(--space-sm, 12px);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-2);
@@ -893,14 +953,14 @@ button.mac-pill-btn:active {
 .mac-menubar-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-md, 16px);
 }
 
 .menubar-lm {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 2px 8px;
+  gap: var(--space-2xs, 4px);
+  padding: var(--space-3xs, 2px) var(--space-xs, 8px);
   border-radius: 6px;
   background: var(--fill);
   color: var(--ink);
@@ -927,7 +987,7 @@ button.mac-pill-btn:active {
 .app-left {
   display: flex;
   flex-direction: column;
-  padding: 0 12px;
+  padding: 0 var(--space-sm, 12px);
   min-width: 0;
 }
 
@@ -936,28 +996,11 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
+  padding: 0 var(--space-xs, 8px);
 }
-
-.traffic-lights {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-
-.traffic-lights span {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16);
-}
-
-.traffic-lights span:nth-child(2) { background: #febc2e; }
-.traffic-lights span:nth-child(3) { background: #28c840; }
 
 .app-hero {
-  padding: 2px 10px 14px;
+  padding: var(--space-3xs, 2px) var(--space-sm, 12px) var(--space-md, 16px);
 }
 
 .app-hero-title {
@@ -971,15 +1014,15 @@ button.mac-pill-btn:active {
 .app-hero-date {
   font-size: 12px;
   color: var(--ink-2);
-  margin-top: 2px;
+  margin-top: var(--space-3xs, 2px);
 }
 
 .app-kpi {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  margin-top: 12px;
+  gap: var(--space-md, 16px);
+  margin-top: var(--space-sm, 12px);
   font-size: 12px;
   color: var(--ink-2);
 }
@@ -988,7 +1031,7 @@ button.mac-pill-btn:active {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
-  margin-right: 3px;
+  margin-right: var(--space-2xs, 4px);
 }
 
 .app-kpi .kpi-hot b {
@@ -999,7 +1042,7 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 10px 6px;
+  padding: var(--space-sm, 12px) var(--space-sm, 12px) var(--space-xs, 8px);
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-3);
@@ -1008,7 +1051,7 @@ button.mac-pill-btn:active {
 .mail-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-3xs, 2px);
 }
 
 .mail-row {
@@ -1018,8 +1061,8 @@ button.mac-pill-btn:active {
   text-align: left;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 9px 10px;
+  gap: var(--space-sm, 12px);
+  padding: var(--space-xs, 8px) var(--space-sm, 12px);
   border-radius: 11px;
   transition: background-color 0.14s ease, box-shadow 0.14s ease;
 }
@@ -1060,7 +1103,7 @@ button.mac-pill-btn:active {
 .mail-row-top {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs, 8px);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1073,7 +1116,7 @@ button.mac-pill-btn:active {
 }
 
 .mail-row-summary {
-  margin-top: 3px;
+  margin-top: var(--space-2xs, 4px);
   font-size: 12px;
   line-height: 1.48;
   color: var(--ink-2);
@@ -1090,7 +1133,7 @@ button.mac-pill-btn:active {
 .cat-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs, 8px);
   font-size: 12px;
   color: var(--ink-2);
   white-space: nowrap;
@@ -1109,7 +1152,7 @@ button.mac-pill-btn:active {
   display: inline-flex;
   align-items: center;
   height: 18px;
-  padding: 0 6px;
+  padding: 0 var(--space-xs, 8px);
   border-radius: 5px;
   font-size: 10.5px;
   font-weight: 600;
@@ -1119,16 +1162,16 @@ button.mac-pill-btn:active {
 }
 
 .auto-list {
-  margin-top: 2px;
+  margin-top: var(--space-3xs, 2px);
 }
 
 .auto-row {
   display: grid;
   grid-template-columns: 76px 1fr auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   height: 29px;
-  padding: 0 10px;
+  padding: 0 var(--space-sm, 12px);
   font-size: 12px;
 }
 
@@ -1147,9 +1190,9 @@ button.mac-pill-btn:active {
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   height: 40px;
-  padding: 0 10px;
+  padding: 0 var(--space-sm, 12px);
   font-size: 11.5px;
   color: var(--ink-3);
   border-top: 0.5px solid var(--hair);
@@ -1173,8 +1216,8 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 0 16px;
+  gap: var(--space-xs, 8px);
+  padding: 0 var(--space-md, 16px);
   border-bottom: 0.5px solid var(--hair);
 }
 
@@ -1182,13 +1225,13 @@ button.mac-pill-btn:active {
 
 .app-doc {
   flex: 1;
-  padding: 24px 36px;
+  padding: var(--space-lg, 24px) 36px;
 }
 
 .doc-sender {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--space-sm, 12px);
   flex-wrap: wrap;
 }
 
@@ -1207,11 +1250,11 @@ button.mac-pill-btn:active {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-sm, 12px);
 }
 
 .doc-subject {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.018em;
@@ -1219,7 +1262,7 @@ button.mac-pill-btn:active {
 }
 
 .doc-sub-zh {
-  margin: 4px 0 0;
+  margin: var(--space-2xs, 4px) 0 0;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-2);
@@ -1228,9 +1271,9 @@ button.mac-pill-btn:active {
 .doc-summary {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 13px 15px;
+  gap: var(--space-sm, 12px);
+  margin-top: var(--space-md, 16px);
+  padding: var(--space-sm, 12px) var(--space-md, 16px);
   border-radius: 10px;
   background: var(--fill);
   font-size: 13.5px;
@@ -1240,16 +1283,16 @@ button.mac-pill-btn:active {
 
 .doc-summary svg {
   flex: none;
-  margin-top: 3px;
+  margin-top: var(--space-2xs, 4px);
   color: var(--ink-2);
 }
 
 .doc-body-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   margin-top: 20px;
-  padding-bottom: 10px;
+  padding-bottom: var(--space-sm, 12px);
   border-bottom: 0.5px solid var(--hair);
 }
 
@@ -1262,7 +1305,7 @@ button.mac-pill-btn:active {
 .seg {
   margin-left: auto;
   display: inline-flex;
-  padding: 2px;
+  padding: var(--space-3xs, 2px);
   border-radius: 8px;
   background: var(--fill);
 }
@@ -1271,7 +1314,7 @@ button.mac-pill-btn:active {
   border: none;
   background: transparent;
   height: 24px;
-  padding: 0 11px;
+  padding: 0 var(--space-sm, 12px);
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
@@ -1282,23 +1325,23 @@ button.mac-pill-btn:active {
 .seg button.is-active {
   background: var(--sheet);
   color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px var(--control-shadow-light);
 }
 
 .dark .seg button.is-active {
   background: var(--fill-2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 2px var(--control-shadow-dark);
 }
 
 .doc-body-text {
-  padding-top: 14px;
+  padding-top: var(--space-md, 16px);
   font-size: 14px;
   line-height: 1.82;
   color: var(--ink);
 }
 
 .doc-body-text p {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs, 8px);
 }
 
 .doc-body-text p:last-child {
@@ -1309,10 +1352,10 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
   flex-wrap: wrap;
   min-height: 50px;
-  padding: 10px 18px;
+  padding: var(--space-sm, 12px) 20px;
   border-top: 0.5px solid var(--hair);
   font-size: 12px;
   color: var(--ink-2);
@@ -1321,14 +1364,14 @@ button.mac-pill-btn:active {
 .action-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs, 8px);
 }
 
 .action-status svg { color: var(--ok); }
 .action-status.is-undone svg { color: var(--caution); }
 
 .window-caption {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   text-align: center;
   font-size: 13px;
   color: var(--ink-3);
@@ -1349,9 +1392,9 @@ button.mac-pill-btn:active {
 .chapter-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: 40px;
+  gap: var(--space-xl, 40px);
   align-items: end;
-  margin-bottom: 64px;
+  margin-bottom: var(--space-2xl, 64px);
 }
 
 .chapter-head h2 {
@@ -1378,7 +1421,7 @@ button.mac-pill-btn:active {
 }
 
 .ledger-col {
-  padding: 36px 32px 12px 0;
+  padding: 36px 32px var(--space-sm, 12px) 0;
   display: flex;
   flex-direction: column;
 }
@@ -1395,13 +1438,13 @@ button.mac-pill-btn:active {
 .ledger-word {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-md, 16px);
 }
 
 .ledger-word-signal {
@@ -1411,11 +1454,11 @@ button.mac-pill-btn:active {
   color: var(--signal);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-xs, 8px);
 }
 
 .ledger-sub {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-sm, 12px);
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
@@ -1423,7 +1466,7 @@ button.mac-pill-btn:active {
 }
 
 .ledger-body {
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-lg, 24px);
   font-size: 15px;
   line-height: 1.74;
   color: var(--ink-2);
@@ -1437,7 +1480,7 @@ button.mac-pill-btn:active {
 }
 
 .ledger-points li {
-  padding: 11px 0;
+  padding: var(--space-sm, 12px) 0;
   border-bottom: 0.5px solid var(--hair);
   font-size: 14px;
   color: var(--ink-2);
@@ -1461,7 +1504,7 @@ button.mac-pill-btn:active {
 }
 
 .cat-explorer-title {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs, 8px);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1476,15 +1519,15 @@ button.mac-pill-btn:active {
 .cat-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
 }
 
 .cat-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-xs, 8px);
   height: 34px;
-  padding: 0 14px;
+  padding: 0 var(--space-md, 16px);
   border-radius: 999px;
   border: 0.5px solid var(--hair-strong);
   background: transparent;
@@ -1514,27 +1557,27 @@ button.mac-pill-btn:active {
 }
 
 .cat-rule-readout {
-  padding: 28px 0 24px 36px;
+  padding: 28px 0 var(--space-lg, 24px) 36px;
   border-left: 0.5px solid var(--hair-strong);
   min-height: 152px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
 }
 
 .cat-rule-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-sm, 12px);
   flex-wrap: wrap;
 }
 
 .cat-rule-name {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-xs, 8px);
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 700;
@@ -1552,7 +1595,7 @@ button.mac-pill-btn:active {
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-2);
-  padding: 3px 10px;
+  padding: var(--space-2xs, 4px) var(--space-sm, 12px);
   border-radius: 999px;
   background: var(--fill);
 }
@@ -1586,7 +1629,7 @@ button.mac-pill-btn:active {
 }
 
 .sticky-col h2 {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-md, 16px);
   font-size: clamp(28px, 3.4vw, 40px);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1605,7 +1648,7 @@ button.mac-pill-btn:active {
   background: var(--sheet);
   border-radius: 16px;
   box-shadow: var(--popover-shadow);
-  padding: 18px;
+  padding: 20px;
   max-width: 340px;
 }
 
@@ -1613,7 +1656,7 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding-bottom: 14px;
+  padding-bottom: var(--space-md, 16px);
   border-bottom: 0.5px solid var(--hair);
 }
 
@@ -1626,7 +1669,7 @@ button.mac-pill-btn:active {
 .mp-count b {
   color: var(--signal);
   font-size: 22px;
-  margin-right: 4px;
+  margin-right: var(--space-2xs, 4px);
 }
 
 .mp-sub {
@@ -1637,14 +1680,14 @@ button.mac-pill-btn:active {
 .mp-list {
   display: flex;
   flex-direction: column;
-  padding: 8px 0;
+  padding: var(--space-xs, 8px) 0;
 }
 
 .mp-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 4px;
+  gap: var(--space-sm, 12px);
+  padding: var(--space-sm, 12px) var(--space-2xs, 4px);
   border-bottom: 0.5px solid var(--hair);
 }
 
@@ -1661,7 +1704,7 @@ button.mac-pill-btn:active {
 .mp-item-desc {
   font-size: 12px;
   color: var(--ink-2);
-  margin-top: 2px;
+  margin-top: var(--space-3xs, 2px);
   line-height: 1.45;
 }
 
@@ -1669,7 +1712,7 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
+  padding-top: var(--space-sm, 12px);
   border-top: 0.5px solid var(--hair);
   font-size: 11.5px;
   color: var(--ink-3);
@@ -1683,7 +1726,7 @@ button.mac-pill-btn:active {
 .detail-row {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
-  gap: 24px;
+  gap: var(--space-lg, 24px);
   padding: 28px 0;
   border-bottom: 0.5px solid var(--hair);
   align-items: baseline;
@@ -1709,7 +1752,7 @@ button.mac-pill-btn:active {
    ========================================================================== */
 .vault-band {
   background-color: var(--vault);
-  background-image: radial-gradient(80% 70% at 20% 0%, rgba(255, 250, 240, 0.045) 0%, rgba(10, 9, 8, 0.45) 100%), url("paper-dark.png");
+  background-image: radial-gradient(80% 70% at 20% 0%, var(--vault-paper-light) 0%, var(--vault-paper-shadow) 100%), url("paper-dark.png");
   background-size: 100% 100%, 256px 256px;
   background-repeat: no-repeat, repeat;
   color: var(--vault-text);
@@ -1722,7 +1765,7 @@ button.mac-pill-btn:active {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 48px;
   align-items: end;
-  margin-bottom: 64px;
+  margin-bottom: var(--space-2xl, 64px);
 }
 
 .vault-head h2 {
@@ -1756,7 +1799,7 @@ button.mac-pill-btn:active {
 }
 
 .vault-table th {
-  padding: 16px 20px 16px 0;
+  padding: var(--space-md, 16px) 20px var(--space-md, 16px) 0;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--vault-text-3);
@@ -1792,13 +1835,13 @@ button.mac-pill-btn:active {
 .vt-lm-inner {
   display: inline-flex;
   align-items: flex-start;
-  gap: 9px;
+  gap: var(--space-xs, 8px);
 }
 
 .vt-lm-inner svg {
-  color: #7fb48b;
+  color: var(--vault-ok);
   flex: none;
-  margin-top: 4px;
+  margin-top: var(--space-2xs, 4px);
 }
 
 .vault-pillars {
@@ -1821,7 +1864,7 @@ button.mac-pill-btn:active {
 }
 
 .vault-pillar h3 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs, 8px);
   font-size: 17px;
   font-weight: 600;
   color: var(--vault-text);
@@ -1839,7 +1882,7 @@ button.mac-pill-btn:active {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-md, 16px);
 }
 
 /* ==========================================================================
@@ -1852,7 +1895,7 @@ button.mac-pill-btn:active {
 .closing-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 64px;
+  gap: var(--space-2xl, 64px);
   align-items: center;
 }
 
@@ -1860,16 +1903,16 @@ button.mac-pill-btn:active {
   width: 68px;
   height: 68px;
   display: block;
-  margin-bottom: 22px;
-  filter: drop-shadow(0 10px 22px rgba(26, 24, 22, 0.16));
+  margin-bottom: var(--space-lg, 24px);
+  filter: drop-shadow(0 10px 22px var(--app-icon-shadow));
 }
 
 :root.dark .app-icon-img {
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 12px 26px var(--app-icon-shadow-dark));
 }
 
 .closing-copy h2 {
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-md, 16px);
   font-size: clamp(30px, 3.8vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1888,7 +1931,7 @@ button.mac-pill-btn:active {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-md, 16px);
 }
 
 .spec-ledger {
@@ -1903,7 +1946,7 @@ button.mac-pill-btn:active {
   justify-content: space-between;
   align-items: baseline;
   gap: 20px;
-  padding: 15px 0;
+  padding: var(--space-md, 16px) 0;
   border-bottom: 0.5px solid var(--hair);
   font-size: 14.5px;
 }
@@ -1927,7 +1970,7 @@ button.mac-pill-btn:active {
 }
 
 .subpage-hero h1 {
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-md, 16px);
   font-size: clamp(34px, 4.6vw, 52px);
   font-weight: 700;
   letter-spacing: -0.034em;
@@ -1961,11 +2004,11 @@ button.mac-pill-btn:active {
 }
 
 .summary-cell {
-  padding: 0 24px 0 0;
+  padding: 0 var(--space-lg, 24px) 0 0;
 }
 
 .summary-cell + .summary-cell {
-  padding-left: 24px;
+  padding-left: var(--space-lg, 24px);
   border-left: 0.5px solid var(--hair);
 }
 
@@ -1974,7 +2017,7 @@ button.mac-pill-btn:active {
 }
 
 .summary-cell h2 {
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-xs, 8px);
   font-size: 15px;
   font-weight: 600;
   color: var(--ink);
@@ -1991,8 +2034,8 @@ button.mac-pill-btn:active {
 .doc-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: 64px;
-  padding: 64px 0 108px;
+  gap: var(--space-2xl, 64px);
+  padding: var(--space-2xl, 64px) 0 108px;
   align-items: start;
 }
 
@@ -2005,8 +2048,8 @@ button.mac-pill-btn:active {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-3);
-  margin: 0 0 12px;
-  padding-left: 12px;
+  margin: 0 0 var(--space-sm, 12px);
+  padding-left: var(--space-sm, 12px);
 }
 
 .toc ul {
@@ -2015,13 +2058,13 @@ button.mac-pill-btn:active {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-3xs, 2px);
   border-left: 0.5px solid var(--hair);
 }
 
 .toc a {
   display: block;
-  padding: 7px 14px;
+  padding: var(--space-xs, 8px) var(--space-md, 16px);
   font-size: 13.5px;
   color: var(--ink-2);
   border-left: 1.5px solid transparent;
@@ -2043,7 +2086,7 @@ button.mac-pill-btn:active {
 }
 
 .prose section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: var(--space-3xl, 96px);
   padding-bottom: 44px;
   margin-bottom: 44px;
   border-bottom: 0.5px solid var(--hair);
@@ -2056,14 +2099,14 @@ button.mac-pill-btn:active {
 }
 
 .prose h2 {
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-md, 16px);
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.022em;
 }
 
 .prose p {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-md, 16px);
   color: var(--ink-2);
   font-size: 16px;
   line-height: 1.84;
@@ -2076,7 +2119,7 @@ button.mac-pill-btn:active {
 }
 
 .prose ul {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-md, 16px);
   padding-left: 20px;
   color: var(--ink-2);
   font-size: 15.5px;
@@ -2084,7 +2127,7 @@ button.mac-pill-btn:active {
 }
 
 .prose li {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-xs, 8px);
 }
 
 .prose a {
@@ -2101,8 +2144,8 @@ button.mac-pill-btn:active {
 .notice-box {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 18px 20px;
+  gap: var(--space-sm, 12px);
+  padding: 20px 20px;
   border-radius: 12px;
   background: var(--fill);
   margin: 20px 0 0;
@@ -2111,7 +2154,7 @@ button.mac-pill-btn:active {
 .notice-box svg {
   color: var(--ok);
   flex: none;
-  margin-top: 3px;
+  margin-top: var(--space-2xs, 4px);
 }
 
 .notice-box p {
@@ -2129,7 +2172,7 @@ button.mac-pill-btn:active {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md, 16px);
 }
 
 .search-wrap {
@@ -2150,7 +2193,7 @@ button.mac-pill-btn:active {
 .search-input {
   width: 100%;
   height: 46px;
-  padding: 0 42px 0 44px;
+  padding: 0 44px 0 44px;
   border-radius: 12px;
   border: 0.5px solid var(--hair-strong);
   background: var(--sheet);
@@ -2200,13 +2243,13 @@ button.mac-pill-btn:active {
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-xs, 8px);
   margin-top: 20px;
 }
 
 .chip {
   height: 34px;
-  padding: 0 15px;
+  padding: 0 var(--space-md, 16px);
   border-radius: 999px;
   border: 0.5px solid var(--hair-strong);
   background: transparent;
@@ -2248,11 +2291,11 @@ button.mac-pill-btn:active {
 }
 
 .step-col {
-  padding: 28px 24px 0 0;
+  padding: 28px var(--space-lg, 24px) 0 0;
 }
 
 .step-col + .step-col {
-  padding-left: 24px;
+  padding-left: var(--space-lg, 24px);
   border-left: 0.5px solid var(--hair);
 }
 
@@ -2265,11 +2308,11 @@ button.mac-pill-btn:active {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-3);
-  margin-bottom: 10px;
+  margin-bottom: var(--space-sm, 12px);
 }
 
 .step-col h3 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-xs, 8px);
   font-size: 16.5px;
   font-weight: 600;
 }
@@ -2290,9 +2333,9 @@ button.mac-pill-btn:active {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-md, 16px);
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-lg, 24px);
 }
 
 .faq-header h2 {
@@ -2322,7 +2365,7 @@ button.mac-pill-btn:active {
 .faq-item summary {
   list-style: none;
   cursor: pointer;
-  padding: 24px 0;
+  padding: var(--space-lg, 24px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2344,7 +2387,7 @@ button.mac-pill-btn:active {
 .faq-q-wrap {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: var(--space-md, 16px);
   flex-wrap: wrap;
 }
 
@@ -2371,7 +2414,7 @@ button.mac-pill-btn:active {
 }
 
 .faq-body {
-  padding: 0 0 26px 86px;
+  padding: 0 0 28px 88px;
   max-width: 68ch;
   font-size: 15.5px;
   line-height: 1.82;
@@ -2379,7 +2422,7 @@ button.mac-pill-btn:active {
 }
 
 .faq-body p {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-sm, 12px);
 }
 
 .faq-body p:last-child {
@@ -2387,12 +2430,12 @@ button.mac-pill-btn:active {
 }
 
 .faq-body ul {
-  margin: 6px 0 12px;
+  margin: var(--space-xs, 8px) 0 var(--space-sm, 12px);
   padding-left: 20px;
 }
 
 .faq-body li {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-xs, 8px);
 }
 
 .faq-body strong {
@@ -2404,7 +2447,7 @@ button.mac-pill-btn:active {
 .faq-body code {
   font-family: var(--font-mono);
   font-size: 13px;
-  padding: 2px 6px;
+  padding: var(--space-3xs, 2px) var(--space-xs, 8px);
   border-radius: 5px;
   background: var(--fill);
   color: var(--ink);
@@ -2424,7 +2467,7 @@ button.mac-pill-btn:active {
 
 /* Contact Architectural Split */
 .contact-band {
-  padding: 80px 0 96px;
+  padding: 80px 0 var(--space-3xl, 96px);
   border-top: 0.5px solid var(--hair);
 }
 
@@ -2435,24 +2478,24 @@ button.mac-pill-btn:active {
 }
 
 .contact-col {
-  padding: 36px 40px 0 0;
+  padding: 36px var(--space-xl, 40px) 0 0;
 }
 
 .contact-col + .contact-col {
-  padding-left: 40px;
+  padding-left: var(--space-xl, 40px);
   padding-right: 0;
   border-left: 0.5px solid var(--hair);
 }
 
 .contact-col h2 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-sm, 12px);
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .contact-col p {
-  margin: 0 0 22px;
+  margin: 0 0 var(--space-lg, 24px);
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--ink-2);
@@ -2480,7 +2523,7 @@ button.mac-pill-btn:active {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-lg, 24px);
   flex-wrap: wrap;
 }
 
@@ -2494,13 +2537,13 @@ button.mac-pill-btn:active {
 }
 
 .footer-note {
-  margin-top: 22px;
+  margin-top: var(--space-lg, 24px);
   padding-top: 20px;
   border-top: 0.5px solid var(--hair);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-sm, 12px);
   font-size: 12.5px;
   color: var(--ink-3);
 }
@@ -2515,7 +2558,7 @@ button.mac-pill-btn:active {
   .closing-grid,
   .cat-explorer,
   .editorial-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
@@ -2528,7 +2571,7 @@ button.mac-pill-btn:active {
   }
 
   .app-window {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .app-right {
@@ -2538,7 +2581,7 @@ button.mac-pill-btn:active {
 
   .ledger-3,
   .vault-pillars {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ledger-col,
@@ -2561,7 +2604,7 @@ button.mac-pill-btn:active {
   }
 
   .cat-rule-readout {
-    padding: 24px 0 0;
+    padding: var(--space-lg, 24px) 0 0;
     border-left: none;
     border-top: 0.5px solid var(--hair);
     min-height: auto;
@@ -2586,12 +2629,12 @@ button.mac-pill-btn:active {
 
   .toc {
     position: static;
-    padding-bottom: 24px;
+    padding-bottom: var(--space-lg, 24px);
     border-bottom: 0.5px solid var(--hair);
   }
 
   .contact-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-col,
@@ -2620,8 +2663,8 @@ button.mac-pill-btn:active {
     top: 70px;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
-    padding: 10px;
+    gap: var(--space-3xs, 2px);
+    padding: var(--space-sm, 12px);
     border-radius: 14px;
     background: var(--sheet);
     box-shadow: var(--popover-shadow);
@@ -2632,7 +2675,7 @@ button.mac-pill-btn:active {
   }
 
   .nav-links a {
-    padding: 10px 12px;
+    padding: var(--space-sm, 12px) var(--space-sm, 12px);
     border-radius: 8px;
   }
 
@@ -2653,11 +2696,11 @@ button.mac-pill-btn:active {
   }
 
   .hero {
-    padding: 44px 0 64px;
+    padding: 44px 0 var(--space-2xl, 64px);
   }
 
   .desk-stage {
-    padding: 12px;
+    padding: var(--space-sm, 12px);
     border-radius: 18px;
   }
 
@@ -2681,20 +2724,20 @@ button.mac-pill-btn:active {
   }
 
   .detail-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs, 8px);
   }
 
   .summary-strip,
   .steps-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .summary-cell,
   .summary-cell + .summary-cell,
   .step-col,
   .step-col + .step-col {
-    padding: 16px 0;
+    padding: var(--space-md, 16px) 0;
     border-left: none;
     border-bottom: 0.5px solid var(--hair);
   }
@@ -2726,7 +2769,7 @@ button.mac-pill-btn:active {
     animation: none !important;
   }
   .has-motion [data-reveal],
-  .has-motion .vault-table tbody tr {
+  .js.has-motion .vault-table tbody tr {
     opacity: 1 !important;
     transform: none !important;
     transition: opacity 0.14s ease !important;

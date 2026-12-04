@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  root.classList.add('js');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion) {
     root.classList.add('has-motion');

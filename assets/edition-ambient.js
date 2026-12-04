@@ -5,5 +5,5 @@
     });
   });
 
-  document.querySelectorAll('.edition-ambient').forEach((layer) => observer.observe(layer));
+  document.querySelectorAll('.edition-ambient, .mail-stage-light').forEach((layer) => observer.observe(layer));
 })();

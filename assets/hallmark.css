@@ -1,0 +1,268 @@
+/* Hallmark · editorial layout · warm paper, ink and reply orange · SF / PingFang */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.hallmark-page {
+  --edition-surface: var(--color-paper);
+  --edition-tint: var(--color-paper-2);
+  --edition-rule: var(--color-rule);
+  --ink-3: var(--color-muted);
+  --max-w: var(--container);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+.hallmark-page .container {
+  max-width: var(--container);
+  padding-inline: var(--gutter);
+}
+
+.hallmark-page .site-header {
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  backdrop-filter: none;
+}
+
+.hallmark-page .nav-inner { height: 72px; }
+.hallmark-page .brand-name { font-weight: 700; }
+.hallmark-page .nav-links a { color: var(--color-muted); }
+.hallmark-page .nav-links a[aria-current="page"] { color: var(--color-ink); }
+
+.hallmark-page :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.hallmark-page button:disabled { opacity: .55; cursor: not-allowed; }
+
+.hallmark-page .btn {
+  min-height: 44px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.hallmark-page .btn-primary {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.hallmark-page .btn-primary:hover {
+  color: var(--color-paper);
+  background: var(--color-ink-2);
+}
+
+.hallmark-page .edition-hero {
+  padding-block: clamp(4rem, 7vw, 7.5rem) var(--space-2xl);
+  --ambient-light: var(--color-wash);
+  --ambient-tone: transparent;
+}
+
+:root.dark .hallmark-page .edition-hero { --ambient-light: var(--color-wash-dark); }
+
+.hallmark-page .edition-opening {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  column-gap: clamp(2rem, 7vw, 7rem);
+  row-gap: clamp(2rem, 4vw, 3.75rem);
+}
+
+.hallmark-page .edition-hero-copy { max-width: 40rem; }
+
+.hallmark-page .edition-brand {
+  margin-bottom: var(--space-xl);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.hallmark-page .edition-brand svg { width: 23px; }
+
+.hallmark-page .edition-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 6.9vw, 6.25rem);
+  font-weight: 800;
+  letter-spacing: -.052em;
+  line-height: 1.04;
+  text-wrap: wrap;
+}
+
+.hallmark-page .edition-hero-details {
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.hallmark-page .hero-lead {
+  max-width: 26rem;
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--color-ink-2);
+}
+
+.hallmark-page .hero-cta {
+  gap: var(--space-md) var(--space-lg);
+  align-items: center;
+}
+
+.hallmark-page .hero-cta .text-link,
+.hallmark-benefits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+.letter-example {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3.4vw, 3rem);
+  border: 1px solid var(--color-rule);
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.letter-example figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.letter-original { padding-block: var(--space-lg); }
+
+.letter-subject {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.letter-original blockquote {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.75;
+}
+
+.letter-result {
+  display: grid;
+  gap: var(--space-xs);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-rule);
+  line-height: 1.75;
+}
+
+.letter-summary-label {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.letter-reply {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: var(--space-xs);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.letter-reply::before {
+  content: "";
+  width: .52em;
+  height: .52em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hallmark-benefits {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-xl);
+  padding-block: var(--space-xs);
+  border-block: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.hallmark-benefits a { margin-inline-start: auto; }
+
+.hallmark-page :is(.edition-demo, .chapter, .closing-band) {
+  padding-block: var(--section-gap-s);
+}
+
+.hallmark-page .edition-demo {
+  background: var(--color-paper);
+}
+
+.hallmark-page .desk-stage {
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 4px;
+  background: var(--color-paper-2);
+  box-shadow: none;
+}
+
+.hallmark-page .app-window {
+  box-shadow: none;
+  border-radius: 4px;
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.hallmark-page .vault-band {
+  padding-block: var(--section-gap-s);
+  color: var(--color-cover-ink);
+  background: var(--color-cover);
+  --vault-text-2: var(--color-cover-muted);
+  --vault-text-3: var(--color-cover-muted);
+  --ambient-light: var(--color-wash-dark);
+  --ambient-tone: transparent;
+}
+
+.hallmark-page .vault-seal { margin-bottom: var(--space-2xl); }
+.hallmark-page .vault-head { margin-bottom: var(--space-xl); }
+
+.hallmark-page .vault-pillars {
+  border-top: var(--rule-hair) solid var(--color-cover-rule);
+  padding-top: var(--space-lg);
+}
+
+.hallmark-page .vault-pillar h3 { color: var(--color-cover-ink); }
+.hallmark-page :is(.app-section-label, .window-caption, .cat-rule-note) { color: var(--color-muted); }
+.hallmark-page .desk-stage :is(.mail-row-time, .doc-sender-addr, .app-foot-right, .auto-act) { color: var(--color-muted); }
+.hallmark-page .vault-table :is(th, .vt-cloud) { color: var(--color-cover-muted); }
+.hallmark-page .cat-explorer { border-radius: 4px; }
+.hallmark-page .cat-pill-btn { border-radius: 4px; }
+.hallmark-page .lang-tag { font-size: var(--text-xs); }
+.hallmark-page .site-footer { border-top: 2px solid var(--color-rule); }
+.hallmark-page .footer-inner { align-items: start; }
+
+.hallmark-page #demo-menubar-title {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-section);
+}
+
+@media (max-width: 840px) {
+  .hallmark-page .edition-hero { padding-block: var(--space-2xl) var(--space-xl); }
+
+  .hallmark-page .edition-opening {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .letter-example { max-width: 38rem; }
+}
+
+@media (max-width: 640px) {
+  .hallmark-page .nav-inner { height: 64px; }
+  .hallmark-page .edition-hero { padding-top: var(--space-xl); }
+  .hallmark-page .edition-brand { margin-bottom: var(--space-lg); }
+  .hallmark-page .edition-title { font-size: clamp(2.625rem, 11vw, 4rem); }
+  .hallmark-page .edition-hero-details { gap: var(--space-md); }
+  .hallmark-benefits { display: grid; gap: var(--space-2xs); padding-top: var(--space-sm); }
+  .hallmark-benefits a { margin-inline-start: 0; justify-self: start; }
+}
