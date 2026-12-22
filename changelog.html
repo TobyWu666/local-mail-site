@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新紀錄｜LM — Local Mail</title>
+  <meta name="description" content="LM (Local Mail) 更新紀錄：每個版本的新功能、改進與修正。">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('lm-site-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=changelog">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="LM 首頁">
+        <span class="brand-mark" data-ink-spinner="hover" data-size="22" aria-hidden="true">
+          <svg width="22" height="21" viewBox="0 0 344 324" fill="currentColor">
+            <path d="M0 28A28 28 0 0 1 56 28V244A24 24 0 0 0 80 268H316A28 28 0 0 1 316 324H80A80 80 0 0 1 0 244Z"/>
+            <path d="M139.8 8.2L218 86.4L296.2 8.2A28 28 0 0 1 344 28V204A28 28 0 0 1 288 204V95.6L237.8 145.8A28 28 0 0 1 198.2 145.8L100.2 47.8A28 28 0 1 1 139.8 8.2Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">LM</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主導覽">
+        <a href="index.html">總覽</a>
+        <a href="index.html#features">功能</a>
+        <a href="index.html#privacy">隱私</a>
+        <a href="privacy.html">隱私權政策</a>
+        <a href="support.html">支援中心</a>
+        <a href="changelog.html" aria-current="page">更新紀錄</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切換深淺色外觀" title="切換深淺色">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-download-btn" href="https://github.com/TobyWu666/lm-releases/releases/latest" data-lm-download>取得 macOS 版</a>
+        <button class="icon-btn mobile-menu-btn" type="button" id="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <h1>更新紀錄</h1>
+        <p>LM 每個版本新增、改進和修正了什麼。要更新的話，打開 LM 的「設定」›「軟體更新」。</p>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <aside class="toc" aria-label="版本目錄">
+        <p class="toc-title">版本</p>
+        <ul id="toc-list" class="tnum">
+          <li><a href="#v0-3-1">0.3.1</a></li>
+          <li><a href="#v0-3-0">0.3.0</a></li>
+          <li><a href="#v0-2-0">0.2.0</a></li>
+          <li><a href="#v0-1-1">0.1.1</a></li>
+          <li><a href="#v0-1-0">0.1.0</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <section class="release" id="v0-3-1">
+          <div class="release-head">
+            <h2 class="tnum">0.3.1</h2>
+            <time class="tnum" datetime="2026-12-23">2026 年 12 月 23 日</time>
+            <span class="release-latest">最新版本</span>
+          </div>
+          <div class="release-group">
+            <h3>修正</h3>
+            <ul>
+              <li>遇到某些廣告信時，整理會卡住並一直佔用 CPU 的問題</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="release" id="v0-3-0">
+          <div class="release-head">
+            <h2 class="tnum">0.3.0</h2>
+            <time class="tnum" datetime="2026-12-22">2026 年 12 月 22 日</time>
+          </div>
+          <div class="release-group">
+            <h3>新增</h3>
+            <ul>
+              <li>封存區，封存過的信可以移回收件匣</li>
+              <li>可以讓指定類別自動封存新信，需要回覆的信會留在收件匣（預設關閉）</li>
+              <li>可以把信移到垃圾桶，也能在封存區整批移動，都可以復原</li>
+              <li>可以直接改信件的分類，LM 會記住同一位寄件人的修正</li>
+              <li>加入行事曆或提醒事項前可以先編輯，一封信可以抽出多個日期</li>
+              <li>缺少權限時，主畫面會提醒並帶你去設定</li>
+            </ul>
+          </div>
+          <div class="release-group">
+            <h3>改進</h3>
+            <ul>
+              <li>降低模型處理長信時的記憶體用量</li>
+              <li>更新 App 內的隱私權政策，說明自動封存、行事曆權限和新增的本機紀錄</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="release" id="v0-2-0">
+          <div class="release-head">
+            <h2 class="tnum">0.2.0</h2>
+            <time class="tnum" datetime="2026-12-04">2026 年 12 月 4 日</time>
+          </div>
+          <div class="release-group">
+            <h3>新增</h3>
+            <ul>
+              <li>設定裡有隱私權政策、支援中心和開發者頁面</li>
+              <li>設定左上角可以直接回主畫面（⌘[）</li>
+            </ul>
+          </div>
+          <div class="release-group">
+            <h3>改進</h3>
+            <ul>
+              <li>左下角改成顯示模型狀態：紅色工作中、黃色待命中、綠色已退出</li>
+              <li>第一次使用時，要先同意隱私權政策才能繼續</li>
+            </ul>
+          </div>
+          <div class="release-group">
+            <h3>修正</h3>
+            <ul>
+              <li>只用翻譯或總結時，模型閒置後不會釋放記憶體的問題</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="release" id="v0-1-1">
+          <div class="release-head">
+            <h2 class="tnum">0.1.1</h2>
+            <time class="tnum" datetime="2026-12-04">2026 年 12 月 4 日</time>
+          </div>
+          <div class="release-group">
+            <h3>修正</h3>
+            <ul>
+              <li>快速切換信件時，內文和圖片顯示成另一封信的問題</li>
+              <li>信件在郵件 App 裡搬移或下載完成後，LM 仍能找到正確的內文</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="release" id="v0-1-0">
+          <div class="release-head">
+            <h2 class="tnum">0.1.0</h2>
+            <time class="tnum" datetime="2026-12-03">2026 年 12 月 3 日</time>
+          </div>
+          <div class="release-group">
+            <h3>新增</h3>
+            <ul>
+              <li>第一個正式版</li>
+              <li>有新版時會在 App 裡通知你，並檢查過簽章才安裝</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" style="width:18px;height:17px" viewBox="0 0 344 324" fill="currentColor" aria-hidden="true">
+            <path d="M0 28A28 28 0 0 1 56 28V244A24 24 0 0 0 80 268H316A28 28 0 0 1 316 324H80A80 80 0 0 1 0 244Z"/>
+            <path d="M139.8 8.2L218 86.4L296.2 8.2A28 28 0 0 1 344 28V204A28 28 0 0 1 288 204V95.6L237.8 145.8A28 28 0 0 1 198.2 145.8L100.2 47.8A28 28 0 1 1 139.8 8.2Z"/>
+          </svg>
+          <span class="brand-name" style="font-size:14.5px">LM — Local Mail</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="index.html">總覽</a>
+          <a href="privacy.html">隱私權政策</a>
+          <a href="support.html">支援中心</a>
+          <a href="changelog.html">更新紀錄</a>
+          <a href="mailto:mail@wutoby.com">聯絡我們</a>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>© 2026 LM (Local Mail)</span>
+        <span>本網站不使用追蹤工具或廣告 Cookie</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=stationery"></script>
+  <script src="assets/download.js"></script>
+</body>
+</html>
