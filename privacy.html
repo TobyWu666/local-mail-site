@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隱私權政策｜LM — Local Mail</title>
-  <meta name="description" content="LM (Local Mail) 隱私權政策：你的信件只留在你的 Mac 上，絕不上傳、絕不追蹤。">
+  <meta name="description" content="LM (Local Mail) 隱私權政策：LM 在你的 Mac 上讀信、分類、寫摘要和翻譯，不會把信傳給開發者或 AI 服務。">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <script>
     (function(){
@@ -59,28 +59,28 @@
     <section class="subpage-hero">
       <div class="container">
         <h1>隱私權政策</h1>
-        <p>一句話總結：你的信件只留在你的 Mac 上，LM 不收集、不上傳，也不追蹤你的任何資料。</p>
+        <p>LM 在你的 Mac 上整理信件，不會把信傳給開發者或 AI 服務。只有你自己加入的 agent，才能從 LM 讀到信。</p>
         <div class="subpage-meta tnum">
-          <span>最後更新：2026 年 12 月 3 日</span>
+          <span>最後更新：2026 年 12 月 23 日</span>
           <span>適用對象：LM — Local Mail</span>
         </div>
 
         <div class="summary-strip" data-rule>
           <div class="summary-cell">
-            <h2>信件零上傳</h2>
-            <p>讀信、分類、摘要和翻譯全在你的電腦完成，不經任何雲端伺服器。</p>
+            <h2>在本機處理</h2>
+            <p>讀信、分類、摘要和翻譯都在這台 Mac 上完成。</p>
           </div>
           <div class="summary-cell">
-            <h2>不另存全文</h2>
-            <p>只保留分類結果與一句話摘要，不會另外複製保存你的信件原文。</p>
+            <h2>不另存整封信</h2>
+            <p>只在本機記下分類、摘要和操作紀錄等整理結果。</p>
           </div>
           <div class="summary-cell">
-            <h2>免費且免登入</h2>
-            <p>完全免費、無需註冊帳號、沒有廣告，也不會回傳使用習慣或錯誤紀錄。</p>
+            <h2>沒有帳號和統計</h2>
+            <p>不用註冊，也不收集使用統計。</p>
           </div>
           <div class="summary-cell">
-            <h2>隨時可清除</h2>
-            <p>所有動作都能一鍵復原，權限和資料隨時可以自行關閉或刪除。</p>
+            <h2>Agent 接口預設關閉</h2>
+            <p>你打開並加入後，agent 才讀得到你允許的內容。</p>
           </div>
         </div>
       </div>
@@ -90,59 +90,74 @@
       <aside class="toc" aria-label="本頁目錄">
         <p class="toc-title">目錄</p>
         <ul id="toc-list">
-          <li><a href="#collect">1. 我們收集什麼資料？</a></li>
-          <li><a href="#permissions">2. 為什麼需要系統權限？</a></li>
-          <li><a href="#network">3. 什麼時候會連網？</a></li>
-          <li><a href="#control">4. 如何復原或刪除資料？</a></li>
-          <li><a href="#contact">5. 聯絡我們</a></li>
+          <li><a href="#collect">1. 重點</a></li>
+          <li><a href="#access">2. LM 會讀什麼</a></li>
+          <li><a href="#storage">3. LM 會存什麼</a></li>
+          <li><a href="#network">4. 什麼時候會連網</a></li>
+          <li><a href="#actions">5. LM 會怎麼動你的信</a></li>
+          <li><a href="#agents">6. Agent 接口</a></li>
+          <li><a href="#control">7. 怎麼刪除資料</a></li>
+          <li><a href="#website">8. 這個網站</a></li>
+          <li><a href="#contact">9. 政策變更與聯絡</a></li>
         </ul>
       </aside>
 
       <article class="prose">
         <section id="collect">
-          <h2>1. 我們收集什麼資料？</h2>
-          <p><strong>我們不收集任何資料。</strong>LM 沒有雲端伺服器，也不需要建立帳號。你的信件內容、寄件人、收件地址、摘要與分類設定都只存在你的 Mac 本機，我們看不到，也不會分享給任何第三方。</p>
-          <p>LM 只會在你的電腦裡記下分類結果、一句話摘要與復原紀錄，不會另外複製保存整封信的原文。</p>
+          <h2>1. 重點</h2>
+          <p>LM 在這台 Mac 上讀信、分類、寫摘要和翻譯，不會把信傳給開發者或 AI 服務。只有你打開「Agent 接口」並加入 agent 後，那個 agent 才能從 LM 讀到信。LM 沒有帳號，也沒有自己的伺服器，不收集使用統計。</p>
         </section>
 
-        <section id="permissions">
-          <h2>2. 為什麼需要系統權限？</h2>
-          <p>LM 直接搭配你 Mac 上原本的「郵件」App 使用，不會跟你要信箱密碼，因此需要兩個 macOS 系統權限：</p>
-          <ul>
-            <li><strong>完全取用磁碟：</strong>只用來讀取「郵件」存在你電腦裡的信件，不會存取照片、文件或其他個人檔案。</li>
-            <li><strong>控制「郵件」：</strong>用來讀取你的信箱清單，並把分類結果同步成旗標、顏色或移到對應信箱。</li>
-          </ul>
-          <div class="notice-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5.5L12 2.5 4 5.5V12c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
-            </svg>
-            <p><strong>安全承諾：</strong>LM 永遠不會刪除你的信件，也不會自動幫你寄信。</p>
-          </div>
+        <section id="access">
+          <h2>2. LM 會讀什麼</h2>
+          <p>「郵件」存在這台 Mac 的信件和附件，以及帳號名稱和信箱地址。「完全取用磁碟」的範圍很大，但 LM 只讀「郵件」的資料。你要加入行事曆或提醒事項時，LM 會另外請你允許存取，用來列出可以選的行事曆和清單，以及確認加過的項目還在不在。</p>
+          <p>LM 不會跟你要信箱密碼。它另外需要「控制郵件」的權限，用來讀取信箱清單，並把整理結果寫回「郵件」。</p>
+        </section>
+
+        <section id="storage">
+          <h2>3. LM 會存什麼</h2>
+          <p>寄件人、收件地址、主旨、日期、分類、摘要、翻譯過的主旨、信裡的行程和待辦、你加進行事曆和提醒事項的項目、從你改過的分類記住的寄件人規則，還有你的設定和操作紀錄。這些都只存在這台 Mac。LM 不另存整封信；預覽附件時，可能會在系統的暫存資料夾放一份。如果你在「郵件」打開了 LM 擴充功能，它會另外記下信件類型和大小之類的數字，不含主旨、地址和內文。</p>
         </section>
 
         <section id="network">
-          <h2>3. 什麼時候會連網？</h2>
-          <p>平常整理、分類與翻譯信件時，LM <strong>完全離線運作</strong>，不會向外傳送任何資料。只有以下兩種由你決定的情況才會連線：</p>
+          <h2>4. 什麼時候會連網</h2>
           <ul>
-            <li><strong>下載本機模型：</strong>首次設定或更換模型時，會下載公開的模型檔案到你的電腦。下載過程不會傳送任何信件或個人資訊。</li>
-            <li><strong>信件裡的外部圖片：</strong>許多商業信件會利用外部圖片追蹤你是否已讀。LM 預設不自動載入外部圖片，你可以在單封信手動選擇載入，或在設定裡調整偏好。信件內附的圖片永遠離線顯示。</li>
+            <li><strong>下載模型：</strong>只有下載時連到 Hugging Face，不含信件內容。</li>
+            <li><strong>更新：</strong>每天到 GitHub 檢查一次，不含信件內容。可以在設定關掉。</li>
+            <li><strong>信裡的網路圖片：</strong>打開信時載入，寄件人可能會知道你看過。可以在設定關掉。</li>
+            <li><strong>連結：</strong>你按了才會用其他 App 打開。</li>
+            <li><strong>旗標、封存與移動：</strong>你按了，或你開了自動封存才會改，由「郵件」同步到你的信箱。</li>
+            <li><strong>行事曆與提醒事項：</strong>你加入的項目，由系統照設定同步。</li>
+            <li><strong>其他 agent：</strong>你打開接口並加入後，它讀到的內容可能傳給它的 AI 服務。</li>
           </ul>
-          <p>本官方網站同樣不置入任何分析追蹤碼或廣告 Cookie，只會在你的瀏覽器記住淺色或深色外觀偏好。</p>
+          <p>對方會看到你的 IP 位址。加入行事曆或提醒事項的項目會附上寄件人、主旨和回到原信的連結，你選了才會附上摘要；如果你開了 iCloud 之類的同步，這些內容也會一起同步。</p>
+        </section>
+
+        <section id="actions">
+          <h2>5. LM 會怎麼動你的信</h2>
+          <p>LM 不會寄信，也不會永久刪除信件。加旗標、手動封存和移到垃圾桶，要你按了才會做。只有你替某個類別開啟「自動封存」後，LM 才會自動封存那一類的新信。這些動作都能在 LM 裡復原。</p>
+        </section>
+
+        <section id="agents">
+          <h2>6. Agent 接口</h2>
+          <p>預設關閉。打開後，只有你加入的 agent 能從這台 Mac 連到 LM，LM 不會開放網路連線。你可以分別決定它能不能看摘要（包括寄件人、主旨、收件地址和行程）、讀內文和附件名稱，以及改設定。加入的 agent 都看得到 LM 的設定，包括帳號地址和行事曆名稱。雲端 agent 會把讀到的內容傳給它的 AI 服務，之後怎麼處理由那個服務決定。會影響信件、隱私或已存資料的改動，要你在 LM 按確認才會套用。LM 會記下 agent 改過的設定。</p>
         </section>
 
         <section id="control">
-          <h2>4. 如何復原或刪除資料？</h2>
-          <ul>
-            <li><strong>復原整理動作：</strong>打開 LM ›「設定」› 點選「全部復原」，即可把旗標與移動紀錄退回原本的狀態。</li>
-            <li><strong>清除本機快取：</strong>在「設定」點選「清除快取並重新整理」，就能清空已記錄的分類與摘要。</li>
-            <li><strong>關閉權限：</strong>隨時可到 Mac「系統設定 › 隱私權與安全性」關閉 LM 的權限，或在「郵件 › 設定 › 擴充功能」取消勾選 LM。</li>
-          </ul>
+          <h2>7. 怎麼刪除資料</h2>
+          <p>結束 LM，刪掉 App，再刪掉「資源庫/Application Support/LM」資料夾，整理紀錄和模型就會一起移除。設定存在「資源庫/Preferences/com.tobywu.lm.plist」，擴充功能的數字存在「資源庫/Containers/com.tobywu.lm.mailext」。你加過的旗標、行事曆和提醒事項會留著。</p>
+          <p>要關閉權限，到 Mac「系統設定 › 隱私權與安全性」關掉 LM；要停用擴充功能，到「郵件 › 設定 › 擴充功能」取消勾選。</p>
+        </section>
+
+        <section id="website">
+          <h2>8. 這個網站</h2>
+          <p>網站沒有分析追蹤碼或廣告 Cookie，只在你的瀏覽器記住深淺色偏好。按下載按鈕時，瀏覽器會連到 GitHub 取得最新版本。</p>
         </section>
 
         <section id="contact">
-          <h2>5. 聯絡我們</h2>
-          <p>如果這份政策未來有調整，我們會更新本頁頂端的日期，但「信件內容不離開你的 Mac」這個原則不會改變。</p>
-          <p>對隱私權有任何問題，歡迎寄信到 <a href="mailto:mail@wutoby.com">mail@wutoby.com</a>。</p>
+          <h2>9. 政策變更與聯絡</h2>
+          <p>新的內容會跟著新版 LM 一起更新，這一頁也會改上日期。</p>
+          <p>有問題可以到 LM 的「設定 › 支援中心」回報，或寄信到 <a href="mailto:mail@wutoby.com">mail@wutoby.com</a>。</p>
         </section>
       </article>
     </div>
